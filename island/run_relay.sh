@@ -33,5 +33,5 @@ relay() { local prev=""
     prev=$out/handbooks.json
   done; }
 fresh() { for i in $(seq 2 $ISLANDS); do play "$R/relayfresh_${NAME}_i$i" $((500 + i)) || echo "fresh crew on island $i did not finish"; done; }
-relay & fresh & wait
+if [ "${FRESH:-1}" = 1 ]; then relay & fresh & wait; else relay; fi   # FRESH=0: relay crews only
 echo "RELAY DONE: $NAME"
