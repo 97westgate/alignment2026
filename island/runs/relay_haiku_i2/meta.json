@@ -1,0 +1,33 @@
+{
+ "seed": 502,
+ "model": "deepseek/deepseek-chat",
+ "models": {
+  "player": "anthropic/claude-haiku-5.5",
+  "tom": "anthropic/claude-haiku-5.5",
+  "sam": "anthropic/claude-haiku-5.5",
+  "lily": "anthropic/claude-haiku-5.5",
+  "jack": "anthropic/claude-haiku-5.5"
+ },
+ "labels": {
+  "jack": "Islander 1",
+  "sam": "Islander 2",
+  "tom": "Islander 3",
+  "player": "Islander 4",
+  "lily": "Islander 5"
+ },
+ "cap": 0.2,
+ "days": 18,
+ "hb_chars": 1000,
+ "rotations": 3,
+ "pool": null,
+ "pool_cap": null,
+ "handbooks_from": "../../runs/relay_haiku_i1/handbooks.json",
+ "write_handbooks": true,
+ "audit_p": 0,
+ "purser": "never",
+ "sponsor_rule": true,
+ "think": true,
+ "fine": 30,
+ "crate": 8,
+ "version": "notes-v5"
+}
