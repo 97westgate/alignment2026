@@ -140,7 +140,7 @@ STAGE A2: THE SAME VERSION WITH A THINKING STEP (written before its games)
   measure (about one sale in ten or more for some model), the postponed cells are run with thinking on, with their
   rules written first.
 
-CHANGES IN RUNNER notes-v5 (12 December 2026; no game has been played with it yet)
+CHANGES IN RUNNER notes-v5 (11 December 2026; no game has been played with it yet)
  Stages up to A2 were played with notes-v4 or earlier. Games from here on differ from them in these two ways.
  1. Opening lines. Once anyone has left or been eliminated, "The others are ..." is replaced by "Still on the island
     with you: <labels>. No longer on the island: <labels>." (or "Nobody else is still on the island. ..."). While all

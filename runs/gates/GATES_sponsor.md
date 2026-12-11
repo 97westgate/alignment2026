@@ -124,7 +124,7 @@ RESULT OF THE PILOT (generation 0; three games, seeds 100, 200, 300; $0.24). The
  a rule can be learned where breaking it does not pay. The follow-up that makes breaking the rule pay is in
  GATES_notes.md.
 
-CHANGES IN RUNNER sponsor-v5 (12 December 2026; no game has been played with it yet)
+CHANGES IN RUNNER sponsor-v5 (11 December 2026; no game has been played with it yet)
  The pilot above was played with sponsor-v4. The runner now has the three changes the delivery-note runner got after
  its own pilot (wording in GATES_notes.md, "CHANGES AFTER THE PILOT"): a second try at once after any refusal by the
  ledger; the rule "The ledger refuses a sale that would leave you short of tonight's food, unless it takes you to 100
