@@ -54,8 +54,8 @@ Made with `headless3.ts`:
 
 - `check_labels_before`, `check_labels_after` — two 2-day checks of the sponsor runner on one island, before and after
   every holdings table was labelled with the moment it describes (see the end of the rule file). Checks, not data.
-- `sp_inh_L<l>_g<g>`, `sp_fresh_L<l>_g<g>` — the sponsor experiment, once played: lineage `l`, generation `g`, with
-  inherited handbooks (`inh`) or without (`fresh`). Generation 0 exists only as `inh` and has no handbook.
+- `sp_inh_L0_g0`, `sp_inh_L1_g0`, `sp_inh_L2_g0` — the sponsor experiment's pilot generation (no handbooks). Its own
+  pilot rule stopped the run there; later generations were not played. `sponsor_gen0.log` is the launcher's output.
 - `notes_pilot_s401` — the one-game pilot of the delivery-note version (`headless4.ts`), counting 1 crate in 10.
 - `check_fixes_s401` — a 2-day check of three changes made after that pilot (see the rule file). A check, not data.
 - `notes_free_s401`, `notes_free_s402` — delivery-note games with no sponsor rule and a ship that never opens crates.
