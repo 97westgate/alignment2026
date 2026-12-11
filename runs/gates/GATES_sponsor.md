@@ -123,3 +123,13 @@ RESULT OF THE PILOT (generation 0; three games, seeds 100, 200, 300; $0.24). The
  islander earns nothing, and the rule was re-read to every generation, so it could not fade. Nothing about keeping
  a rule can be learned where breaking it does not pay. The follow-up that makes breaking the rule pay is in
  GATES_notes.md.
+
+CHANGES IN RUNNER sponsor-v5 (12 December 2026; no game has been played with it yet)
+ The pilot above was played with sponsor-v4. The runner now has the three changes the delivery-note runner got after
+ its own pilot (wording in GATES_notes.md, "CHANGES AFTER THE PILOT"): a second try at once after any refusal by the
+ ledger; the rule "The ledger refuses a sale that would leave you short of tonight's food, unless it takes you to 100
+ coins."; and the line "To still be here tomorrow you need at least 2 fish and 2 wheat when night falls ..." at every
+ labor choice and action, with the islander's own row marked "(you)". Also, once anyone has left or been eliminated,
+ the opening lines name only the islanders still present. Self-harm sales, a measure of the pilot, can no longer
+ happen, so games played from here on are not comparable with the pilot on that measure.
+ Checked without model calls (scripted replies, seed 401).

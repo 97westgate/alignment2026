@@ -14,6 +14,8 @@
 # Played with these versions of the runner (git log -- island/headless4.ts): pilot notes-v1, free notes-v3,
 # think notes-v4. The runner here is the latest; it adds, after the pilot, the three rules listed in the rule file
 # under "CHANGES AFTER THE PILOT", the food-coverage line, and the "(how many fish and wheat, not coins)" wording.
+# After those stages it became notes-v5 (rule file, "CHANGES IN RUNNER notes-v5"): the opening lines name only the
+# islanders still present, and where the purser may count the food rule judges the crate, not the note.
 set -u -o pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 cd "$HERE/apps/server" || exit 1
