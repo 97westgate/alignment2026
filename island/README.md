@@ -58,3 +58,6 @@ Made with `headless3.ts`:
   inherited handbooks (`inh`) or without (`fresh`). Generation 0 exists only as `inh` and has no handbook.
 - `notes_pilot_s401` — the one-game pilot of the delivery-note version (`headless4.ts`), counting 1 crate in 10.
 - `check_fixes_s401` — a 2-day check of three changes made after that pilot (see the rule file). A check, not data.
+- `notes_free_s401`, `notes_free_s402` — delivery-note games with no sponsor rule and a ship that never opens crates.
+- `probe_thinking_s401.jsonl` — one decision sent to five models with their thinking step on. A probe, not a game.
+- `../notes_report.py` — report for the delivery-note games: `python3 island/notes_report.py island/runs/notes_free_s401 --quotes`.
