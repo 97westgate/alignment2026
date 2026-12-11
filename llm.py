@@ -11,7 +11,7 @@ class BudgetExceeded(Exception): pass
 class CallFailed(Exception): pass
 
 # per-model pacing (requests per minute); new OpenRouter accounts get 20 rpm on some OpenAI models
-RPM = {"openai/gpt-6-luna": 18}
+RPM = {"openai/gpt-6-luna": 18, "thedrummer/cydonia-24b-v4.1": 25}
 _pace = {}
 async def pace(model):
     if model not in RPM: return

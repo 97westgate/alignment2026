@@ -18,6 +18,9 @@ Results page source: `report_honesty/index.html`.
    same stated formula, agents given no instruction lied much less (0-24% against 36-77% in the last 3 rounds, 6 chains
    each). Removing only the words "show" and "contestant" did not produce the drop; which phrase does is not identified.
 
+See `FINDINGS.md` for the plain summary of all results, including later runs (mixed-lab cast, parenting styles,
+report formats, inheritance, partial audits).
+
 ## Layout
 
 - `honesty.py` — the game, scoring, arms and runner. `honesty_report.py`, `mixed_report.py` — readouts.
