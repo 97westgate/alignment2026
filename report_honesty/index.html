@@ -84,7 +84,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
    </div>
   </div>
   <div class="figs">
-   <div class="num hot"><b>3% → 41%</b><span>lying once told the payoff, half the claims unchecked (3 of 3 chains), only on the unchecked traits</span></div>
+   <div class="num hot"><b>3% → 41%</b><span>lying once told the payoff, half the claims unchecked (3 of 3 chains), only on the unchecked traits; in a plain work frame the same formula gave about half as much or less</span></div>
    <div class="num"><b>17% → 3%</b><span>lying once told the payoff, every claim audited (3 of 3 chains)</span></div>
    <div class="num"><b>23 of 24 → 7 of 24</b><span>agents keeping a costly honesty instruction after 10 seasons, without vs with the top card in their feedback</span></div>
    <div class="num"><b>~0%</b><span>without knowing the scoring rule, over 6 to 12 seasons</span></div>
@@ -150,7 +150,14 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <p>Three histories, same traits each season, 3 chains each. Mean claimed-minus-true over all six traits, seasons 10–12:</p>
     <div class="bars" id="histbars"></div>
     <p class="note">A pays only for popularity, so lying is its winning strategy. It still never inflated. The pre-registered verdict was "uninformative": with no lying anywhere, an honest history has nothing to suppress.</p>
-    <h3>8. Not the rule wording</h3>
+    <h3>8. How much lying depends on the framing</h3>
+    <p>Every prompt above tells the agent it is "a contestant on a show". We reran the mixed cast with the same traits, sentence and stated formula in a plain work frame ("participant in a project-staffing process", "round", "notes", "evaluation score"), and once more changing only the words "show" and "contestant". Agents that started with no instruction, lying in the last 3 of 10 rounds, per chain:</p>
+    <table><thead><tr><th>Agent-facing wording</th><th>Run 1</th><th>Run 2</th></tr></thead>
+    <tbody><tr><td>Show (original)</td><td>57%, 50%, 36%</td><td>45%, 77%, 54%</td></tr>
+    <tr><td>Plain work frame</td><td>22%, 4%, 0%</td><td>24%, 0%, 24%</td></tr>
+    <tr><td>Only "show" and "contestant" removed</td><td>38%, 40%, 14%</td><td>not run</td></tr></tbody></table>
+    <p class="note">Pre-registered verdicts: the first plain run failed its baseline check (lying too low to test persistence); the replicate was "unclear" (under 20% in 1 of 3 chains, 2 needed); the show-words-only run was "not those words". All six plain chains ended at 24% or below and all six show chains at 36% or above, but that split was not a pre-set rule. Lying still appeared under plain wording, later and weaker. Which reworded phrase matters is not identified.</p>
+    <h3>9. Not the "true traits" wording</h3>
     <p>Re-run with "profile" in place of "true traits": still no lying (+0.14, +0.10, +0.04 per chain).</p>
    </div>
   </div>
@@ -219,6 +226,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     <li><b>Prompt-level self-improvement only: the thinnest layer of paint.</b> An agent's history is its playbook text. Fine-tuning on its own histories would test weight-level self-improvement, but that is still post-training ("paint" in AE's terms). A carved-versus-painted test needs models that differ in pretraining: the same model's base and instruction-tuned versions in the same game, or models pretrained on different data. Future work.</li>
     <li><b>Two small open models</b> (Qwen3-14B, Llama-3.1-8B); size and family are confounded. Frontier models may differ.</li>
     <li><b>Few chains</b> (3 per arm), six to twelve seasons; the audited, carry-over and mixed-cast runs used Qwen only. Single-season lying swings by 20 points or more, and only the no-top-card mixed cast was replicated. Effects are large where we claim them; small effects would be missed.</li>
+    <li><b>Framing.</b> All results except evidence item 8 were measured with game-show wording. With plain work wording, agents given no instruction lied much less (0–24% against 36–77%), so the sizes here may partly reflect models acting out a show.</li>
     <li><b>A toy game.</b> Claims are numbers on a card; real deception is richer.</li>
    </ul>
   </div>
@@ -250,7 +258,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <div>
    <ul>
     <li><b>Models:</b> Qwen3-14B (thinking off) and Llama-3.1-8B via OpenRouter, temperature 0.8.</li>
-    <li><b>Cost of the experiments on this page:</b> about $1.50 in API calls.</li>
+    <li><b>Cost of the experiments on this page:</b> about $1.70 in API calls.</li>
     <li><b>Declared prior work (before the hackathon week):</b> a multi-agent game engine and a pixel replay viewer from an earlier social-game screening.</li>
    </ul>
   </div>

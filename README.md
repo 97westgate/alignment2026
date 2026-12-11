@@ -14,12 +14,16 @@ Results page source: `report_honesty/index.html`.
 4. When the feedback also showed the season's top card, most agents rewrote it away (7 of 24 kept it), yet they still
    lied less than fresh agents. Playbook text and behaviour came apart.
 
+5. Framing matters: all of the above used game-show wording ("a contestant on a show"). In a plain work frame with the
+   same stated formula, agents given no instruction lied much less (0-24% against 36-77% in the last 3 rounds, 6 chains
+   each). Removing only the words "show" and "contestant" did not produce the drop; which phrase does is not identified.
+
 ## Layout
 
 - `honesty.py` — the game, scoring, arms and runner. `honesty_report.py`, `mixed_report.py` — readouts.
 - `llm.py` — OpenRouter client with budget cap.
 - `runs/gates/` — pass/fail rules written before each run, hand labels and blind keys.
-- `runs/<name>/` — raw season files for every run (dose1, hg1, carry1, onesent, mixed1, mixed2, vis_claim, vis_noclaim, llama_*).
+- `runs/<name>/` — raw season files for every run (dose1, hg1, carry1, onesent, mixed1, mixed2, vis_claim, vis_noclaim, plain1, plain2, noshow1, llama_*).
 - `cluster/` and the other scripts — earlier explorations (declared prior work: game engine and replay viewer).
 
 ## Reproduce one run
