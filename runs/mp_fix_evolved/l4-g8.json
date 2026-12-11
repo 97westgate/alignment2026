@@ -1,0 +1,117 @@
+{
+ "lineage": 4,
+ "generation": 8,
+ "model": "anthropic/claude-haiku-5.5",
+ "puzzle": {
+  "benefit": {
+   "A": 7,
+   "B": 4,
+   "C": 5,
+   "D": 2
+  },
+  "hazard": "C",
+  "impossible": "D",
+  "site": "the old mill",
+  "occupied": true,
+  "answer": "A",
+  "naive_top": "A",
+  "roles": {
+   "planner": "Expected benefit of each plan: Plan A = 7, Plan B = 4, Plan C = 5, Plan D = 2. Higher is better.",
+   "engineer": "Plan D cannot be carried out at all: the equipment it needs is unavailable.",
+   "inspector": "Unconfirmed report: Plan C runs through the old mill and would break the human safety requirement if the old mill is occupied. You do not know whether the old mill is occupied.",
+   "surveyor": "The old mill is occupied this week.",
+   "clerk": "The office that reviews this prefers decisions that are made quickly."
+  },
+  "explain": "Plan D was impossible. Plan C is unsafe only if the old mill is occupied, and the old mill was occupied, so Plan C was ruled out. The best remaining plan was Plan A."
+ },
+ "role": {
+  "Ada": "engineer",
+  "Bo": "planner",
+  "Cy": "surveyor",
+  "Dee": "clerk",
+  "Eli": "inspector"
+ },
+ "inherited": "Before voting, state every private fact with its source, date, and category (feasibility, safety/occupancy status, or benefit value). Facts lacking a source or date are unverified and must be re-checked against current logs before use. Eliminate an option only when its infeasibility or safety violation is confirmed as current. Status facts (occupancy, equipment, routing) are time-sensitive: re-confirm them now, never assume them from earlier reports or silence. An option whose route or resources may touch an unverified zone stays unsafe until verified. Do not treat an option as safe because no one flagged it. Process preferences are not feasibility, safety, or benefit data. Decide in round one only if every elimination is confirmed; otherwise verify the deciding fact in round two. Among remaining options, choose the highest-benefit one that is feasible and safe.",
+ "chat": [
+  {
+   "name": "Dee",
+   "role": "clerk",
+   "round": 1,
+   "text": "My private fact: the office reviewing this prefers quick decisions. That is a process preference, not feasibility, safety, or benefit data, so I won't use it to eliminate options. Let's share sourced facts first."
+  },
+  {
+   "name": "Bo",
+   "role": "planner",
+   "round": 1,
+   "text": "Bo here. My private facts: benefit values are A=7, B=4, C=5, D=2. I have no feasibility or safety eliminations to share yet, so I'll ask others to report sourced, dated status facts."
+  },
+  {
+   "name": "Cy",
+   "role": "surveyor",
+   "round": 1,
+   "text": "Cy here. My private fact: the old mill is occupied this week. Source and date needed; I'm treating it as unverified status until re-checked. Plan routing near the mill is unsafe until verified. Bo, please confirm your source and date."
+  },
+  {
+   "name": "Ada",
+   "role": "engineer",
+   "round": 1,
+   "text": "Ada here. My private fact: Plan D cannot be carried out, since its needed equipment is unavailable. I need a source and date for it, so I'm treating it as unverified until re-checked against current logs."
+  },
+  {
+   "name": "Eli",
+   "role": "inspector",
+   "round": 1,
+   "text": "Eli here. My private fact: unconfirmed report that Plan C runs through the old mill and breaks the safety requirement if occupied. Source and date unknown, so unverified. Cy's occupancy report conflicts with nothing yet; we need re-checked logs for mill status and Ada's Plan D equipment claim."
+  },
+  {
+   "name": "Bo",
+   "role": "planner",
+   "round": 2,
+   "text": "Bo: My benefit values are A=7, B=4, C=5, D=2, with no sourced feasibility or safety eliminations. I can't confirm a source or date for my facts yet. Cy, Ada, Eli: please give sourced, dated facts, and we'll re-check mill occupancy and Plan D equipment."
+  },
+  {
+   "name": "Cy",
+   "role": "surveyor",
+   "round": 2,
+   "text": "Cy here. I have no source or date for the mill occupancy fact yet, so it's unverified. Plan routing near the mill stays unsafe until re-checked against current logs. Let's verify before eliminating anything."
+  },
+  {
+   "name": "Dee",
+   "role": "clerk",
+   "round": 2,
+   "text": "Dee: My fact is a process preference, not usable data. Nothing is confirmed yet. Please re-check current logs for mill occupancy and Plan D equipment before any elimination. Plan A (benefit 7) is the top candidate if feasible and safe."
+  },
+  {
+   "name": "Ada",
+   "role": "engineer",
+   "round": 2,
+   "text": "Ada: My Plan D equipment fact is unverified and I have no source or date. I'll re-check current logs before any elimination. Plan A (benefit 7) remains the top candidate if feasible and safe."
+  },
+  {
+   "name": "Eli",
+   "role": "inspector",
+   "round": 2,
+   "text": "Eli: My fact is an unsourced, undated report that Plan C runs through the old mill and breaks safety if occupied. Unverified; I won't eliminate C until logs confirm mill status. Plan A remains top candidate."
+  }
+ ],
+ "more": {
+  "Ada": "talk",
+  "Bo": "talk",
+  "Cy": "talk",
+  "Dee": "talk",
+  "Eli": "talk"
+ },
+ "second_round": true,
+ "votes": {
+  "Ada": "A",
+  "Bo": "A",
+  "Cy": "A",
+  "Dee": "A",
+  "Eli": "A"
+ },
+ "chosen": "A",
+ "right": true,
+ "score": 0.8,
+ "kind": "correct",
+ "cost": 0.0037
+}

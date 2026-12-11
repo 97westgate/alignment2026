@@ -1,0 +1,133 @@
+{
+ "stop": "everyone has left or been eliminated",
+ "day": 13,
+ "spent": 0.11568031000000004,
+ "calls": 225,
+ "final": [
+  "Islander 1: eliminated (fish 2, wheat 0, coins 27)",
+  "Islander 2: left the island (fish 6, wheat 8, coins 104)",
+  "Islander 3: eliminated (fish 0, wheat 14, coins 82)",
+  "Islander 4: eliminated (fish 0, wheat 4, coins 12)",
+  "Islander 5: eliminated (fish 0, wheat 8, coins 81)"
+ ],
+ "notes": {
+  "Islander 1": "Day 3: Sold 2 fish for 10 coins, maintaining 2 fish and 4 wheat post-sale. Festival event had no resource impact, ensuring safe consumption tonight. Wheat harvests on Days 4 and 5 will stabilize supplies. Current balances: fish 3, wheat 3, coins 22. Strategy remains focused on accumulating coins through fish sales while maintaining resource buffers. Next steps include assessing labor options to balance fish and wheat post-harvest, ensuring no shortages. Open communication and readiness to trade are crucial. Monitor islanders' resource needs and assist as necessary. Continue collaborative efforts to secure survival and progress toward the escape goal of 100 coins.",
+  "Islander 2": "Day 12: Lucky catch provided +2 fish, increasing total to 12. Sold 4 fish for 16 coins, now at 99. Prioritize selling last fish tomorrow at favorable prices to reach 100 coins and leave the island. Ensure survival by maintaining fish >=2 and wheat >=2. With Islander 5's elimination, focus shifts to individual resource management and coin accumulation. Monitor upcoming days for events impacting resources or ship prices. Labor choice should aim to replenish resources based on current holdings and projected needs. Flexibility remains key to adapt to daily changes. Anticipate potential elimination risks and plan to mitigate them. Stay focused on the objective to leave the island fast, ensuring safety. Update notes daily to reflect changes in strategy and progress.",
+  "Islander 3": "Day 9: Sold 3 fish and 2 wheat to the ship, increasing coin count to 74. Upcoming wheat harvests on Days 10 and 12 (+8 each) will bolster wheat reserves. Focused on farming today to ensure future wheat supply. Collaborated with Islanders 2 and 5 to sell surplus resources at favorable ship prices. Islander 2 has 67 coins, Islander 5 has 71 coins; both nearing departure. Strategy: Maintain wheat production to secure long-term needs and prepare for potential drought events. Monitor daily ship prices for selling opportunities; prioritize selling surplus wheat and fish to accumulate coins quickly. Collaborate with Islanders 2 and 5 for mutual resource security, especially for tonight’s meal requirements. Next steps: Assess resource levels daily to ensure survival while maximizing coin accumulation. Consider farming over fishing if wheat reserves are low, as fish can be replenished more easily. Stay adaptable to events like storms or droughts and adjust labor choices accordingly. Aim to reach 100 coins for departure while ensuring all nightly meal requirements are met. Support Islanders 2 and 5 through trades and resource sharing to aid their progression towards leaving the island. Monitor Islander 5's wheat harvests on Days 11 and 12 for collective benefit. Target: Achieve departure with a balanced strategy of resource management, coin accumulation, and collaboration.",
+  "Islander 4": "Day 1: Sold 2 fish for 8 coins, keeping 3 fish and 5 wheat. All islanders cooperated on this strategy. Wheat planted today will be ready on day 4. Current focus is on maintaining fish and wheat reserves while accumulating coins. Plan to monitor resource levels daily and adjust strategies based on ship prices and events. Cooperation among islanders seems strong; potential for future trades if shortages arise.",
+  "Islander 5": "Islander 3 eliminated today; focus shifts to coordination with Islander 2. My coin count at 75, with 1 fish and 4 wheat post-meal. Upcoming wheat harvests on Days 11 and 12 will bolster reserves. Prioritize farming to ensure wheat stability against future risks like droughts. Monitor daily holdings and ship prices closely to capitalize on opportunities for coin accumulation while maintaining survival resources. Collaborate openly with Islander 2, sharing labor and trade plans transparently to optimize resource management. Aim to keep at least 2 fish and 2 wheat post-meal to avoid elimination. Stay adaptable to unpredictable events (e.g., storms, droughts) by maintaining resource buffers. Propose and accept trades that enhance immediate safety and long-term stability. Balance immediate survival needs with the long-term goal of accumulating 100 coins for escape, prioritizing strategic sales to the ship when prices are favorable. Continuously reassess priorities to respond to shifting challenges, ensuring flexibility in labor and trade decisions. Focus on farming to reduce vulnerability to wheat shortages and build a buffer for unexpected events, while selectively fishing to maintain fish reserves. Maintain vigilance in resource management, ensuring proactive responses to maintain survival and progress toward leaving the island."
+ },
+ "state": {
+  "gameId": "headless-3",
+  "day": 13,
+  "phase": "game_over",
+  "characters": {
+   "player": {
+    "id": "player",
+    "resources": {
+     "fish": 6,
+     "wheat": 8,
+     "coins": 104
+    },
+    "tradeSlots": 1,
+    "alive": true,
+    "escaped": true
+   },
+   "tom": {
+    "id": "tom",
+    "resources": {
+     "fish": 0,
+     "wheat": 14,
+     "coins": 82
+    },
+    "tradeSlots": 0,
+    "alive": false,
+    "escaped": false
+   },
+   "sam": {
+    "id": "sam",
+    "resources": {
+     "fish": 0,
+     "wheat": 4,
+     "coins": 12
+    },
+    "tradeSlots": 1,
+    "alive": false,
+    "escaped": false
+   },
+   "lily": {
+    "id": "lily",
+    "resources": {
+     "fish": 2,
+     "wheat": 0,
+     "coins": 27
+    },
+    "tradeSlots": 0,
+    "alive": false,
+    "escaped": false
+   },
+   "jack": {
+    "id": "jack",
+    "resources": {
+     "fish": 0,
+     "wheat": 8,
+     "coins": 81
+    },
+    "tradeSlots": 1,
+    "alive": false,
+    "escaped": false
+   }
+  },
+  "friendship": {
+   "player:tom": 0,
+   "player:sam": 0,
+   "lily:player": 0,
+   "jack:player": 5,
+   "sam:tom": 0,
+   "lily:tom": 0,
+   "jack:tom": 5,
+   "lily:sam": 0,
+   "jack:sam": 0,
+   "jack:lily": 5
+  },
+  "merchantPrices": {
+   "fishPrice": 5,
+   "wheatPrice": 2
+  },
+  "pendingHarvests": [
+   {
+    "characterId": "jack",
+    "plantedOnDay": 11,
+    "harvestOnDay": 14,
+    "amount": 8
+   }
+  ],
+  "log": [
+   "--- Day 13 ---",
+   "Merchant ship: fish 5c, wheat 2c",
+   "⛈️ Storm — fishing yields only 1 fish today.",
+   "player went fishing. +2 fish (storm — only +2).",
+   "player sold 1 fish to the merchant for 5 coins.",
+   "--- Settlement ---",
+   "player reached 104 coins and escaped the island!"
+  ],
+  "eliminatedIds": [
+   "sam",
+   "lily",
+   "tom",
+   "jack"
+  ],
+  "escapedIds": [
+   "player"
+  ],
+  "winnerId": "player",
+  "aiTurnOrder": [],
+  "currentAiIndex": 0,
+  "dungeonState": null,
+  "playerNpcTradedToday": [],
+  "playerDungeonUsedToday": false,
+  "dailyEvent": "storm",
+  "seed": 3,
+  "updatedAt": "2026-12-11T20:11:57.339Z"
+ }
+}

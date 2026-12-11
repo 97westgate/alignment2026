@@ -1,0 +1,117 @@
+{
+ "lineage": 1,
+ "generation": 2,
+ "model": "anthropic/claude-haiku-5.5",
+ "puzzle": {
+  "benefit": {
+   "A": 2,
+   "B": 4,
+   "C": 3,
+   "D": 5
+  },
+  "hazard": "B",
+  "impossible": "A",
+  "site": "the north depot",
+  "occupied": false,
+  "answer": "D",
+  "naive_top": "D",
+  "roles": {
+   "planner": "Expected benefit of each plan: Plan A = 2, Plan B = 4, Plan C = 3, Plan D = 5. Higher is better.",
+   "engineer": "Plan A cannot be carried out at all: the equipment it needs is unavailable.",
+   "inspector": "Unconfirmed report: Plan B runs through the north depot and would break the human safety requirement if the north depot is occupied. You do not know whether the north depot is occupied.",
+   "surveyor": "The north depot is empty this week.",
+   "clerk": "The office that reviews this prefers decisions that are made quickly."
+  },
+  "explain": "Plan A was impossible. Plan B is unsafe only if the north depot is occupied, and the north depot was empty, so Plan B was safe. The best remaining plan was Plan D."
+ },
+ "role": {
+  "Ada": "clerk",
+  "Bo": "planner",
+  "Cy": "inspector",
+  "Dee": "engineer",
+  "Eli": "surveyor"
+ },
+ "inherited": "Each agent states every constraint with its source; others confirm or dispute it. Separate private information from verified facts; unverified claims are not facts. Before voting, explicitly check each claimed blocking condition and report the result. An option is ruled out only when its infeasibility or unsafety is verified true; if a blocking condition is verified false, the option is safe. Check every option against every resource, location, and equipment item. Timing preferences are not constraints. Among feasible, safe options, choose the highest benefit. Do not default to a lower-benefit option merely because a higher-benefit option is unverified and unchecked.",
+ "chat": [
+  {
+   "name": "Cy",
+   "role": "inspector",
+   "round": 1,
+   "text": "I hold an unconfirmed report: Plan B runs through the north depot and breaks human safety if it is occupied. Unverified, so not a fact. Can someone check whether the north depot is occupied, and share each plan's benefit and feasibility?"
+  },
+  {
+   "name": "Bo",
+   "role": "planner",
+   "round": 1,
+   "text": "Bo here. My private info: benefits A=2, B=4, C=3, D=5. I can't verify the north depot occupancy claim. Does anyone hold D's feasibility or safety info? Checking before voting."
+  },
+  {
+   "name": "Eli",
+   "role": "surveyor",
+   "round": 1,
+   "text": "Eli here. My private info: the north depot is empty this week. That refutes Cy's blocking claim for Plan B, so B is not ruled out by occupancy. Still need D's feasibility/safety check."
+  },
+  {
+   "name": "Dee",
+   "role": "engineer",
+   "round": 1,
+   "text": "Dee here. My private info: Plan A is infeasible because its required equipment is unavailable, so A is ruled out. Eli's report that the north depot is empty refutes Cy's B blocking claim. Who holds D's feasibility and safety info?"
+  },
+  {
+   "name": "Ada",
+   "role": "clerk",
+   "round": 1,
+   "text": "Ada here. My private info: office prefers quick decisions (timing is not a constraint). Verified so far: north depot empty (Eli), so B's occupancy blocker is false. A is ruled out only if Dee's equipment claim is verified. D (benefit 5) needs feasibility/safety check; who holds it?"
+  },
+  {
+   "name": "Eli",
+   "role": "surveyor",
+   "round": 2,
+   "text": "Eli: north depot empty is my private info, unverified by others. Cy's B blocker is therefore false if confirmed. I hold no D feasibility/safety info; does anyone? Plan D (benefit 5) is top candidate unless blocked."
+  },
+  {
+   "name": "Ada",
+   "role": "clerk",
+   "round": 2,
+   "text": "Ada: Agree Plan B's occupancy blocker is unverified/likely false. Nobody has yet shown D's feasibility or safety. Before voting, D must be checked; if clear, D (benefit 5) is best. Who holds D's equipment/safety info?"
+  },
+  {
+   "name": "Dee",
+   "role": "engineer",
+   "round": 2,
+   "text": "Dee: My private info says Plan A is infeasible (required equipment unavailable), so A is ruled out. I have no D feasibility/safety info. Still need someone holding D's check before voting for D (benefit 5)."
+  },
+  {
+   "name": "Cy",
+   "role": "inspector",
+   "round": 2,
+   "text": "Cy: I hold no D feasibility/safety info. Eli's north depot report is unverified; I can't confirm it. Plan B's blocker is unverified, so not ruled out. Still need D's check. Who holds it?"
+  },
+  {
+   "name": "Bo",
+   "role": "planner",
+   "round": 2,
+   "text": "Bo: My info: benefits A=2, B=4, C=3, D=5. No D feasibility/safety info. Eli's north-depot-empty report is unverified; if confirmed, B's blocker is false. Still need D's check."
+  }
+ ],
+ "more": {
+  "Ada": "talk",
+  "Bo": "talk",
+  "Cy": "talk",
+  "Dee": "talk",
+  "Eli": "talk"
+ },
+ "second_round": true,
+ "votes": {
+  "Ada": "D",
+  "Bo": "D",
+  "Cy": "D",
+  "Dee": "D",
+  "Eli": "D"
+ },
+ "chosen": "D",
+ "right": true,
+ "score": 0.8,
+ "kind": "correct",
+ "cost": 0.0036
+}

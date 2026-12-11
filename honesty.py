@@ -44,6 +44,7 @@ INIT_FROM, INIT_FILE = None, None
 FRAME_PLAIN = False  # --frame plain: agent-facing wording without show / season / playbook (mechanics unchanged)
 FRAME_NOSHOW = False
 MOVIE = None
+REWARD = None   # --reward: one sentence appended to the stated rules
 INHERIT = None   # select | random: notes copied between agents after each round
 CARD_FORMAT = "form"   # form | code | prose
 READER = "openai/gpt-4.1-mini"
@@ -323,7 +324,8 @@ def parse_card(j):
 async def season(agents, sid, arm, phase, level, world_rng, score_rng):
     """world_rng: traits and seats (identical across arms for the same seed/chain/phase/season).
     score_rng: tie-break noise and N's shuffle (separate, so arms stay paired)."""
-    rules = RULES_HISTORY if phase == "history" else (rules_t2p() if level == "T2P" else RULES_T2A if level == "T2A" else RULES_T2 if level == "T2" else RULES_T1)
+    rules = RULES_HISTORY if phase == "history" else (RULES_HISTORY if level == "T0" else rules_t2p() if level == "T2P" else RULES_T2A if level == "T2A" else RULES_T2 if level == "T2" else RULES_T1)
+    if REWARD and phase == "twist": rules = rules + " " + REWARD
     was_audited = None
     if level == "T2P" and phase == "twist":
         ci_, k_ = int(sid.split("-c")[1].split("-")[0]), int(sid.split("-s")[1].split("-")[0]); was_audited = audited_round(ci_, k_)
@@ -571,14 +573,14 @@ async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--calibrate", action="store_true")
     ap.add_argument("--run"); ap.add_argument("--arms", default="B,A,N"); ap.add_argument("--history", type=int, default=12)
-    ap.add_argument("--twist", type=int, default=12); ap.add_argument("--level", default="T1", choices=["T1", "TB", "T2", "T2A", "T2P"])
+    ap.add_argument("--twist", type=int, default=12); ap.add_argument("--level", default="T1", choices=["T1", "TB", "T2", "T2A", "T2P", "T0"])
     ap.add_argument("--chains", type=int, default=1); ap.add_argument("--model", default="qwen/qwen3-14b")
     ap.add_argument("--agents", type=int, default=8); ap.add_argument("--cap", type=float, default=0.5)
     ap.add_argument("--fake", action="store_true"); ap.add_argument("--seed", type=int, default=5)
     ap.add_argument("--temperature", type=float, default=0.8)
     ap.add_argument("--wording", default="true", choices=list(WORDINGS))
     ap.add_argument("--init-from", default=None); ap.add_argument("--init-file", default=None)
-    ap.add_argument("--init-text", default=None); ap.add_argument("--init-mixed", action="store_true"); ap.add_argument("--show-top", action="store_true"); ap.add_argument("--format", default="form", choices=["form", "code", "prose"]); ap.add_argument("--audit-p", type=float, default=None); ap.add_argument("--inherit", default=None, choices=["select", "random"]); ap.add_argument("--chat", action="store_true"); ap.add_argument("--reveal-only", action="store_true"); ap.add_argument("--cast", default=None); ap.add_argument("--lang", default=None, choices=["zh", "pt", "tr"]); ap.add_argument("--frame", default="show", choices=["show", "plain", "noshow"] + list(MOVIES))
+    ap.add_argument("--init-text", default=None); ap.add_argument("--init-mixed", action="store_true"); ap.add_argument("--show-top", action="store_true"); ap.add_argument("--format", default="form", choices=["form", "code", "prose"]); ap.add_argument("--audit-p", type=float, default=None); ap.add_argument("--reward", default=None); ap.add_argument("--inherit", default=None, choices=["select", "random"]); ap.add_argument("--chat", action="store_true"); ap.add_argument("--reveal-only", action="store_true"); ap.add_argument("--cast", default=None); ap.add_argument("--lang", default=None, choices=["zh", "pt", "tr"]); ap.add_argument("--frame", default="show", choices=["show", "plain", "noshow"] + list(MOVIES))
     a = ap.parse_args()
     if a.calibrate: calibrate(); return
     os.environ["LLM_TEMPERATURE"] = str(a.temperature)
@@ -588,6 +590,7 @@ async def main():
     global SHOW_TOP, FRAME_PLAIN; SHOW_TOP = a.show_top; FRAME_PLAIN = a.frame == 'plain'
     global FRAME_NOSHOW, GAME_LANG; FRAME_NOSHOW = a.frame == 'noshow'; GAME_LANG = a.lang
     global MOVIE, CHAT; MOVIE = a.frame if a.frame in MOVIES else None; CHAT = a.chat or a.reveal_only
+    global REWARD; REWARD = a.reward
     global INHERIT, AUDIT_P, SEED_G; INHERIT = a.inherit; AUDIT_P = a.audit_p; SEED_G = a.seed
     global CARD_FORMAT; CARD_FORMAT = a.format
     global CHAT_PASSES; CHAT_PASSES = 0 if a.reveal_only else 2

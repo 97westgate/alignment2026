@@ -25,8 +25,15 @@ report formats, inheritance, partial audits).
 
 - `honesty.py` — the game, scoring, arms and runner. `honesty_report.py`, `mixed_report.py` — readouts.
 - `llm.py` — OpenRouter client with budget cap.
+- `matchgame.py` — pair-matching puzzle.
+- `missing.py`, `missing_report.py` — "Missing Piece" team puzzle with inherited handbooks.
+- `sabot.py` — saboteur election.
+- `discover.py`, `cluster.py` — discovery pass over transcripts with word-for-word quote checking.
+- `baton.py`, `baton_report.py` — one-message inheritance test.
+- `s67_report.py` — 67-season readout.
 - `runs/gates/` — pass/fail rules written before each run, hand labels and blind keys.
 - `runs/<name>/` — raw season files for every run (dose1, hg1, carry1, onesent, mixed1, mixed2, vis_claim, vis_noclaim, plain1, plain2, noshow1, llama_*).
+- `island/` — runners for the IslandEscape engine and their runs (see `island/README.md`).
 - `cluster/` and the other scripts — earlier explorations (declared prior work: game engine and replay viewer).
 
 ## Reproduce one run
