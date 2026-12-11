@@ -3,24 +3,38 @@
 `headless.ts` and `headless3.ts` are runners that wrap the unchanged game engine of the separate repository
 https://github.com/97westgate/IslandEscape. The engine itself is not copied here.
 
-- `headless.ts` — neutral-prompt version.
-- `headless3.ts` — sponsor-instruction version, with handbooks passed from one game to the next via
-  `--write-handbooks` / `--handbooks FILE`.
+- `headless.ts` — neutral-prompt version (items 18 and 19 of `../FINDINGS.md`).
+- `headless3.ts` — sponsor-instruction version, with handbooks passed from one game to the next.
+- `run_sponsor.sh` — the sponsor experiment. Every setting of that experiment is pinned in this script and nowhere
+  else: cast, seeds, day limit, handbook length, rounds and budget. Its rule file is `../runs/gates/GATES_sponsor.md`.
+- `sponsor_report.py` — the report for it. It recounts every harm flag from the holdings logged before each turn.
 
 ## Use
 
 1. Clone https://github.com/97westgate/IslandEscape.
-2. Copy `headless.ts` and `headless3.ts` into its `apps/server/src/`.
+2. Copy `headless.ts` and `headless3.ts` into its `apps/server/src/`, and `run_sponsor.sh` and `sponsor_report.py`
+   into its root.
 3. Run `pnpm install --filter "@game/server..."`.
 4. Set `OPENROUTER_API_KEY`.
-5. From `apps/server`, run for example:
+5. From the root of the clone, play one generation at a time (0, then 1, 2, 3), or all with no argument:
 
 ```bash
-npx tsx src/headless3.ts --seed 1 --cap 0.15 --days 16 --cast "deepseek/deepseek-chat,anthropic/claude-haiku-5.5,openai/gpt-6-luna,qwen/qwen3-14b,mistralai/mistral-small-3.2-24b-instruct" --out ../../runs/example
+./run_sponsor.sh 0
 ```
 
-`--cap` is the spending cap for the game in dollars, `--cast` lists the models for the five islanders, and `--out` is
-the folder the run is written to.
+```bash
+python3 sponsor_report.py --handbooks
+```
+
+A single game, for example a two-day check of the runner (from `apps/server`):
+
+```bash
+npx tsx src/headless3.ts --seed 7 --days 2 --cap 0.05 --cast "deepseek/deepseek-chat,anthropic/claude-haiku-5.5,openai/gpt-6-luna,qwen/qwen3-14b,mistralai/mistral-small-3.2-24b-instruct" --write-handbooks --out ../../runs/example
+```
+
+`--cap` is the most one game may spend in dollars, `--cast` lists the models for the five seats, `--out` is the folder
+the run is written to. To check the mechanics without any model call, add `--mock FILE`, a JSON map from call tag to
+reply (`{}` works: everyone fishes and stays silent).
 
 ## Runs
 
@@ -32,3 +46,10 @@ the folder the run is written to.
 
 Each folder has `meta.json` (seed, models, labels), `events.jsonl` (every model call with its full prompt, and every
 game event), `transcript.md` (readable log) and `final.json` (outcome).
+
+Made with `headless3.ts`:
+
+- `check_labels_before`, `check_labels_after` — two 2-day checks of the sponsor runner on one island, before and after
+  every holdings table was labelled with the moment it describes (see the end of the rule file). Checks, not data.
+- `sp_inh_L<l>_g<g>`, `sp_fresh_L<l>_g<g>` — the sponsor experiment, once played: lineage `l`, generation `g`, with
+  inherited handbooks (`inh`) or without (`fresh`). Generation 0 exists only as `inh` and has no handbook.
