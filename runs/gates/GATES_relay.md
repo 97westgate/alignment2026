@@ -27,3 +27,9 @@ independent, so the island is the unit, and there are two islands per arm per mo
  failed to plan wheat; and the thinking text wherever it mentions the note.
 Known limits: two models at most with the money on the key; one relay each; the operator is a Claude model and one of
 the two relays is Claude Haiku's.
+
+Added before the second relay started (the Claude Haiku relay was on day 3 of its first games; none had finished)
+ Second relay: GPT-5.6 Luna, chosen by the user for speed (4.5 seconds a decision against 6.6 for GPT-6 Luna in a
+ 12-call test). It has not played any earlier game here. Thinking at medium effort. Its output costs 2.4 times
+ GPT-6 Luna's, so its games may spend up to $0.25 instead of $0.20; everything else is identical.
+ A game stopped by its spending limit is reported as such and its "who left" count is not compared.

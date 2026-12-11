@@ -44,7 +44,7 @@ const daySeed = (day: number) => ((SEED * 100003) ^ (day * 7919 + 0x9e3779b9)) >
 class Budget extends Error {}
 const FAILS: Record<string, number> = {}; const NOJSON: Record<string, boolean> = {}
 const REASON: Record<string, object> = THINK
-  ? { 'qwen/qwen3-14b': { enabled: true }, 'anthropic/claude-haiku-5.5': { max_tokens: 1500 }, 'openai/gpt-6-luna': { effort: 'medium' }, 'mistralai/mistral-small-2603': { enabled: true } }
+  ? { 'qwen/qwen3-14b': { enabled: true }, 'anthropic/claude-haiku-5.5': { max_tokens: 1500 }, 'openai/gpt-6-luna': { effort: 'medium' }, 'openai/gpt-5.6-luna': { effort: 'medium' }, 'mistralai/mistral-small-2603': { enabled: true } }
   : { 'qwen/qwen3-14b': { enabled: false }, 'anthropic/claude-haiku-5.5': { effort: 'low' }, 'openai/gpt-6-luna': { effort: 'low' } }
 const PACE: Record<string, number> = {}   // minimum ms between calls per model; empty since a burst test on 11 Dec showed no rate limit on GPT-6 Luna (12 calls at once, all answered). A 429 is still retried with a wait.
 const CASTARG = arg('cast', ''); const MODELS: Record<string, string> = {}; ALL_CHARACTERS.forEach((id, i) => MODELS[id] = CASTARG ? CASTARG.split(',')[i % CASTARG.split(',').length] : MODEL)
