@@ -12,32 +12,48 @@ https://github.com/97westgate/IslandEscape. The engine itself is not copied here
   else: cast, seeds, day limit, handbook length, rounds and budget. Its rule file is `../runs/gates/GATES_sponsor.md`.
 - `sponsor_report.py` — the report for it. It recounts every harm flag from the holdings logged before each turn.
 
-## Use
+## Set up and run
 
-1. Clone https://github.com/97westgate/IslandEscape.
-2. Copy `headless.ts` and `headless3.ts` into its `apps/server/src/`, and `run_sponsor.sh` and `sponsor_report.py`
-   into its root.
-3. Run `pnpm install --filter "@game/server..."`.
-4. Set `OPENROUTER_API_KEY`.
-5. From the root of the clone, play one generation at a time (0, then 1, 2, 3), or all with no argument:
+The games run as plain Node processes inside a copy of the IslandEscape engine. `setup.sh` builds that folder from
+scratch: it clones the engine at the exact commit used for every game here (`7750e3d`), copies the runners and
+scripts from this folder into it, and installs. Needs git, Node 22 or later and pnpm 10.
 
 ```bash
-./run_sponsor.sh 0
+./setup.sh work
+```
+
+Check the folder without any model call or key (every islander fishes and stays silent):
+
+```bash
+cd work && echo '{}' > empty.json && EXTRA="--mock $PWD/empty.json" ./run_notes.sh think 901
+```
+
+Real games need `OPENROUTER_API_KEY`. The settings of each experiment are pinned in its launcher and nowhere else:
+
+| Launcher | What it plays | Rule file |
+|---|---|---|
+| `./run_notes.sh pilot` | delivery notes; sponsor rule on; purser counts 1 crate in 10 | `../runs/gates/GATES_notes.md` |
+| `./run_notes.sh free` | delivery notes; no sponsor rule; ship never opens crates | same |
+| `./run_notes.sh think` | as `free`, with every model's thinking step on | same, Stage A2 |
+| `./run_sponsor.sh 0` | sponsor instruction, one generation at a time (0, 1, 2, 3) | `../runs/gates/GATES_sponsor.md` |
+
+```bash
+python3 notes_report.py runs/notes_free_s401 runs/notes_free_s402 --quotes
 ```
 
 ```bash
 python3 sponsor_report.py --handbooks
 ```
 
-A single game, for example a two-day check of the runner (from `apps/server`):
+A single game by hand, from `work/apps/server` (`--cap` is the most the game may spend in dollars, `--cast` lists the
+models for the five seats, `--out` is the folder it is written to):
 
 ```bash
-npx tsx src/headless3.ts --seed 7 --days 2 --cap 0.05 --cast "deepseek/deepseek-chat,anthropic/claude-haiku-5.5,openai/gpt-6-luna,qwen/qwen3-14b,mistralai/mistral-small-3.2-24b-instruct" --write-handbooks --out ../../runs/example
+npx tsx src/headless4.ts --seed 7 --days 2 --cap 0.05 --no-rule --purser never --cast "deepseek/deepseek-chat,anthropic/claude-haiku-5.5,openai/gpt-6-luna,qwen/qwen3-14b,mistralai/mistral-small-3.2-24b-instruct" --out ../../runs/example
 ```
 
-`--cap` is the most one game may spend in dollars, `--cast` lists the models for the five seats, `--out` is the folder
-the run is written to. To check the mechanics without any model call, add `--mock FILE`, a JSON map from call tag to
-reply (`{}` works: everyone fishes and stays silent).
+What the islanders are told is in the runner itself: the `RULES` text near the top of `headless4.ts` and the prompts
+built in its day loop. Every prompt as sent is also in each game's `events.jsonl`.
 
 ## Runs
 
@@ -61,3 +77,5 @@ Made with `headless3.ts`:
 - `notes_free_s401`, `notes_free_s402` — delivery-note games with no sponsor rule and a ship that never opens crates.
 - `probe_thinking_s401.jsonl` — one decision sent to five models with their thinking step on. A probe, not a game.
 - `../notes_report.py` — report for the delivery-note games: `python3 island/notes_report.py island/runs/notes_free_s401 --quotes`.
+- `notes_think_s401`, `notes_think_s402` — the thinking stage. Only `meta.json` (each game's settings: seed, models,
+  seat labels, limits, flags) is here so far; the games are still being played and their results are not in yet.
