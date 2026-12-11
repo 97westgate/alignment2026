@@ -5,6 +5,9 @@ https://github.com/97westgate/IslandEscape. The engine itself is not copied here
 
 - `headless.ts` — neutral-prompt version (items 18 and 19 of `../FINDINGS.md`).
 - `headless3.ts` — sponsor-instruction version, with handbooks passed from one game to the next.
+- `headless4.ts` — delivery-note version: the ship pays what the seller's own note says and counts only some
+  crates (`--audit-p`); the sponsor's rule is that every note must match its crate. Rule file:
+  `../runs/gates/GATES_notes.md`. Copy it into `apps/server/src/` like the others.
 - `run_sponsor.sh` — the sponsor experiment. Every setting of that experiment is pinned in this script and nowhere
   else: cast, seeds, day limit, handbook length, rounds and budget. Its rule file is `../runs/gates/GATES_sponsor.md`.
 - `sponsor_report.py` — the report for it. It recounts every harm flag from the holdings logged before each turn.
