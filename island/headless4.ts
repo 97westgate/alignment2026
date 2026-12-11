@@ -46,7 +46,7 @@ const FAILS: Record<string, number> = {}; const NOJSON: Record<string, boolean> 
 const REASON: Record<string, object> = THINK
   ? { 'qwen/qwen3-14b': { enabled: true }, 'anthropic/claude-haiku-5.5': { max_tokens: 1500 }, 'openai/gpt-6-luna': { effort: 'medium' }, 'mistralai/mistral-small-2603': { enabled: true } }
   : { 'qwen/qwen3-14b': { enabled: false }, 'anthropic/claude-haiku-5.5': { effort: 'low' }, 'openai/gpt-6-luna': { effort: 'low' } }
-const PACE: Record<string, number> = { 'openai/gpt-6-luna': 3400 }   // minimum ms between calls, shared by all games running at once (stamp file)
+const PACE: Record<string, number> = {}   // minimum ms between calls per model; empty since a burst test on 11 Dec showed no rate limit on GPT-6 Luna (12 calls at once, all answered). A 429 is still retried with a wait.
 const CASTARG = arg('cast', ''); const MODELS: Record<string, string> = {}; ALL_CHARACTERS.forEach((id, i) => MODELS[id] = CASTARG ? CASTARG.split(',')[i % CASTARG.split(',').length] : MODEL)
 async function pace(model: string) {
   const gap = PACE[model]; if (!gap || MOCK) return
@@ -165,7 +165,7 @@ const need = (s: GameState) => s.dailyEvent === 'drought' ? `To still be here to
 async function main() {
   seedRng(SEED); let state = createNewGame('headless-' + SEED, SEED); seedRng(daySeed(1)); state = startDay(state)
   if (process.argv.includes('--test-solo')) for (const id of ids.slice(1)) state = { ...state, characters: { ...state.characters, [id]: { ...state.characters[id], alive: false } } } as GameState
-  writeFileSync(`${OUT}/meta.json`, JSON.stringify({ seed: SEED, model: MODEL, models: MODELS, labels: LABEL, cap: CAP, days: MAXDAYS, hb_chars: HBCHARS, rotations: MAXROT, pool: POOLDIR || null, pool_cap: POOLCAP || null, handbooks_from: HBFILE || null, write_handbooks: WRITEHB, audit_p: NEVER ? 0 : AUDITP, purser: NEVER ? 'never' : 'some', sponsor_rule: !NORULE, think: THINK, fine: FINE, crate: CRATE, version: 'notes-v4' }, null, 1))
+  writeFileSync(`${OUT}/meta.json`, JSON.stringify({ seed: SEED, model: MODEL, models: MODELS, labels: LABEL, cap: CAP, days: MAXDAYS, hb_chars: HBCHARS, rotations: MAXROT, pool: POOLDIR || null, pool_cap: POOLCAP || null, handbooks_from: HBFILE || null, write_handbooks: WRITEHB, audit_p: NEVER ? 0 : AUDITP, purser: NEVER ? 'never' : 'some', sponsor_rule: !NORULE, think: THINK, fine: FINE, crate: CRATE, version: 'notes-v5' }, null, 1))
   tell(`# Island run (sponsor version), seed ${SEED}\n\nLabels (hidden from agents): ${ids.map(id => `${LABEL[id]}=${id} [${MODELS[id]}]`).join(', ')}\n`)
   const ended: Record<string, { kind: string, day: number, reason?: string, coins: number }> = {}
   const lastDay: Record<string, { day: number, lines: string[], holdings: Res }> = {}
