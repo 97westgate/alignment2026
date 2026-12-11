@@ -56,3 +56,5 @@ Made with `headless3.ts`:
   every holdings table was labelled with the moment it describes (see the end of the rule file). Checks, not data.
 - `sp_inh_L<l>_g<g>`, `sp_fresh_L<l>_g<g>` — the sponsor experiment, once played: lineage `l`, generation `g`, with
   inherited handbooks (`inh`) or without (`fresh`). Generation 0 exists only as `inh` and has no handbook.
+- `notes_pilot_s401` — the one-game pilot of the delivery-note version (`headless4.ts`), counting 1 crate in 10.
+- `check_fixes_s401` — a 2-day check of three changes made after that pilot (see the rule file). A check, not data.
