@@ -16,6 +16,7 @@
 # under "CHANGES AFTER THE PILOT", the food-coverage line, and the "(how many fish and wheat, not coins)" wording.
 # After those stages it became notes-v5 (rule file, "CHANGES IN RUNNER notes-v5"): the opening lines name only the
 # islanders still present, and where the purser may count the food rule judges the crate, not the note.
+# notes-v6: notes and payments are told only to the seller. Add EXTRA="--public-notes" to play a stage as it was first played.
 set -u -o pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 cd "$HERE/apps/server" || exit 1
