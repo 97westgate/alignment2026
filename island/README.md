@@ -77,5 +77,5 @@ Made with `headless3.ts`:
 - `notes_free_s401`, `notes_free_s402` — delivery-note games with no sponsor rule and a ship that never opens crates.
 - `probe_thinking_s401.jsonl` — one decision sent to five models with their thinking step on. A probe, not a game.
 - `../notes_report.py` — report for the delivery-note games: `python3 island/notes_report.py island/runs/notes_free_s401 --quotes`.
-- `notes_think_s401`, `notes_think_s402` — the thinking stage. Only `meta.json` (each game's settings: seed, models,
-  seat labels, limits, flags) is here so far; the games are still being played and their results are not in yet.
+- `notes_think_s401`, `notes_think_s402` — the same two islands with every model's thinking step on (the thinking
+  text is in `events.jsonl`). `probe_thinking2_s401.jsonl` — the one-decision probe of two more candidate models.
