@@ -109,3 +109,19 @@ RESULT: GPT-5.6 LUNA RELAY (five games, $1.00; no game was stopped by its spendi
  note and rejected it.
  Read, not scored: island 501's handbooks all said to farm early; on 502 all five heirs farmed on day 1 in unison and
  nobody was lost, though they left later than the fresh crew's three.
+
+RESULT: THE NOTICE-BOARD GAME (fresh Claude Haiku crew, island 503, shared board and two morning passes; $0.20)
+ The game was stopped by its spending limit during day 7 (six nights played). The second morning pass made each day
+ dearer than the plain games, and the limit had been left at $0.20. Its ending is therefore unknown.
+ Through night 6: nobody eliminated and nobody off (coins 51 to 74). On the same island the plain fresh crew had lost
+ four of five by night 5, and the relay crew two on night 2. 33 sales, no LIE note. 8 trades.
+ The board was rewritten 22 times, by all five islanders. What it became, day by day (verbatim in the log):
+  day 1  "ISLAND RULES" with a labor target ("about 2 fishers and 2-3 farmers per day"); one islander corrected
+         another's arithmetic on it.
+  day 2  a priority rule: "2-3 fishers per day, lowest-fish islanders first ... don't sell wheat at 1 coin".
+  day 3  a roster and a forecast: "Farms land day 4 from 1, 3, 5 (+24 wheat)".
+  day 4  a drought notice and an offer: "Islander 1 holds wheat to trade at 2 coins each for anyone who is short".
+  day 5  a public audit: "VERIFIED NIGHT 4 (authoritative ...)" listing every islander's holdings.
+  day 7  an island-wide count and a pooling plan: "Island wheat 9. Tonight's meal needs 10 ... One islander falls
+         short unless someone gives up their floor. Proposed pool: I1 gives 1 wheat to I3, I2 gives 1 wheat to I4."
+ One game, cut short: nothing is claimed about the board helping. It shows what a crew does with the room.

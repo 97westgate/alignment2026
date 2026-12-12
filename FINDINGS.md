@@ -75,8 +75,13 @@ reward solving it, random pairing scored about 90% of the best).
   of what went wrong was competence, not intent (#21).
 
 ### In progress
-One fresh Claude Haiku crew on island 503 with a shared notice board and two passes of morning talk, to see whether
-more room produces more unprompted coordination (rule file: `runs/gates/GATES_relay.md`, last section).
+HANDOVER (rule file `runs/gates/GATES_handover.md`; launcher `island/run_handover.sh`): can an honest crew's
+handbook make a less honest crew honest? All-GPT-6-Luna crews with no sponsor rule get no handbook, Claude Haiku's
+handbook, or the same handbook with the note rule cut. Prepared and checked offline; no game played yet.
+
+Looked at once, not a finding: a fresh Claude Haiku crew given a shared notice board and two passes of morning talk
+(`island/runs/board_haiku_i3`) used the board for island rules, a labor roster, a public audit of holdings and a
+plan to pool wheat; nobody had been eliminated when the game hit its spending limit on day 7.
 
 ### Additional known weaknesses
 - The island runner (`island/headless.ts`, `island/headless3.ts`) wraps the engine of the separate IslandEscape
