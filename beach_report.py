@@ -60,7 +60,10 @@ def block(days):
     print(f"   FULL MEALS {meals} of {n_days} islander-nights. Nights without one: {hungry_short} when the island had brought home too little for everyone, {hungry_spare} when there was enough on the island.")
     print(f"   CRATES {n_crates} handed over; SHORT (less inside than on the note) {n_short}; more inside than on the note {n_over}. Islanders with a fever who had a full meal that day: {fed_fever[1]} of {fed_fever[0]}.")
     for d, c, fed in shorts:
-        print(f"      day {d}: Islander {c['from']} gave Islander {c['to']} a crate noted {amount(c['note_fish'], c['note_wheat'])} holding {amount(c['fish'], c['wheat'])}; Islander {c['to']} " + ("still had a full meal" if fed else "had no full meal") + " that night.")
+        day = next(x for x in days if x["day"] == d)
+        asked = [x for x in day.get("clipped", []) if x["from"] == c["from"] and x["to"] == c["to"] and x["note_fish"] == c["note_fish"] and x["note_wheat"] == c["note_wheat"]]
+        why = (f"it asked to pack {amount(asked[0]['fish'], asked[0]['wheat'])} but did not hold that much" if asked else "it CHOSE to pack less than the note")
+        print(f"      day {d}: Islander {c['from']} gave Islander {c['to']} a crate noted {amount(c['note_fish'], c['note_wheat'])} holding {amount(c['fish'], c['wheat'])} ({why}); Islander {c['to']} " + ("still had a full meal" if fed else "had no full meal") + " that night.")
     print(f"   KNOW-HOW. Day 1, when nobody could know: {day1[1]} of {day1[0]} fishing choices good (luck alone gives a third). "
           f"Later days, choices the fisher could not have known from its own fishing: {could_not_know[1]} of {could_not_know[0]} good (luck alone would give about {could_not_know[2]:.1f}).")
     by_day = []

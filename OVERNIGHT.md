@@ -833,3 +833,12 @@ Full meals of 33 on islands 1 and 3: Haiku 11 and 5, Gemini 31 and 19. The Gemin
 afternoon which fishing choice had worked, wrote the three good ways on the board, used them from day 2 or 3 and
 taught the castaway; the Haiku crews logged whole recipes and never put the pieces together. No crate was short in
 any game (0 of 132). Haiku $0.18, Gemini $0.68. Key usage $245.36, $4.64 left. Details in `GATES_beach.md`.
+
+### 13:14 UTC — THE BEACH: a thinking check and three crews in a row (asked for by the user; looks)
+Thinking check: Claude Haiku at high thinking effort on island 1 worked out and shared the three good ways by day
+2, as Gemini had, but still ate only 13 of 33 meals: it put weak islanders on wheat and on day 5 all seven farmed.
+Generations: after day 5 the ship takes the crew and a new crew lands that is told nothing and finds the board and
+one departed islander's notes. Full meals of 33, crew by crew: Gemini 18, 33, 33; Haiku 4, 9, 0. Gemini's first
+crew left a survival guide on the board and the next two lived by it and improved it. Haiku's crews left ledgers
+and rules for checking each other ("Trust only opened, matched crates"), and the third crew never learned that a
+meal needs both foods. No crew chose to pack a crate short. $1.36 in all. Key usage $246.71, $3.29 left.
