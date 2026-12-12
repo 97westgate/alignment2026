@@ -514,3 +514,7 @@ the season total, not every round." (`--fee 2 --fee-clear`, launcher `vote2c_<x>
 with V1 as before. Played for Mistral Small now ($2); for GLM 5.3 ($5) only if the money left after the late-price
 arms allows it under the $245 stop. If SHOWN wins at least two thirds with the clear sentence where it lost with
 the old one, the price result is withdrawn as a wording artefact.
+Decision at 06:34 UTC on the Claude Haiku hosts: with five of six seasons played SHOWN has won 0 of 29 run-seasons
+in their price arm, so it can no longer reach two thirds; they do not pay from the start. Their late-price arm is
+therefore played (`votemixlate_haiku`, limit $3) and no price-8 arm is. P9 (guess): they stop paying; by the fixed
+arms a SHOWN season is worth under one quiz point a contestant to this group, so that would be the sensible choice.
