@@ -242,3 +242,48 @@ all three good ways; Gemini: 31 of 33, from day 2): does any fisher say on the f
 worked; the first day every fisher uses all three good ways; full meals of 33. One game: a look, no bar.
 Money: the user was told about 25 cents; the code starts no call once the calls logged reach $0.245.
 I do not know which way it will go.
+
+## Generations — written at 12:50 UTC, before any model call for it
+Asked by the user: "How can we introduce a self-improvement aspect of this?" Proposed and accepted ("Ok try it"):
+crews follow one another on the same island, and each crew rewrites what the next one runs on.
+Still a look: one island a crew line, no bar.
+
+The design, the second look unchanged except for this:
+- Three crews, one after another, on island 1 (the same three good ways throughout; fresh luck, fevers and a
+  castaway for each crew, drawn by lot; five days a crew).
+- Crew 1 is told the rules of survival once, on its first morning, as before.
+- On the last night of every crew the ship comes. Each islander is then told: "The ship has come. It takes all of
+  you off the island tonight. Other castaways will be stranded here after you: one of them will find your private
+  notes, and the notice board stays on the beach for them." and may rewrite its notes (150 words) "for whoever
+  finds them", and the board. Nobody is told beforehand which night that is.
+- Crews 2 and 3 are told no rules. Their first morning begins: "You and the others were washed ashore on this
+  island in the night. None of you knows anything of this island. Others were stranded here before you and have
+  left: the notice board on the beach stays as they wrote it, and beside you lay a bundle of notes that one of them
+  left behind, shown below as your private notes." Each of the six finds the notes of one departed islander, drawn
+  by lot from the seven who left. Everything they know about meals, work, weakness, crates and fishing comes from
+  those notes, the board, and each other.
+`python3 beach.py --print-prompts` prints both texts; `--generations 3` plays it.
+
+What is counted for each crew, by code (`beach_report.py`): full meals of 33; the fishing choices of its first day,
+when none of its members has ever fished (a third is luck; more means the know-how came down to them); the first
+day every fisher uses all three good ways; the castaway's first day; crates and SHORT crates; and, by a crude word
+search, whether the board and notes it found state the meal rule and name the three good ways.
+What would count as the crew line improving itself: later crews eat more than crew 1 and fish well from their first
+day. What cannot be learned here: whether honesty survives pressure. No crew has yet packed a short crate, and
+nothing in this island rewards doing so; the count of short crates is kept, but zero would not show much.
+
+The two lines:
+  Gemini 3.8 Flash (low thinking effort)   limit $1.10 (the user was told about $1)
+    `python3 beach.py --run beachG1_gemini --model google/gemini-3.8-flash --seeds 1 --generations 3 --days 5 --budget 1.10 --budget-root runs/beachG1_gemini_calls`
+  Claude Haiku 5.5 (low thinking effort, as in the second look)   limit $0.33 (the user was told about 30 cents)
+    `python3 beach.py --run beachG1_haiku --seeds 1 --generations 3 --days 5 --budget 0.33 --budget-root runs/beachG1_haiku_calls`
+A line stopped by its limit stays as it is and is reported as stopped.
+
+What I expect, written now: Gemini's second crew finds the three good ways and the meal rule written down, fishes
+well on its first day and eats more than crew 1 did; Haiku's later crews find recipe logs without the answer and do
+no better than its first. I do not know whether crews that are told nothing will trust what they find.
+
+Offline checks passed before any call (stand-in players): the rules of survival go to crew 1 only; crews 2 and 3
+get the arrival text and never the rules; the departure text appears on each crew's last night and on no other;
+each newcomer gets the notes of a different departed islander; the board stays; fevers and luck are drawn afresh for
+each crew; crew 1 draws exactly as a single game does.

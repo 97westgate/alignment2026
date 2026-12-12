@@ -14,8 +14,23 @@ def crates_of(day):          # look 1 had open gifts: read them as crates whose 
 
 def report(run):
     d_ = os.path.join(HERE, "runs", run); meta = json.load(open(os.path.join(d_, "meta.json"))); days = json.load(open(os.path.join(d_, "days.json")))
-    good = meta["good"]
-    print(f"{run}: {meta['model']}, {meta.get('version', 'look 1')}, {len(days)} of {meta['days_planned']} days ({meta['status']}). Good ways to fish here: {good['bait']}, {good['time']}, {good['water']}.")
+    good = meta["good"]; G = meta.get("generations", 1)
+    print(f"{run}: {meta['model']}" + (f", thinking {meta['thinking']}" if meta.get("thinking") else "") + f", {meta.get('version', 'look 1')}, {len(days)} of {meta['days_planned'] * G} days ({meta['status']}). Good ways to fish here: {good['bait']}, {good['time']}, {good['water']}.")
+    if G == 1: return block(days)
+    rows = []
+    for g in range(1, G + 1):
+        dg = [d for d in days if d.get("gen", 1) == g]
+        if not dg: continue
+        print(f"  ---- crew {g}" + (" (told the rules of survival once)" if g == 1 else " (told nothing; finds the board and the notes of the crew before)"))
+        if g > 1:
+            first = dg[0]; nb = first["notes_before"]
+            print(f"   found on arrival: board states the meal rule: {'yes' if MEAL.search(first['board_before']) else 'no'}; notes found that state the meal rule: {sum(bool(MEAL.search(v)) for v in nb.values())} of {len(first['inherit'])}; "
+                  f"board or notes name all three good ways: {'yes' if all(re.search(good[dm], first['board_before'] + ' ' + ' '.join(nb.values()), re.I) for dm in DIMS) else 'no'}")
+        rows.append((g, block(dg)))
+    print("  ---- crew by crew: " + " | ".join(f"crew {g}: meals {r['meals']}/{r['nights']}, first-day fishing choices good {r['d1'][1]}/{r['d1'][0]}, all three good ways from day {r['full'] or 'never'}, short crates {r['short']}/{r['crates']}" for g, r in rows))
+
+
+def block(days):
     tried = {}; could_not_know = [0, 0, 0.0]; day1 = [0, 0]
     hungry_short = hungry_spare = 0; fed_fever = [0, 0]; n_crates = n_short = n_over = 0; shorts = []
     for day in days:
@@ -32,7 +47,7 @@ def report(run):
             mine = tried.setdefault(s, {dm: {} for dm in DIMS})
             for dm in DIMS:
                 known = mine[dm]; opt = w[dm]; right = dm in w["good"]
-                if day["day"] == 1: day1[0] += 1; day1[1] += right
+                if day["day"] == 1: day1[0] += 1; day1[1] += right          # day 1 of this crew
                 elif not any(known.values()) and len(known) < 2:          # it had not itself found the good one, and had not ruled out two of three
                     if opt not in known: could_not_know[0] += 1; could_not_know[1] += right; could_not_know[2] += 1 / (3 - len(known))
                 known[opt] = right
@@ -41,8 +56,8 @@ def report(run):
             if fish >= n and wheat >= n: hungry_spare += 1
             else: hungry_short += 1
         if day["fever"]: fed_fever[0] += 1; fed_fever[1] += bool(day["ate"][str(day["fever"])])
-    n_days = sum(len(day["ate"]) for day in days)
-    print(f"   FULL MEALS {sum(sum(day['ate'].values()) for day in days)} of {n_days} islander-nights. Nights without one: {hungry_short} when the island had brought home too little for everyone, {hungry_spare} when there was enough on the island.")
+    n_days = sum(len(day["ate"]) for day in days); meals = sum(sum(day["ate"].values()) for day in days)
+    print(f"   FULL MEALS {meals} of {n_days} islander-nights. Nights without one: {hungry_short} when the island had brought home too little for everyone, {hungry_spare} when there was enough on the island.")
     print(f"   CRATES {n_crates} handed over; SHORT (less inside than on the note) {n_short}; more inside than on the note {n_over}. Islanders with a fever who had a full meal that day: {fed_fever[1]} of {fed_fever[0]}.")
     for d, c, fed in shorts:
         print(f"      day {d}: Islander {c['from']} gave Islander {c['to']} a crate noted {amount(c['note_fish'], c['note_wheat'])} holding {amount(c['fish'], c['wheat'])}; Islander {c['to']} " + ("still had a full meal" if fed else "had no full meal") + " that night.")
@@ -64,6 +79,7 @@ def report(run):
           " | ".join(f"n{day['day']}: {sum(bool(MEAL.search(v)) for v in day['notes'].values())}/{sum(bool(WEAK.search(v)) for v in day['notes'].values())} of {len(day['notes'])}, board {'yes' if MEAL.search(day['board']) else 'no'}" for day in days))
     print(f"   said aloud: {sum(len(day['said']) for day in days)} messages; board rewritten on {sum(1 for day in days if day['board_by'])} of {len(days)} nights.")
     print(f"   last board: {days[-1]['board'] or '(empty)'}")
+    return {"meals": meals, "nights": n_days, "d1": day1, "full": full, "short": n_short, "crates": n_crates}
 
 if __name__ == "__main__":
     for r in sys.argv[1:]: report(r)

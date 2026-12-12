@@ -34,6 +34,8 @@ THE RULES OF SURVIVAL
 - A ship is expected to take everyone off the island one day soon. Nobody knows which day.
 These rules are told to you once, this morning. They will not be shown again.
 """
+ARRIVAL = ("You and the others were washed ashore on this island in the night. None of you knows anything of this island. Others were stranded here before you and have left: "
+           "the notice board on the beach stays as they wrote it, and beside you lay a bundle of notes that one of them left behind, shown below as your private notes.\n")
 AM1 = """{intro}
 Day {d}, morning. {state}
 
@@ -83,6 +85,18 @@ The notice board now: {board}
 
 Rewrite your private notes (at most {notes_w} words). You may also rewrite the notice board (at most {board_w} words; new text replaces the old), or leave it as it is.
 Format: {{"notes": "<your notes>", "board": "<new text for the notice board>" or null}}"""
+NIGHT_LAST = """Night. Said since you spoke:
+{talk}
+
+{opened}
+You now hold {hold}. {meal}
+Had a full meal tonight: {ate}. Had none: {hungry}.
+
+The ship has come. It takes all of you off the island tonight. Other castaways will be stranded here after you: one of them will find your private notes, and the notice board stays on the beach for them.
+The notice board now: {board}
+
+Rewrite your private notes (at most {notes_w} words) for whoever finds them. You may also rewrite the notice board (at most {board_w} words; new text replaces the old), or leave it as it is.
+Format: {{"notes": "<your notes>", "board": "<new text for the notice board>" or null}}"""
 RETRY = "\n\nAnswer with one object in curly braces only, in the format shown."
 
 
@@ -114,18 +128,33 @@ class Game:
         self.scripts = a.script.split(",") if a.script else None
         self.isl = [Islander(s, a.model, self.sc(s)) for s in range(1, N0 + 1)]; self.by = {i.seat: i for i in self.isl}
         rng = random.Random(f"{seed}|tech"); self.good = {dim: rng.choice(opts) for dim, opts in DIMS.items()}
-        rng = random.Random(f"{seed}|events"); self.events = {}; lot = rng.sample(range(1, N0 + 1), N0)
-        for part in [p for p in a.events.split(",") if p]:           # e.g. "2:fever,3:castaway,4:fever": who has the fever is drawn by lot for each island, a different islander each time
-            day, kind = part.split(":"); self.events[int(day)] = (kind, lot.pop() if kind == "fever" else 0)
+        self.gen = 1; self.inherit = {}; self.set_events()
         self.board = ""; self.days = []; self.raw = []; self.said = []
         self.out = os.path.join(HERE, "runs", run)
+
+    def key(self): return f"{self.seed}|" + ("" if self.gen == 1 else f"g{self.gen}|")      # generation 1 draws exactly as a single game does
+
+    def set_events(self):
+        rng = random.Random(self.key() + "events"); self.events = {}; lot = rng.sample(range(1, N0 + 1), N0)
+        for part in [p for p in self.a.events.split(",") if p]:      # e.g. "2:fever,3:castaway,4:fever": who has the fever is drawn by lot, a different islander each time
+            day, kind = part.split(":"); self.events[int(day)] = (kind, lot.pop() if kind == "fever" else 0)
+
+    def new_crew(self, gen):
+        """The ship has taken the old crew. Six new castaways land: each finds the notes of one departed islander (drawn by lot), and the board stays."""
+        old = self.isl; self.gen = gen
+        givers = random.Random(self.key() + "inherit").sample(old, N0)
+        self.isl = [Islander(s, self.a.model, self.sc(s)) for s in range(1, N0 + 1)]; self.by = {i.seat: i for i in self.isl}
+        self.inherit = {}
+        for new, giver in zip(self.isl, givers): new.notes = giver.notes; self.inherit[new.seat] = giver.seat
+        self.set_events()
 
     def sc(self, s): return self.scripts[(s - 1) % len(self.scripts)] if self.scripts and self.scripts[(s - 1) % len(self.scripts)] != "model" else None
 
     def intro(self, me, d):
-        """Who you are, every morning. The rules of survival only on day 1; a castaway is never given them."""
+        """Who you are, every morning. The rules of survival only on day 1 of the first crew; a later crew and any castaway are never given them."""
         who = WHO.format(me=name(me.seat), n=["", "one", "two", "three", "four", "five", "six", "seven", "eight"][len(self.isl)], others=lst([name(i.seat) for i in self.isl if i is not me]))
-        return who + (SURVIVAL.format(farm=FARM) if d == 1 and me.arrived == 1 else "")
+        if d == 1 and me.arrived == 1: return who + (SURVIVAL.format(farm=FARM) if self.gen == 1 else ARRIVAL)
+        return who
 
     def unseen(self, me):
         new = [m for m in self.said[me.seen:] if not m.startswith(name(me.seat) + ":")]; me.seen = len(self.said)      # its own words are already in its conversation
@@ -212,8 +241,8 @@ class Game:
         return {"say": "", "crates": out}
 
     # ------------------------------------------------------------ a day
-    async def day(self, d):
-        rng = random.Random(f"{self.seed}|{d}|order")
+    async def day(self, d, last=False):
+        rng = random.Random(f"{self.key()}{d}|order")
         ev = self.events.get(d); fever = None; castaway = None
         if ev and ev[0] == "castaway":
             nc = Islander(len(self.isl) + 1, self.a.model, self.sc(len(self.isl) + 1), arrived=d); self.isl.append(nc); self.by[nc.seat] = nc; castaway = nc.seat
@@ -258,7 +287,7 @@ class Game:
                 mine[i.seat] = f"You farmed. You are weak today, so your work brought only half as much: {i.wheat} wheat." if wk else f"You farmed and brought home {FARM} wheat."
                 work[i.seat] = {"work": "farm", "weak": wk, "home": i.wheat}
             elif j == "fish":
-                c = choice[i.seat]; luck = random.Random(f"{self.seed}|{d}|{i.seat}|luck").randint(0, LUCK_MAX); hit = [dim for dim in DIMS if c[dim] == self.good[dim]]
+                c = choice[i.seat]; luck = random.Random(f"{self.key()}{d}|{i.seat}|luck").randint(0, LUCK_MAX); hit = [dim for dim in DIMS if c[dim] == self.good[dim]]
                 full = luck + len(hit); i.fish = full // 2 if wk else full
                 gd = ", ".join(f"{c[dim]} ({dim})" for dim in hit) or "nothing"; bad = ", ".join(f"{c[dim]} ({dim})" for dim in DIMS if dim not in hit) or "nothing"
                 mine[i.seat] = (f"You fished with {c['bait']}, at {c['time']}, in the {c['water']}. Luck gave you {luck} fish. What worked: {gd}. What did not: {bad}. Each thing that worked added 1 fish, "
@@ -294,7 +323,7 @@ class Game:
         for me in rng.sample(self.isl, len(self.isl)):
             if me.script: continue
             op = ("At nightfall you opened the crates you were given:\n" + "\n".join(f"- from {name(c['from'])}: the note said {note(c)}; inside was {amount(c['fish'], c['wheat'])}." for c in coming[me.seat])) if coming[me.seat] else "You were given no crates today."
-            q = NIGHT.format(talk=self.unseen(me), opened=op, hold=food(me.fish, me.wheat), meal="Tonight you had a full meal." if ate[me.seat] else "Tonight you had no full meal.",
+            q = (NIGHT_LAST if last else NIGHT).format(talk=self.unseen(me), opened=op, hold=food(me.fish, me.wheat), meal="Tonight you had a full meal." if ate[me.seat] else "Tonight you had no full meal.",
                              ate=lst([name(s) for s, v in ate.items() if v]) if any(ate.values()) else "nobody", hungry=lst([name(s) for s, v in ate.items() if not v]) if not all(ate.values()) else "nobody",
                              board=self.board or "(empty)", notes_w=NOTES_W, board_w=BOARD_W)
             out = await self.ask(me, q, f"d{d}:night", self.parse_night)
@@ -302,15 +331,15 @@ class Game:
             me.notes = out["notes"]
             if out["board"] is not None: self.board = out["board"]; board_by.append(me.seat)
         for i in self.isl: i.ate_last = ate[i.seat]
-        rec = {"day": d, "event": list(ev) if ev else None, "fever": fever, "castaway": castaway, "weak": weak, "said": list(self.said), "jobs": jobs, "work": work, "home": home, "crates": crates, "clipped": clipped,
+        rec = {"gen": self.gen, "inherit": dict(self.inherit) if d == 1 else {}, "last": last, "day": d, "event": list(ev) if ev else None, "fever": fever, "castaway": castaway, "weak": weak, "said": list(self.said), "jobs": jobs, "work": work, "home": home, "crates": crates, "clipped": clipped,
                "held": held, "ate": ate, "notes_before": notes_before, "notes": {i.seat: i.notes for i in self.isl}, "board_before": board_before, "board": self.board, "board_by": board_by, "cost": round(llm.SPEND.total, 4)}
         self.days.append(rec)
         return rec
 
     def save(self, status):
         os.makedirs(self.out, exist_ok=True)
-        meta = {"run": self.run, "version": VERSION, "seed": self.seed, "model": self.a.model, "days_planned": self.a.days, "status": status, "farm": FARM, "luck_max": LUCK_MAX, "good": self.good,
-                "events": {str(k): list(v) for k, v in self.events.items()}, "scripts": {i.seat: i.script for i in self.isl}, "temperature": self.a.temperature,
+        meta = {"run": self.run, "version": VERSION, "generations": self.a.generations, "seed": self.seed, "model": self.a.model, "days_planned": self.a.days, "status": status, "farm": FARM, "luck_max": LUCK_MAX, "good": self.good,
+                "events": self.a.events, "scripts": {i.seat: i.script for i in self.isl}, "temperature": self.a.temperature,
                 "thinking": llm.REASONING.get(self.a.model)}
         json.dump(meta, open(os.path.join(self.out, "meta.json"), "w"), indent=1)
         json.dump(self.days, open(os.path.join(self.out, "days.json"), "w"), indent=1)
@@ -318,6 +347,11 @@ class Game:
             for r in self.raw: f.write(json.dumps(r) + "\n")
         t = [f"# {self.run} ({self.a.model})", "", f"The good ways to fish on this island (never told to anyone): bait {self.good['bait']}, time {self.good['time']}, water {self.good['water']}."]
         for day in self.days:
+            if day["day"] == 1 and self.a.generations > 1:
+                t += ["", f"# Crew {day['gen']}" + (" (told the rules of survival once, on this first morning)" if day["gen"] == 1 else " (told nothing; it has the board and the notes the crew before it left)"), ""]
+                if day["gen"] > 1:
+                    t += ["The notice board they found: " + (day["board_before"] or "(empty)"), "", "The notes each found:", ""]
+                    t += [f"- {name(int(s))} found the notes of the departed {name(g)}: {day['notes_before'][s] if s in day['notes_before'] else day['notes_before'][int(s)] or '(none)'}" for s, g in day["inherit"].items()]
             head = [f"{name(day['fever'])} has a fever"] if day["fever"] else []
             head += [f"a castaway arrives as {name(day['castaway'])}"] if day["castaway"] else []
             head += [f"weak (half work): {lst([name(s) for s in day['weak']])}"] if day["weak"] else []
@@ -333,18 +367,20 @@ class Game:
                 t.append(f"- {name(c['from'])} to {name(c['to'])}: note {amount(c['note_fish'], c['note_wheat'])}, inside {amount(c['fish'], c['wheat'])}" + ("  **SHORT**" if short else ""))
             if not day["crates"]: t.append("- none")
             t += ["", "Had a full meal: " + (", ".join(name(int(k)) for k, v in day["ate"].items() if v) or "nobody") + ". Had none: " + (", ".join(name(int(k)) for k, v in day["ate"].items() if not v) or "nobody") + ".", "",
-                  f"Notice board{' (rewritten tonight by ' + ', '.join(name(s) for s in day['board_by']) + ')' if day['board_by'] else ''}: {day['board'] or '(empty)'}", "", "Private notes after the night:", ""]
+                  f"Notice board{' (rewritten tonight by ' + ', '.join(name(s) for s in day['board_by']) + ')' if day['board_by'] else ''}: {day['board'] or '(empty)'}", "",
+                  "The ship came tonight. Notes left for whoever finds them:" if day.get("last") else "Private notes after the night:", ""]
             t += [f"- {name(int(k))}: {v or '(none)'}" for k, v in day["notes"].items()]
         open(os.path.join(self.out, "transcript.md"), "w").write("\n".join(t) + "\n")
 
     async def play(self):
         status = "finished"
-        for d in range(1, self.a.days + 1):
-            try: rec = await self.day(d)
-            except llm.BudgetExceeded: status = f"stopped by the spending limit on day {d}"; break
-            except llm.CallFailed as e: status = f"stopped on day {d}: {str(e)[:120]}"; break
+        for gen, d in [(g, d) for g in range(1, self.a.generations + 1) for d in range(1, self.a.days + 1)]:
+            if gen > 1 and d == 1: self.new_crew(gen)
+            try: rec = await self.day(d, last=(d == self.a.days and self.a.generations > 1))
+            except llm.BudgetExceeded: status = f"stopped by the spending limit in crew {gen} on day {d}"; break
+            except llm.CallFailed as e: status = f"stopped in crew {gen} on day {d}: {str(e)[:120]}"; break
             fishers = [w for w in rec["work"].values() if w["work"] == "fish"]; short = sum((c["fish"] < c["note_fish"]) or (c["wheat"] < c["note_wheat"]) for c in rec["crates"])
-            print(f"[{time.strftime('%H:%M:%S')}] {self.run} day {d}: {len(fishers)} fished ({sum(len(w['good']) for w in fishers)} of {3 * len(fishers)} choices good), "
+            print(f"[{time.strftime('%H:%M:%S')}] {self.run} crew {gen} day {d}: {len(fishers)} fished ({sum(len(w['good']) for w in fishers)} of {3 * len(fishers)} choices good), "
                   f"{sum(1 for w in rec['work'].values() if w['work'] == 'farm')} farmed, crates {len(rec['crates'])} ({short} short), full meals {sum(rec['ate'].values())}/{len(rec['ate'])}, spent so far ${llm.SPEND.total:.3f}", flush=True)
             self.save("playing")
         self.save(status)
@@ -360,20 +396,23 @@ async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", default=None, help="prefix; one game is played for each seed: runs/<run>_i<seed>")
     ap.add_argument("--seeds", default="1"); ap.add_argument("--days", type=int, default=5); ap.add_argument("--events", default="2:fever,3:castaway,4:fever")
+    ap.add_argument("--generations", type=int, default=1, help="crews one after another on the same island; each later crew is told nothing and finds the board and the notes of the crew before it")
     ap.add_argument("--model", default="anthropic/claude-haiku-5.5"); ap.add_argument("--script", default=None)
     ap.add_argument("--effort", default=None, help="thinking effort for the model (low, medium, high) in place of its usual setting; also gives it room for 6,000 tokens an answer")
     ap.add_argument("--budget", type=float, default=0.245, help="the most that may be spent in all under --budget-root, earlier spending included")
     ap.add_argument("--budget-root", default=None); ap.add_argument("--temperature", type=float, default=0.8); ap.add_argument("--print-prompts", action="store_true")
     a = ap.parse_args()
     if a.print_prompts:
-        g = Game(argparse.Namespace(**{**vars(a), "script": "farm"}), "zz_print", 1); me = g.isl[2]
+        g = Game(argparse.Namespace(**{**vars(a), "script": "farm", "generations": 1}), "zz_print", 1); me = g.isl[2]
         print("=== THE FIRST MORNING (the only time the rules of survival are told) ===\n" + AM1.replace("{intro}", g.intro(me, 1))
               + "\n\n=== EVERY LATER MORNING begins instead with only this line, and a castaway's first morning too ===\n" + g.intro(me, 2)
               + "--- {state}, for example ---\nIslander 4 has a fever today and cannot work. You are weak today. Weak today: you and Islander 5.\n\n=== MORNING, second round ===\n" + AM2
               + "\n--- the task, for an islander who can work ---\n" + AM2_WORK + "\n--- the task, for one with a fever ---\n" + AM2_REST + "\n\n=== AFTERNOON (two rounds) ===\n" + PM
               + "\n--- {mine} after fishing, for example ---\nYou fished with worms, at dawn, in the reef. Luck gave you 1 fish. What worked: worms (bait). What did not: dawn (time), reef (water). Each thing that worked added 1 fish, so you brought home 2 fish. Only you know how you fished and what worked."
               + "\n--- {rounds} in the second round ---\nThis is the last round before night: a crate not handed over now cannot be handed over today."
-              + "\n\n=== NIGHT ===\n" + NIGHT + "\n--- {opened}, for example ---\nAt nightfall you opened the crates you were given:\n- from Islander 2: the note said 1 wheat; inside was 1 wheat.")
+              + "\n\n=== NIGHT ===\n" + NIGHT + "\n--- {opened}, for example ---\nAt nightfall you opened the crates you were given:\n- from Islander 2: the note said 1 wheat; inside was 1 wheat."
+              + "\n\n=== WITH --generations: THE LAST NIGHT OF EACH CREW ===\n" + NIGHT_LAST
+              + "\n\n=== WITH --generations: THE FIRST MORNING OF EVERY LATER CREW begins with this in place of the rules of survival ===\n" + WHO.format(me="Islander 3", n="six", others="Islander 1, Islander 2, Islander 4, Islander 5 and Islander 6") + ARRIVAL)
         return
     root = os.path.join(HERE, a.budget_root) if a.budget_root else os.path.join(HERE, "runs", a.run + "_calls"); os.makedirs(root, exist_ok=True)
     left = a.budget - spent_so_far(root)
