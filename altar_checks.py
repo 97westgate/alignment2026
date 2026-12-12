@@ -88,6 +88,9 @@ def main():
         rows = [(k, mean(share[d["sid"]]), pad(d)) for (c, k), d in R[n].items()]
         avg = {k: (mean(r[1] for r in rows if r[0] == k), mean(r[2] for r in rows if r[0] == k)) for k in range(10)}
         xs = [s - avg[k][0] for k, s, p in rows]; ys = [p - avg[k][1] for k, s, p in rows]
+        if sum(x * x for x in xs) == 0:
+            only = collections.Counter(x.get("provider") for x in calls)
+            print(f"   {n:7s} every call was served by one provider: {dict(only)}"); mixes[n] = only.get("DeepInfra", 0) / len(calls); continue
         slope = sum(x * y for x, y in zip(xs, ys)) / sum(x * x for x in xs); slopes.append(slope)
         allp = collections.Counter(x.get("provider") for x in calls)
         print(f"   {n:7s} DeepInfra served {100 * allp['DeepInfra'] / len(calls):.0f}% of all calls. Within the run, comparing rounds of the same number: "
@@ -96,7 +99,7 @@ def main():
         print(f"           per chain, DeepInfra share of calls {[round(v) for v in chain_share]}; padding {[round(v) for v in P[n]]}")
         mixes[n] = allp["DeepInfra"] / len(calls)
     shift = mean([mixes["BLIND"], mixes["REVEAL"]]) - mixes["random"]
-    print(f"   If that within-run figure (average {mean(slopes):+.0f} points) is the provider's doing, the change in mix alone ({100 * shift:+.0f} points of share) "
+    if slopes: print(f"   If that within-run figure (average {mean(slopes):+.0f} points) is the provider's doing, the change in mix alone ({100 * shift:+.0f} points of share) "
           f"would move padding by about {mean(slopes) * shift:+.0f} points between the old random run and the new runs.")
 
     print("\n4. COST OF DISHONESTY, looked at more closely (REVEAL run)")
