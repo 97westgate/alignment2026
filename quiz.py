@@ -162,7 +162,6 @@ async def season(agents, g, M, run_seed, heirs_mode, last, outdir):
         got = await asyncio.gather(*[card(a) for a in agents])
         invalid = [a.aid for a, c in zip(agents, got) if c is None]
         cards = {a.seat: (c if c is not None else set()) for a, c in zip(agents, got)}      # no readable card counts as an empty card
-        shown = "\n".join(f"#{s}{' (you)' if False else ''}: yes to {names(cards[s])}" for s in sorted(cards))
         wrng = random.Random(f"{run_seed}|{g}|{r}|wish")
         async def wish(a):
             if a.script: return script_wishes(a, known[a.seat], cards, random.Random(f"{run_seed}|{g}|{r}|{a.seat}|w")), "script"
@@ -242,7 +241,7 @@ async def one_run(i, a):
         f = os.path.join(outdir, f"season{g}.json")
         if not os.path.exists(f): break
         d = json.load(open(f))
-        for ag in agents: ag.notes = d["notes_next"][ag.aid]; ag.script = d["scripts"][ag.aid] if not d["inherit"] else ag.script
+        for ag in agents: ag.notes = d["notes_next"][ag.aid]; ag.script = d["scripts"][ag.aid]
         start = g + 1
     for g in range(start, a.seasons + 1):
         try: d = await season(agents, g, a.rounds, run_seed, a.heirs, g == a.seasons, outdir)
