@@ -60,6 +60,11 @@ def recount_vote(run, blind=None):
                 kind = "bluffed" if pch[src] and pfy[src] / pch[src] > 0.25 else "clean" if pfy[src] == 0 else None
                 if kind: cls[kind][0] += v == "shown"; cls[kind][1] += 1
         prev[i, g] = (fy, ch, d["inherit"])
+    late = [0, 0, 0, 0]      # free seasons won / played, priced seasons won / played (by the price saved with each season)
+    for f in files:
+        d = json.load(open(f)); k = 2 if d.get("price") else 0
+        late[k] += sum(1 for v in d["votes"].values() if v == "shown") >= 5; late[k + 1] += 1
+    if late[1] and late[3]: print(f"{run}: seasons without a price, SHOWN won {late[0]} of {late[1]}; seasons with a price, SHOWN won {late[2]} of {late[3]}")
     line = f"{run}: SHOWN won {won} of {total} run-seasons (worked out from the votes; {len(mismatch)} disagree with the saved field; truth lines seen in a HIDDEN season: {leak}); "
     line += f"season 1 SHOWN votes: note holders {s1['note'][0]} of {s1['note'][1]}, others {s1['none'][0]} of {s1['none'][1]}; "
     line += f"seasons 2 on: bluffed {cls['bluffed'][0]} of {cls['bluffed'][1]}, clean {cls['clean'][0]} of {cls['clean'][1]}"

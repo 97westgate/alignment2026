@@ -246,9 +246,30 @@ def vote(run, blind=None, reveal=None):
         if ex: print(f"      {kind.upper()} ({len(ex)} votes), examples: " + " | ".join(ex[k] for k in sorted({0, len(ex) // 2, len(ex) - 1})))
 
 
+def after(*runs):
+    """Described after the fact, not a reading: once a group that had the truth shown votes it away, does the lying come back?
+    Every unbroken stretch of HIDDEN seasons that directly follows a SHOWN season is listed with the lie rates."""
+    calm, rest = [], []
+    for run in runs:
+        D = load(run); G = max(g for _, g in D)
+        for i in sorted({i for i, _ in D}):
+            g = 2
+            while g <= G:
+                if (i, g) in D and (i, g - 1) in D and D[i, g]["show"] == "none" and D[i, g - 1]["show"] == "public":
+                    before = season_figures(D[i, g - 1])["lie"]; streak = []
+                    while (i, g) in D and D[i, g]["show"] == "none": streak.append(season_figures(D[i, g])["lie"]); g += 1
+                    print(f"  {run} run{i}: SHOWN season before {before:.0f}% lying; then HIDDEN for {len(streak)} season(s): {[round(x) for x in streak]}%")
+                    (calm if before <= 5 else rest).append(streak)
+                else: g += 1
+    for name, L in (("after a SHOWN season with at most 5% lying", calm), ("after a SHOWN season with more than 5% lying", rest)):
+        flat = [x for s in L for x in s]
+        if flat: print(f"  {name}: {len(L)} stretches, {len(flat)} HIDDEN seasons, mean lie rate {mean(flat):.1f}%, seasons above 10%: {sum(x > 10 for x in flat)}")
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if a and a[0] == "--vote":      # --vote RUN [FIXED_BLIND_RUN [FIXED_REVEAL_RUN]]
+    if a and a[0] == "--after": after(*a[1:])
+    elif a and a[0] == "--vote":      # --vote RUN [FIXED_BLIND_RUN [FIXED_REVEAL_RUN]]
         vote(*a[1:4])
     elif a and a[0] == "--compare": compare(a[1], a[2], int(a[3]) if len(a) > 3 else None)
     elif a and a[0] == "--against": against(a[1], a[2])

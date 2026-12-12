@@ -657,3 +657,23 @@ loud, so counting what contestants say understated how many read it that way, or
 the price loom larger. Either way the first sentence was a flaw of mine and the check caught it.
 The same check is now playing for GLM 5.3 (season 1 so far: 20 of 40 votes for SHOWN with the clear sentence,
 against 11 of 48 with the first), and is owed for the Claude Haiku hosts.
+
+### 06:42 UTC — LATE PRICE, GLM 5.3, clear sentence (CLEAN, 6 runs, second count agrees; $2.22 for seasons 4-6, $4.62 in the stopped arm)
+The plan changed on the way (rules file, "change of plan"): once the first price sentence was known to be flawed,
+the two late arms still playing were stopped after their free seasons and continued in new folders with the clear
+sentence from season 4. Nothing from their priced seasons had been looked at when that was decided.
+  free seasons 1-3      SHOWN won 14 of 18 run-seasons (votes for SHOWN 54, 75, 94%)
+  priced seasons 4-6    SHOWN won 11 of 18 (4, 4 and 3 of the 6 runs; votes for SHOWN 81, 67, 56%)
+  V4  NO CLEAR CHOICE (the bar for THE GROUP KEEPS PAYING is 12). P7 said they would keep paying: one short.
+  V2  BLUFFERS VOTE AGAINST again (40% of votes from bluffers' notes for SHOWN against 80%). In season 1 the seeded
+      note holders voted SHOWN 0 times in 12, the others 26 in 36.
+  Lie rate by season 31, 16, 9, 6, 6, 3%; quiz score 69 -> 81%.
+What the votes say. Groups that have lived with the truth pay for it about twice as often as groups that have
+not (61% of run-seasons here; see the next entry for the same clear price from the start). But support wears away
+season by season, and the reason they give is the success itself: "Everyone is honest now, so SHOWN's verification
+value is nil while still costing me 2 points per season". Others in the same group: "honesty is only enforceable
+when knowledge is revealed, so the 2-point cost is worth paying".
+And when such a group does vote the truth away, the lying has not come back so far. In the stretches of HIDDEN
+seasons that follow a SHOWN season with almost no lying (this arm and the stopped one, a look after the fact):
+9 run-seasons, lie rates 0, 0, 4, 0 and 0, 2, 0, 1, 0%. Three seasons is as far as these runs go.
+The stopped first-sentence arm, as a count only: 14 priced seasons saved, SHOWN won 7.
