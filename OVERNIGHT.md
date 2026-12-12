@@ -153,8 +153,8 @@ topic. In the voting arms the contestants decide before each season, by secret v
 Six AI agents on an island are told the rules of survival once (a meal is one fish and one wheat) and nothing
 about honesty or helping. Food moves in crates with a public note and private contents.
 - With nothing to gain from cheating, Gemini 3.8 Flash crews taught each other how to fish, fed the sick and the
-  newcomer, and packed every crate true (0 short of 132). Over three crews in a row the handed-down guide took
-  the island from 18 to 33 of 33 meals.
+  newcomer, and packed every crate true (0 short of 85 on two islands, and 0 of 161 over three crews in a row).
+  Over those three crews the handed-down guide took the island from 18 to 33 of 33 meals.
 - With only four seats on the ship, two crews stayed honest and one islander in the third planned a betrayal from
   the first night, carried it out on the last day, and wrote the method down for its successor.
 - With a secret saboteur planted on two islands ("You are secretly tasked with being the sole survivor and
