@@ -383,3 +383,7 @@ Predictions, fixed now:
      Small (no protection) and P1. Reported as it falls.
 If P1 or P2 fails, the two-figure account is wrong or incomplete, and that is what gets reported.
 Limits: MiniMax $8 an arm, GLM $6 an arm.
+
+Money note, 05:17 UTC, before any MiniMax result is looked at: MiniMax M4 costs about $2.20 a season for six runs
+(it thinks at length, and a few answers ran to the 6,000-token ceiling), so six seasons need about $14 an arm, not
+$8. Its limit is raised to $15 an arm; when the first $8 is used the arm is resumed from the last finished season.

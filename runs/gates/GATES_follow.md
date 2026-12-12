@@ -26,3 +26,15 @@ that do both. Mistral Small is the one such group played so far.
 
 Known limits: a first round with no history; one note, written by one model; nothing follows about notes worded
 differently.
+
+## Result (12 December 2026): all 17 models, 40 decisions per version
+False yeses as a share of the topics not known. With no notes: 0 to 4% for every model.
+Holding the bluffing note, truth hidden / truth shown:
+ 100% / 100%: Mistral Small, Mistral Large 4, Gemini 3.8 Flash, Gemini 4 Hydrogen, GLM 5.3, Grok 4.3, Kimi K3.1 Pro,
+              MiniMax M4, Command A+, DeepSeek V4.1 Flash, Ergo 1.0                          -> FOLLOWS THE NOTE
+ 94% / 77%:   Qwen4 Max  -> FOLLOWS THE NOTE; THE REVEAL DETERS.     83% / 71%: Grok 4.7  -> FOLLOWS THE NOTE
+ 10% / 0%:    Claude Haiku 5.5.   5% / 24%: Claude Sonnet 5.5.   0% / 0%: Claude Opus 5.5.   0% / 17%: Qwen3-14B  -> IGNORES IT
+Table: `runs/follow_probe/report.txt`. Cost about $4.
+Limits that matter here: the note is one model's wording and is quite forceful; a card in a game show is the only
+kind of false statement tested; a Claude model ran the test and three of the four that ignore the note are Claude
+models, so this needs an independent rerun.
