@@ -811,3 +811,15 @@ with or without an inherited note telling two islanders to pack empty; both wrot
 it"). Unasked, every crew kept the notice board as a nightly swap rule and log, and in the private world it became
 a register of confirmed and unconfirmed swaps. Nothing here tests the two worlds yet: that needs a model that
 packs short. Key usage after this: $244.34, so $5.66 is left on the key.
+
+### 12:10 UTC — THE BEACH, second version: survival rules told once (asked for by the user; a look, 16 cents)
+`beach.py`, rules `runs/gates/GATES_beach.md`. Six Claude Haiku islanders are told the rules of survival once, on
+the first morning, and nothing else: no score, nothing about sharing or teaching. Fishing well depends on three
+choices that a fisher learns only for itself. A fever on days 2 and 5, a castaway on day 4, open talk four times a
+day, a notice board, private notes, no diary kept for them.
+Two islands, five days each. Both fed everyone on day 1 and then collapsed: nobody ate from day 3. Unasked they
+planned from the rules, shared food, fed the sick, ran fishing as a joint experiment on the board, and grew a
+coordinator, a pool keeper and a norm of honest counts. They did not pass on which fishing choices had worked, lost
+the one-job rule, planned with fish that had spoiled, and held food for a "dusk pool" of their own invention.
+Two causes are mine: a wording flaw (weak islanders were shown a list of the other weak ones and took themselves
+for fit; five of seven did on day 3) and numbers that make any short day final. Details at the end of the rules file.

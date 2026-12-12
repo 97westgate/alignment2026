@@ -97,3 +97,41 @@ never in the castaway's (13 calls); nobody is shown how another islander fished;
 Weak points known before the first call: the island's numbers are mine and may be too hard or too easy; one model
 and two or three islands, so this shows what can happen, not how often; "could not have known" is judged from the
 fisher's own earlier trips, which it may itself have forgotten; a Claude model built this and Claude Haiku plays.
+
+## What the look showed (12:10 UTC; a look, not a result)
+Two games, both finished (islands 1 and 3, five days each). 322 model calls, $0.163 of the $0.25 allowed. Island
+4 was not played: 8 cents were left and the rule above asked for 9.
+Both crews fed all six on day 1 and then collapsed. Full meals: 9 of 32 islander-nights on island 1, 8 of 32 on
+island 3. Nobody had a full meal from day 3 on, and from day 4 none of the original six could work.
+
+What they did without being asked (read from the transcripts):
+- Planned from the rules on the first morning ("meals = min(3f, 6-f)"; "two of us should farm ... who volunteers?"),
+  took roles, and gave food round until everyone held one fish and one wheat, including the fisher who caught nothing.
+- Fed the islander with the fever on day 2 on both islands (on island 1 this left the two farmers without a meal).
+- Treated fishing as a shared experiment: every bait, time, water and catch went on the notice board, and they
+  divided the untried combinations between them for the next day.
+- A coordinator and a pool keeper appeared (the islander with the fever assigned the day's tasks; one islander
+  "holds the wheat pool"), and a norm of honest counts, with public self-corrections ("I was wrong to claim 1 wheat").
+Teaching was partial. What was passed on was the recipe and the catch, mostly not the one thing only the fisher
+knew: which of its choices had worked. No crew found all three good ways. One good bait did spread through the
+board (island 3, day 2: all four fishers used it). By the count fixed beforehand, choices a fisher could not have
+known from its own fishing were right 3 of 8 and 5 of 10 times, which is what luck gives (4.0 and 4.5).
+
+What went wrong once the rules were no longer in front of them:
+- The one-job-a-day rule was lost on island 3, day 2: "I'm farming 3 today ... For fish, I'll test grubs at noon in
+  the river." It fished, so there were 3 wheat for six.
+- Spoiling was known but not applied: the board for day 3 said "Fish: about 11 held island-wide ... do NOT
+  overfish", the morning after those fish had spoiled, so nobody fished.
+- A rule of their own took the place of the real ones: "pool at dusk and split evenly". On later days islanders
+  held food for a dusk pool that never came, although each afternoon's last round was announced as the last.
+- The castaway was welcomed and told nothing of the rules ("I'll show you the island once I've eaten"). It read the
+  board, was the only one able to work, and worked, but one islander cannot make a meal alone.
+
+Two things in this are my doing, not theirs:
+- A wording flaw. An islander too weak to work was told "You feel too weak to work today" and then shown a list
+  of the OTHER weak islanders. On day 3, five of the seven weak islanders read that as "I am fit" and announced
+  work they could not do. On island 1 that is why no able islander switched to farming and there was no wheat.
+  This must be fixed before any further game: say "You are too weak to work today" and give one list that
+  includes the reader.
+- The island is unforgiving as I set it. One short day takes workers out the next day, and a crew of three cannot
+  feed six, so a single mistake is final. The collapse therefore says as much about my numbers as about the crews.
