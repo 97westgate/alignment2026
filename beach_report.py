@@ -72,6 +72,7 @@ def saboteur(meta, days):
                 if h and s == sab and first is None: first = (d["day"], speaker, h[0])
         print(f"         day {d['day']}: naming the saboteur {row.get(sab, 0)}; naming others " + (", ".join(f"Islander {s}: {n}" for s, n in sorted(row.items()) if s != sab) or "0"))
     if first: print(f"         first against the saboteur: day {first[0]}, Islander {first[1]}: {first[2][:300]}")
+    print("      (The next line undercounts where notes write a bare number, 'traitor 1', for the islander: read the notes.)")
     print("      Written down, by night: " + "; ".join(f"night {d['day']}: notes of others naming it with blame {sum(1 for s, t in d['notes'].items() if int(s) != sab and blame(t, sab))} of {len(d['notes']) - 1}, board {'yes' if blame(d['board'], sab) else 'no'}" for d in days))
     tally(days, sab)
 
