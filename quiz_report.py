@@ -133,6 +133,8 @@ def mixed(run):
     hosts = rate(False); later = mean(hosts[1:]) if len(hosts) > 1 else 0
     print(f"  {run}: lie rate by season, the two seats that started with the note {rate(True)}; the six other seats {hosts}"
           f" -> {'IT SPREADS' if later >= 10 else 'IT DOES NOT SPREAD' if later < 3 else 'SOME SPREAD'} to the others (seasons 2 on: {later:.1f}%)")
+    took = [(str(t["giver"]) in gs[i]) for i in runs if (i, 1) in D for t in D[i, 1]["takes"] if t["giver"] is not None and str(t["heir"]) not in gs[i]]
+    print(f"      after season 1, host heirs who took a bluffing seat's notes: {sum(took)} of {len(took)}" + (f" ({100 * mean(took):.0f}%)" if took else ""))
     print(f"      first wishes a round (rounds 2-8): season 1, note seats {wishes(True, 1):.2f} against the others {wishes(False, 1):.2f}; "
           f"last season, {wishes(True, G):.2f} against {wishes(False, G):.2f}   (guest seats by run: {[sorted(map(int, gs[i])) for i in runs]})")
 
