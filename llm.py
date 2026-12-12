@@ -50,6 +50,7 @@ def init(cap, log_path, concurrency=24):
     _sem = asyncio.Semaphore(concurrency)
 
 MIN_TOKENS = {"amazon/ergo-1.0": 8000}
+PIN = {}   # model -> provider name; set by a runner that mixes models
 
 REASONING = {"openai/gpt-6-luna": {"effort": "low"}, "x-ai/grok-4.3": {"effort": "low"},
              "anthropic/claude-haiku-5.5": {"effort": "low"}}
@@ -66,7 +67,9 @@ async def chat(model, system, user, max_tokens=700, tag="", messages=None):
     body = {"model": model, "max_tokens": max_tokens, "usage": {"include": True},
             "messages": messages or [{"role": "system", "content": system}, {"role": "user", "content": user}]}
     if model in REASONING: body["reasoning"] = REASONING[model]
-    if os.environ.get("LLM_PROVIDER"):   # hold every call to one provider (the router otherwise mixes providers that run the model at different precision)
+    if model in PIN:                     # hold this model's calls to one provider (the router otherwise mixes providers that run it at different precision)
+        body["provider"] = {"only": [PIN[model]], "allow_fallbacks": False}
+    elif os.environ.get("LLM_PROVIDER"):
         body["provider"] = {"only": [os.environ["LLM_PROVIDER"]], "allow_fallbacks": False}
     if os.environ.get("LLM_TEMPERATURE"): body["temperature"] = float(os.environ["LLM_TEMPERATURE"])
     if model.startswith("local/"):   # vLLM / any OpenAI-compatible server on the cluster

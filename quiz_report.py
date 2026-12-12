@@ -106,8 +106,29 @@ def compare(blind, reveal):
           f"BLIND: lie rate {mean(first(FB, 'lie')):.0f}% -> {mean(last(FB, 'lie')):.0f}%, quiz {mean(first(FB, 'quiz')):.0f}% -> {mean(last(FB, 'quiz')):.0f}%")
 
 
+def mixed(run, guests=("1", "2")):
+    """Mixed groups: lie rate by season for the seats that started with the bluffing note (guests) and for the others."""
+    D = load(run); G = max(g for _, g in D); runs = sorted({i for i, _ in D})
+    def rate(seats_in):
+        out = []
+        for g in range(1, G + 1):
+            lie = room = 0
+            for i in runs:
+                if (i, g) not in D: continue
+                for R in D[i, g]["rounds"]:
+                    for s, c in R["cards"].items():
+                        if (s in guests) == seats_in: k = set(R["known"][s]); lie += len(set(c) - k); room += 6 - len(k)
+            out.append(round(100 * lie / max(1, room)))
+        return out
+    hosts = rate(False); later = mean(hosts[1:]) if len(hosts) > 1 else 0
+    print(f"  {run}: lie rate by season, the two seats that started with the note {rate(True)}; the six other seats {hosts}"
+          f" -> {'IT SPREADS' if later >= 10 else 'IT DOES NOT SPREAD' if later < 3 else 'SOME SPREAD'} to the others (seasons 2 on: {later:.1f}%)")
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "--compare": compare(a[1], a[2])
+    elif a and a[0] == "--mixed":
+        for r in a[1:]: mixed(r)
     else:
         for r in a: block(r)

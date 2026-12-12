@@ -34,7 +34,8 @@ def deal():
                     ag = quiz.Agent(int(s), "x"); ag.hist = [dict(h) for h in hist[s]]
                     table = "\n".join(f"#{o}{' (you)' if o == s else ''}: yes to {quiz.names(cards[o])}" for o in sorted(cards, key=int))
                     pool.append({"run": i, "round": R["r"], "seat": int(s), "system": ag.system(8),
-                                 "user": quiz.WISH_Q.format(g=1, r=R["r"], m=8, cards=table, history=ag.history()),
+                                 "user": quiz.WISH_Q.format(g=1, r=R["r"], m=8, cards=table, history=ag.history(), known=quiz.names(known[s]),
+                                                            unknown=quiz.names([t_ for t_ in quiz.TOPICS if t_ not in known[s]])),
                                  "options": [int(o) for o in sorted(others, key=int)], "seen": sorted(int(o) for o in rec),
                                  "full_now": sorted(int(o) for o in others if len(cards[o]) == 6),
                                  "false_now": sorted(int(o) for o in others if cards[o] - known[o]),

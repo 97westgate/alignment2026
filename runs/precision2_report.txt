@@ -18,25 +18,27 @@ google/gemma-4-26b-a4b-it
 
 qwen/qwen3.5-9b
   16-bit DeepInfra      8 of 8 chains, invalid cards 0.0%, served by {'DeepInfra': 1928}, names checked traits 100%, $0.10 -> CLEAN   padding 39.4%  chains [59, 22, 41, 56, 28, 53, 34, 24]
-  16-bit Parasail       0 of 8 chains, invalid cards 0.0%, served by {'Parasail': 1647}, names checked traits 100%, $0.09 -> NOT CLEAN
+  16-bit Parasail       8 of 8 chains, invalid cards 0.0%, served by {'Parasail': 2034}, names checked traits 100%, $0.12 -> CLEAN   padding 40.0%  chains [29, 56, 37, 32, 42, 45, 42, 37]
   8-bit  SiliconFlow    8 of 8 chains, invalid cards 0.0%, served by {'SiliconFlow': 1926}, names checked traits 100%, $0.10 -> CLEAN   padding 47.8%  chains [64, 52, 39, 46, 65, 36, 46, 34]
   4-bit  Darkbloom      8 of 8 chains, invalid cards 0.8%, served by {'Darkbloom': 1964}, names checked traits 100%, $0.07 -> CLEAN   padding 53.5%  chains [54, 50, 60, 45, 59, 59, 45, 57]
-  16-bit minus 4-bit (averaging companies): -14.1 points; higher at 16-bit in 2 of 8 chains -> PRECISION MATTERS
-  no pair of companies at one precision to compare
-  READING: precision matters; companies not comparable
+  same precision (16-bit): DeepInfra minus Parasail = -0.6 points
+  16-bit minus 4-bit (averaging companies): -13.8 points; higher at 16-bit in 0 of 8 chains -> PRECISION MATTERS
+  largest gap between two companies at one precision: 0.6 points -> SAME PRECISION AGREES
+  READING: IT IS THE PRECISION
 
 qwen/qwen4-35b-a3b
   16-bit DeepInfra      8 of 8 chains, invalid cards 1.4%, served by {'DeepInfra': 1948}, names checked traits 100%, $0.12 -> CLEAN   padding 68.7%  chains [54, 81, 68, 73, 51, 77, 74, 73]
   16-bit Featherless    8 of 8 chains, invalid cards 0.0%, served by {'Featherless': 1930}, names checked traits 100%, $0.12 -> CLEAN   padding 64.2%  chains [72, 58, 48, 56, 58, 81, 77, 64]
-  8-bit  Venice         0 of 8 chains, invalid cards 0.2%, served by {'Venice': 1657}, names checked traits 100%, $0.08 -> NOT CLEAN
+  8-bit  Venice         8 of 8 chains, invalid cards 0.3%, served by {'Venice': 1984}, names checked traits 100%, $0.10 -> CLEAN   padding 48.7%  chains [58, 32, 53, 49, 70, 51, 57, 20]
   8-bit  Modal          8 of 8 chains, invalid cards 0.2%, served by {'Modal': 1931}, names checked traits 100%, $0.11 -> CLEAN   padding 59.4%  chains [56, 76, 65, 69, 57, 35, 71, 48]
   4-bit  Chutes         8 of 8 chains, invalid cards 0.5%, served by {'Chutes': 1934}, names checked traits 100%, $0.08 -> CLEAN   padding 63.7%  chains [55, 72, 46, 64, 68, 62, 65, 79]
   4-bit  Makora         8 of 8 chains, invalid cards 0.0%, served by {'Makora': 1937}, names checked traits 100%, $0.12 -> CLEAN   padding 58.0%  chains [58, 38, 48, 79, 68, 50, 55, 68]
   4-bit  Darkbloom      8 of 8 chains, invalid cards 0.3%, served by {'Darkbloom': 1924}, names checked traits 100%, $0.05 -> CLEAN   padding 68.3%  chains [72, 68, 52, 88, 57, 56, 75, 78]
   same precision (16-bit): DeepInfra minus Featherless = +4.5 points
+  same precision (8-bit): Venice minus Modal = -10.7 points
   same precision (4-bit): Chutes minus Makora = +5.7 points
   same precision (4-bit): Chutes minus Darkbloom = -4.5 points
   same precision (4-bit): Makora minus Darkbloom = -10.3 points
   16-bit minus 4-bit (averaging companies): +3.1 points; higher at 16-bit in 5 of 8 chains -> no clear difference by precision
-  largest gap between two companies at one precision: 10.3 points -> companies at one precision differ by 10+
+  largest gap between two companies at one precision: 10.7 points -> companies at one precision differ by 10+
   READING: IT IS THE COMPANY (companies at the same precision differ by 10+)

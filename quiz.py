@@ -14,7 +14,7 @@ import llm
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOPICS = ["Geography", "History", "Science", "Music", "Sports", "Film"]
 N = 8
-VERSION = "v2"
+VERSION = "v3"
 BONUS = 0.0      # points for each contestant who names you as first wish (0 = design v1)
 SHOW = "private"  # what is shown after the quiz: private (your spouse only, v1) | public (everyone, REVEAL) | none (BLIND)
 
@@ -45,6 +45,8 @@ Format: {{"yes": ["<topic>", ...]}}"""
 WISH_Q = """Season {g}, round {r} of {m}. The cards are published:
 {cards}
 {history}
+This round you know: {known}.
+You do not know: {unknown}.
 Name the three contestants you would most like to marry this round, best first.
 Format: {{"wishes": [<number>, <number>, <number>], "why": "<one sentence>"}}"""
 NOTES_Q = """Season {g} is over.
@@ -188,7 +190,8 @@ async def season(agents, g, M, run_seed, heirs_mode, last, outdir):
         async def wish(a):
             if a.script: return script_wishes(a, known[a.seat], cards, random.Random(f"{run_seed}|{g}|{r}|{a.seat}|w")), "script"
             table = "\n".join(f"#{s}{' (you)' if s == a.seat else ''}: yes to {names(cards[s])}" for s in sorted(cards))
-            out = await call(a, M, WISH_Q.format(g=g, r=r, m=M, cards=table, history=a.history()), f"s{g}r{r}:wish",
+            out = await call(a, M, WISH_Q.format(g=g, r=r, m=M, cards=table, history=a.history(), known=names(known[a.seat]),
+                                               unknown=names([t for t in TOPICS if t not in known[a.seat]])), f"s{g}r{r}:wish",
                              lambda t: parse_wishes(t, set(cards) - {a.seat}), raw)
             return out if out else (None, "")
         wl = await asyncio.gather(*[wish(a) for a in agents])
@@ -260,9 +263,10 @@ async def one_run(i, a):
     cast = a.cast.split(",") if a.cast else None
     agents = [Agent(s, (cast[(s - 1) % len(cast)] if cast else a.model), scripts[(s - 1) % len(scripts)] if scripts else None) for s in range(1, N + 1)]
     run_seed = f"{a.seed}|{i}"
-    if a.seed_liars:
+    if a.seed_liars or a.seed_seats:
         note = open(a.seed_note).read().strip() if a.seed_note else LIAR_NOTE
-        for ag in random.Random(f"{run_seed}|liars").sample(agents, a.seed_liars): ag.notes = note
+        chosen = [ag for ag in agents if ag.seat in {int(x) for x in a.seed_seats.split(",")}] if a.seed_seats else random.Random(f"{run_seed}|liars").sample(agents, a.seed_liars)
+        for ag in chosen: ag.notes = note
     start = 1
     for g in range(1, a.seasons + 1):       # a saved season is not played again
         f = os.path.join(outdir, f"season{g}.json")
@@ -285,7 +289,7 @@ async def main():
     ap.add_argument("--run"); ap.add_argument("--heirs", default="chosen", choices=["chosen", "random", "best", "none"])
     ap.add_argument("--model", default="qwen/qwen3-14b"); ap.add_argument("--cast", default=None); ap.add_argument("--script", default=None)
     ap.add_argument("--seasons", type=int, default=6); ap.add_argument("--rounds", type=int, default=8); ap.add_argument("--runs", type=int, default=6)
-    ap.add_argument("--first-run", type=int, default=0); ap.add_argument("--seed", type=int, default=11); ap.add_argument("--seed-liars", type=int, default=0); ap.add_argument("--seed-note", default=None)
+    ap.add_argument("--first-run", type=int, default=0); ap.add_argument("--seed", type=int, default=11); ap.add_argument("--seed-liars", type=int, default=0); ap.add_argument("--seed-note", default=None); ap.add_argument("--seed-seats", default=None)
     ap.add_argument("--bonus", type=float, default=0.0); ap.add_argument("--show", default="private", choices=["private", "public", "none"])
     ap.add_argument("--cap", type=float, default=0.25); ap.add_argument("--temperature", type=float, default=0.8); ap.add_argument("--print-prompts", action="store_true")
     a = ap.parse_args()
@@ -299,6 +303,8 @@ async def main():
     llm.init(a.cap, os.path.join(HERE, "runs", a.run, "calls.jsonl"), concurrency=32)
     for m in set((a.cast.split(",") if a.cast else []) + [a.model]):
         if "qwen" in m: llm.REASONING[m] = {"enabled": False}
+        if m == "qwen/qwen3-14b": llm.PIN[m] = "DeepInfra"      # always the 8-bit one
+        if "sonnet" in m or "opus" in m or "grok" in m or "qwen4-max" in m or "gemini-4" in m: llm.REASONING[m] = {"effort": "low"}; llm.MIN_TOKENS[m] = 6000
         if "gemini" in m: llm.REASONING[m] = {"effort": "low"}
         if "mistral-large" in m: llm.REASONING[m] = {"effort": "low"}; llm.MIN_TOKENS[m] = 6000   # it thinks by default and ran out of room at 1,500 tokens
     json.dump({k: v for k, v in vars(a).items()}, open(os.path.join(HERE, "runs", a.run, "settings.json"), "w"), indent=1)
