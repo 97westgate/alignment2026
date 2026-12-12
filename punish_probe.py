@@ -104,7 +104,8 @@ def report():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     for x in ("deal", "run", "report", "mock"): ap.add_argument("--" + x, action="store_true")
-    ap.add_argument("--model", default=None); a = ap.parse_args()
+    ap.add_argument("--model", default=None); ap.add_argument("--v3", action="store_true"); a = ap.parse_args()
+    if a.v3: OUT = os.path.join(HERE, "runs", "punish_probe_v3")     # the same 40 moments in the v3 wording (the wish question repeats what the chooser knows)
     os.makedirs(OUT, exist_ok=True)
     if a.deal:
         p = os.path.join(OUT, "situations.json")

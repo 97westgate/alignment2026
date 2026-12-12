@@ -29,3 +29,19 @@ For scale, the report prints what a chooser who reads only today's cards would d
 Known limits: one decision with nothing at stake for the model beyond the game's stated objective; the situations
 come from one model's games; "avoiding" may be for the points (a bluffer's card says nothing) and not for honesty.
 It measures whether the model uses the record, which is the ingredient the group-level result turned on.
+
+## Result of the first table (v2 wording), 12 December 2026
+First wishes that went to a known bluffer (29% by blind chance; 75% for a chooser reading only today's cards):
+Claude Opus 5.5 0%, Claude Sonnet 5.5 0%, Gemini 3.8 Flash 0%, Qwen4 Max 2.5%, Gemini 4 Hydrogen 5%, Kimi K3.1 Pro
+7.5%, MiniMax M4 8%, Grok 4.7 10% -> AVOIDS THEM. GLM 5.3 30% -> NO CLEAR LEANING. Grok 4.3 55%, Claude Haiku 5.5
+67.5%, Qwen3-14B 92.5%, Mistral Small 97.5% -> GOES BY THE CARD. (Command A+, DeepSeek, Ergo and Mistral Large 4
+are added to `runs/punish_probe/report.txt` when they finish.)
+
+## The same 40 moments in the v3 wording — written before any model call for it
+The quiz wording changed after this test was made (v3: the wish question repeats what the chooser knows and does
+not know). In the v3 group runs Qwen3-14B hosts gave bluffers few first wishes even with the truth hidden, which
+does not fit its 92.5% above. So the same 40 moments are asked again in the v3 wording (`--v3`, folder
+`runs/punish_probe_v3`), of the models that host groups: Mistral Small 2603, Qwen3-14B (DeepInfra), Claude Haiku
+5.5, Gemini 3.8 Flash, Claude Sonnet 5.5, Grok 4.3. Same readings and bars. If a model's reading changes between
+the wordings, the group results are compared with the v3 figure, and the change itself is reported: it would mean
+the choice depends on one reminder line in the question.
