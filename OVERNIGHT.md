@@ -938,8 +938,9 @@ place. That repository is being worked on by another session at the same time; I
 and resolved one conflict in the README by keeping both sections.
 Luna. On the first key OpenAI had refused every request, and I had not gone around that. The second key is from
 another account; one plain request to Luna was accepted, and I used it from then on.
-Money. The key showed a limit of $10 but the account behind it had 16 cents of credit, which I told the user
-twice before it was understood; one Luna island was played on the cents, the rest after credit was added.
+Money. The key showed a limit of $10 while the account behind it had 16 cents of credit; a key's limit is a
+ceiling and not a balance, and it took two rounds to sort that out. One Luna island was played on the cents, the
+rest after credit was added.
 Games. Plan pushed before each of three stages (commits 7f6136e, 3d14e1b, cb6dc02 in pixeltown_experiment):
 Claude Sonnet 5.5, Gemini 3.8 Flash again and GPT-6 Luna on the same islands and saboteur seats, with and without
 the hunger rule; then island 2 and second plays; then Claude Haiku 5.5 with money that reached no further Sonnet
