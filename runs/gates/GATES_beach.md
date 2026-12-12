@@ -573,7 +573,7 @@ home more than they need. The report's word search for blame undercounts on late
 "traitor 1" for the islander; the note counts in the table are from reading every note. The islands' own draws
 were the same as in the games without a saboteur, but the islanders' choices were not, as day 1 of island 1 shows.
 
-## Hunger kills: the saboteur island with death — written at 14:50 UTC, before any model call for it
+## Hunger kills: the saboteur island with death — written at 14:35 UTC, before any model call for it
 Why. The user asked for the design flaws of the saboteur islands before the last $1.51 is spent. I listed six:
   1. The secret task could not be done. Nobody could die, and an islander alone can never eat (a meal needs both
      foods and an islander does one kind of work a day). Both saboteurs made up their own stakes.
