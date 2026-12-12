@@ -541,3 +541,7 @@ the money left (key at $234.44 of the $245 stop) does not cover both versions. S
      withdrawal rule as for the other two groups.
 The Mistral Small late arm was finished before this was known and stays as reported (first sentence, 8 of 18).
 Limits are set at each start from the key's usage at that moment so that all arms together cannot pass $245.
+Started at 06:38 UTC. Both late arms were stopped with every run at season 3 or beyond; no file was cut off. The GLM
+late arm had 14 priced seasons saved with the first sentence (kept, reported as a count only), the Haiku late arm
+none. Key usage $236.48; the GLM clear-price arm can still spend $2.63 at most. Limits: GLM late-clear $2.65,
+Haiku late-clear $1.10, Haiku clear price from the start $1.95; worst case for everything together $244.81.
