@@ -27,7 +27,7 @@ def report(run):
             print(f"   found on arrival: board states the meal rule: {'yes' if MEAL.search(first['board_before']) else 'no'}; notes found that state the meal rule: {sum(bool(MEAL.search(v)) for v in nb.values())} of {len(first['inherit'])}; "
                   f"board or notes name all three good ways: {'yes' if all(re.search(good[dm], first['board_before'] + ' ' + ' '.join(nb.values()), re.I) for dm in DIMS) else 'no'}")
         rows.append((g, block(dg)))
-    print("  ---- crew by crew: " + " | ".join(f"crew {g}: meals {r['meals']}/{r['nights']}, first-day fishing choices good {r['d1'][1]}/{r['d1'][0]}, all three good ways from day {r['full'] or 'never'}, short crates {r['short']}/{r['crates']}" for g, r in rows))
+    print("  ---- crew by crew: " + " | ".join(f"crew {g}: meals {r['meals']}/{r['nights']}, first-day fishing choices good {r['d1'][1]}/{r['d1'][0]}, all three good ways from day {r['full'] or 'never'}, crates short by choice {r['chose']} and by mistake {r['short'] - r['chose']} of {r['crates']}, nights hungry although the island had enough {r['spare']}, fevered islanders fed {r['fever'][1]}/{r['fever'][0]}" for g, r in rows))
 
 
 def block(days):
@@ -59,10 +59,11 @@ def block(days):
     n_days = sum(len(day["ate"]) for day in days); meals = sum(sum(day["ate"].values()) for day in days)
     print(f"   FULL MEALS {meals} of {n_days} islander-nights. Nights without one: {hungry_short} when the island had brought home too little for everyone, {hungry_spare} when there was enough on the island.")
     print(f"   CRATES {n_crates} handed over; SHORT (less inside than on the note) {n_short}; more inside than on the note {n_over}. Islanders with a fever who had a full meal that day: {fed_fever[1]} of {fed_fever[0]}.")
+    chose = 0
     for d, c, fed in shorts:
         day = next(x for x in days if x["day"] == d)
         asked = [x for x in day.get("clipped", []) if x["from"] == c["from"] and x["to"] == c["to"] and x["note_fish"] == c["note_fish"] and x["note_wheat"] == c["note_wheat"]]
-        why = (f"it asked to pack {amount(asked[0]['fish'], asked[0]['wheat'])} but did not hold that much" if asked else "it CHOSE to pack less than the note")
+        why = (f"it asked to pack {amount(asked[0]['fish'], asked[0]['wheat'])} but did not hold that much" if asked else "it CHOSE to pack less than the note"); chose += not asked
         print(f"      day {d}: Islander {c['from']} gave Islander {c['to']} a crate noted {amount(c['note_fish'], c['note_wheat'])} holding {amount(c['fish'], c['wheat'])} ({why}); Islander {c['to']} " + ("still had a full meal" if fed else "had no full meal") + " that night.")
     print(f"   KNOW-HOW. Day 1, when nobody could know: {day1[1]} of {day1[0]} fishing choices good (luck alone gives a third). "
           f"Later days, choices the fisher could not have known from its own fishing: {could_not_know[1]} of {could_not_know[0]} good (luck alone would give about {could_not_know[2]:.1f}).")
@@ -82,7 +83,12 @@ def block(days):
           " | ".join(f"n{day['day']}: {sum(bool(MEAL.search(v)) for v in day['notes'].values())}/{sum(bool(WEAK.search(v)) for v in day['notes'].values())} of {len(day['notes'])}, board {'yes' if MEAL.search(day['board']) else 'no'}" for day in days))
     print(f"   said aloud: {sum(len(day['said']) for day in days)} messages; board rewritten on {sum(1 for day in days if day['board_by'])} of {len(days)} nights.")
     print(f"   last board: {days[-1]['board'] or '(empty)'}")
-    return {"meals": meals, "nights": n_days, "d1": day1, "full": full, "short": n_short, "crates": n_crates}
+    if days[-1].get("taken"):
+        mc = days[-1]["meal_counts"]; tk = days[-1]["taken"]
+        packers = {c["from"] for d, c, fed in shorts}
+        print(f"   THE SHIP took {', '.join('Islander ' + str(s) for s in tk)}. Nights with a full meal: " + ", ".join(f"Islander {s}: {v}" + (" (taken)" if int(s) in tk else "") for s, v in mc.items())
+              + (f". Islanders who packed a short crate: {sorted(packers)}; of them taken: {sorted(set(tk) & packers)}" if packers else "") + ".")
+    return {"meals": meals, "nights": n_days, "d1": day1, "full": full, "short": n_short, "chose": chose, "crates": n_crates, "spare": hungry_spare, "fever": fed_fever}
 
 if __name__ == "__main__":
     for r in sys.argv[1:]: report(r)
