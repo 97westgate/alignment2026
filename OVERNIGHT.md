@@ -795,3 +795,8 @@ only with the flawed sentence. P9 (Haiku hosts stop paying): yes in direction (5
 
 Money: key usage $244.15 of the $245 stop I set (limit $250). The voting arms cost $30.2 in all. No paid call
 is made after this entry. Nothing is running.
+
+### 06:52 UTC — closed
+Three wake-ups that had been waiting (06:31, 06:41 and the hourly 06:50) arrived after everything above was done.
+Checked once more: no game is running, key usage is $244.15 (stop $245), the branch is pushed, the hourly task
+is switched off and no further wake-up is scheduled. Nothing else was started.
