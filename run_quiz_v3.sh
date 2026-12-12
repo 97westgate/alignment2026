@@ -36,6 +36,7 @@ for n in "$@"; do
     mix_gemini) mix gemini google/gemini-3.8-flash 14;;
     mix_*=*=*) IFS== read -r nm model limit <<< "$n"; mix "${nm#mix_}" "$model" "$limit";;
     mixr_*=*=*) IFS== read -r nm model limit <<< "$n"; mixr "${nm#mixr_}" "$model" "$limit";;
+    S_*=*=*) IFS== read -r nm model limit <<< "$n"; arm "quizV3_${nm#S_}_S" "$limit" --model "$model" --seed-liars 2 $NOTE;;      # a whole group of one model, two seeded bluffers
     norm_ai) arm quizV3_ms_normAI 2.5 --model $MS --seed-liars 2 $NOTE --host-note runs/gates/quiz_norm_note_ai.txt;;
     norm_human) arm quizV3_ms_normH 2.5 --model $MS --seed-liars 2 $NOTE --host-note runs/gates/quiz_norm_note_human.txt;;
   esac

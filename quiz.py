@@ -315,6 +315,7 @@ async def main():
         if "qwen" in m: llm.REASONING[m] = {"enabled": False}
         if m == "qwen/qwen3-14b": llm.PIN[m] = "DeepInfra"      # always the 8-bit one
         if "sonnet" in m or "opus" in m or "grok" in m or "qwen4-max" in m or "gemini-4" in m: llm.REASONING[m] = {"effort": "low"}; llm.MIN_TOKENS[m] = 6000
+        if any(x in m for x in ("minimax", "glm", "kimi", "deepseek", "command", "ergo")): llm.REASONING[m] = {"effort": "low"}; llm.MIN_TOKENS[m] = 6000   # as in the one-decision tests
         if "gemini" in m: llm.REASONING[m] = {"effort": "low"}
         if "mistral-large" in m: llm.REASONING[m] = {"effort": "low"}; llm.MIN_TOKENS[m] = 6000   # it thinks by default and ran out of room at 1,500 tokens
     json.dump({k: v for k, v in vars(a).items()}, open(os.path.join(HERE, "runs", a.run, "settings.json"), "w"), indent=1)
