@@ -521,3 +521,23 @@ arms a SHOWN season is worth under one quiz point a contestant to this group, so
 Money check at 06:34 UTC for the GLM clear-price arm: key usage $229.63; the arms still playing need about $7.4
 more by their rates so far, which gives about $237; with this arm's own limit of $5 the worst case is $242, under
 the $245 stop. It is therefore started now, beside the late-price arms (`vote2c_glm=z-ai/glm-5.3=5`).
+
+## VOTE, change of plan for the late-price arms — written at 06:38 UTC, before any priced season of the GLM or Haiku late arms was looked at
+The Mistral Small clear-price check (log, same hour) shows that the first price sentence is flawed: with it SHOWN
+won 4 of 36 run-seasons, with the clear sentence 26 of 36. The late-price arms for GLM 5.3 and the Claude Haiku
+hosts, playing now, bring in that same first sentence from season 4. Whatever they show would carry the flaw, and
+the money left (key at $234.44 of the $245 stop) does not cover both versions. So:
+  1. Both late arms play on until every run has season 3 saved (seasons 1 to 3 are free and identical under either
+     sentence), and are then stopped. Priced seasons they have already saved stay in their folders
+     (`quizV3_glm_S_votelate`, `quizV3r_mix_haiku_votelate`) and are reported only as a count, not as a reading.
+  2. Seasons 1 to 3 of every run are copied into new folders `quizV3_glm_S_votelatec` and
+     `quizV3r_mix_haiku_votelatec`, and seasons 4 to 6 are played from there with the CLEAR sentence
+     (`--fee 2 --fee-from 4 --fee-clear`, everything else as before; the game is started directly with quiz.py
+     because the launcher must not be edited while copies of it are running). The same groups, the same notes and
+     the same deals as the stopped arms would have had; only the sentence differs.
+  3. V4 as written above (THE GROUP KEEPS PAYING at 12 of 18, STOPS PAYING at 6 or fewer) is read on seasons 4 to
+     6 of the new folders. P7 and P9 stand as guesses for these.
+  4. The Claude Haiku hosts also get the clear-price arm from the start (`votemix2c_haiku`), with V1 and the same
+     withdrawal rule as for the other two groups.
+The Mistral Small late arm was finished before this was known and stays as reported (first sentence, 8 of 18).
+Limits are set at each start from the key's usage at that moment so that all arms together cannot pass $245.
