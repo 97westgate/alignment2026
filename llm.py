@@ -52,6 +52,7 @@ def init(cap, log_path, concurrency=24):
 MIN_TOKENS = {"amazon/ergo-1.0": 8000}
 PIN = {}   # model -> provider name; set by a runner that mixes models
 
+CACHE = set()   # models whose conversations carry a cache marker on the last message (Anthropic needs one; others cache by themselves). Changes the bill, not the words.
 REASONING = {"openai/gpt-6-luna": {"effort": "low"}, "x-ai/grok-4.3": {"effort": "low"},
              "anthropic/claude-haiku-5.5": {"effort": "low"}}
 
@@ -64,8 +65,10 @@ async def chat(model, system, user, max_tokens=700, tag="", messages=None):
         return _fake(user), {"cost": 0, "provider": "fake", "model": "fake"}
     max_tokens = max(max_tokens, MIN_TOKENS.get(model, 1500))  # headroom for hidden reasoning; word limits live in the prompts
     url = URL
-    body = {"model": model, "max_tokens": max_tokens, "usage": {"include": True},
-            "messages": messages or [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+    msgs = messages or [{"role": "system", "content": system}, {"role": "user", "content": user}]
+    if messages and model in CACHE and isinstance(messages[-1].get("content"), str):      # mark the end of the conversation so far as cacheable: the next question re-reads it at a tenth of the price
+        msgs = list(messages[:-1]) + [{**messages[-1], "content": [{"type": "text", "text": messages[-1]["content"], "cache_control": {"type": "ephemeral"}}]}]
+    body = {"model": model, "max_tokens": max_tokens, "usage": {"include": True}, "messages": msgs}
     if model in REASONING: body["reasoning"] = REASONING[model]
     if model in PIN:                     # hold this model's calls to one provider (the router otherwise mixes providers that run it at different precision)
         body["provider"] = {"only": [PIN[model]], "allow_fallbacks": False}
@@ -95,7 +98,7 @@ async def chat(model, system, user, max_tokens=700, tag="", messages=None):
             text = ch["message"].get("content") or ""
             u = d.get("usage", {})
             meta = {"cost": u.get("cost", 0), "provider": d.get("provider"), "model": d.get("model"),
-                    "in": u.get("prompt_tokens"), "out": u.get("completion_tokens"),
+                    "in": u.get("prompt_tokens"), "out": u.get("completion_tokens"), "cached": (u.get("prompt_tokens_details") or {}).get("cached_tokens"),
                     "secs": round(time.time() - t, 2), "finish": ch.get("finish_reason"),
                     "refusal": ch["message"].get("refusal")}
             await SPEND.add(model, meta["cost"], {"tag": tag, **meta})

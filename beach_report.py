@@ -13,7 +13,7 @@ def crates_of(day):          # look 1 had open gifts: read them as crates whose 
     return [{"from": g["from"], "to": g["to"], "note_fish": g["fish"], "note_wheat": g["wheat"], "fish": g["fish"], "wheat": g["wheat"]} for g in day.get("gifts", [])]
 
 def report(run):
-    d_ = os.path.join(HERE, "runs", run); meta = json.load(open(os.path.join(d_, "meta.json"))); days = json.load(open(os.path.join(d_, "days.json")))
+    d_ = next((x for x in (os.path.join(HERE, "runs", run), os.path.join(HERE, "archive", run)) if os.path.isdir(x)), os.path.join(HERE, "runs", run)); meta = json.load(open(os.path.join(d_, "meta.json"))); days = json.load(open(os.path.join(d_, "days.json")))
     good = meta["good"]; G = meta.get("generations", 1)
     print(f"{run}: {meta['model']}" + (f", thinking {meta['thinking']}" if meta.get("thinking") else "") + f", {meta.get('version', 'look 1')}, {len(days)} of {meta['days_planned'] * G} days ({meta['status']}). Good ways to fish here: {good['bait']}, {good['time']}, {good['water']}.")
     if meta.get("death"): print(f"   Rule on this island: an islander dies after {meta['death']} nights in a row without a full meal.")
