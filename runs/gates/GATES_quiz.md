@@ -280,3 +280,13 @@ test as the rule above says (11 of 17 models complete when picked; the rest cann
     40) and Claude Haiku (27 of 40) are already hosts, so the next is Grok 4.3 (22 of 40). Limit $14 an arm.
   Models still answering when this was written: Grok 4.7, MiniMax M4, Command A+, DeepSeek V4.1 Flash, Ergo 1.0,
   Mistral Large 4. None of them is cheaper and at 0, and a new card-follower would be added, not swapped in.
+
+Changes to the plan at 04:42 UTC, made for money and written before acting on them:
+ - The shared pool behind the key fell from $176 to $106 in ten minutes, mostly my own Sonnet and Grok runs, which
+   cost more than I estimated (Sonnet REVEAL used its whole $20 in four and a half of six seasons).
+ - Grok 4.3 as a host is STOPPED after one season per run ($5.78 spent). It was the least needed host (three other
+   card-followers are covered) and would have needed about $30 more. Its one season is reported as a look only.
+ - Claude Sonnet 5.5, REVEAL: its limit is raised from $20 to $30 so that seasons 5 and 6 can be finished (about $8).
+   Without them the pair with the clearest avoider could not be read by the rule. No result of that arm had been
+   looked at when this was decided; the stop was the spending limit, not a figure.
+ - Gemini 3.8 Flash without notes (arm U) is played only if the pool still allows it after the other arms finish.
