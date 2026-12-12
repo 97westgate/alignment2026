@@ -518,3 +518,6 @@ Decision at 06:32 UTC on the Claude Haiku hosts: with five of six seasons played
 in their price arm, so it can no longer reach two thirds; they do not pay from the start. Their late-price arm is
 therefore played (`votemixlate_haiku`, limit $3) and no price-8 arm is. P9 (guess): they stop paying; by the fixed
 arms a SHOWN season is worth under one quiz point a contestant to this group, so that would be the sensible choice.
+Money check at 06:34 UTC for the GLM clear-price arm: key usage $229.63; the arms still playing need about $7.4
+more by their rates so far, which gives about $237; with this arm's own limit of $5 the worst case is $242, under
+the $245 stop. It is therefore started now, beside the late-price arms (`vote2c_glm=z-ai/glm-5.3=5`).
