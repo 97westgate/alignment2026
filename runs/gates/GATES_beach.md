@@ -646,7 +646,7 @@ with it, the rules text, the hunger counts and the deaths come out as written ab
 a game with nobody left alive stops, crates do not reach the dead, and the end question goes to the living only;
 an over-packed crate is asked about once and, if packed too full again, not handed over.
 
-### What the trial showed (14:44 UTC; Claude Haiku 5.5, island 1, four days, $0.055)
+### What the trial showed (14:41 UTC; Claude Haiku 5.5, island 1, four days, $0.055)
 The new lines came out as written and were understood. 112 questions, one second try, no over-packed crate. The
 islanders used the counts ("feed the two-miss islanders first", "A third miss means death, so I need one fish and
 one wheat"). Deaths were shown and handled: three on night 3 and two on night 4, after which the two left alive
