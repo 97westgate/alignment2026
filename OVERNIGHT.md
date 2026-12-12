@@ -140,7 +140,7 @@ in a second model.
   to one company at a time, 18 runs, to tell precision from company.
 Next wake-up: read whatever has finished, apply the readings fixed beforehand, recount, log, push.
 
-### 04:35 UTC — a mistake of mine, then the first frozen quiz results
+### 04:27 UTC — a mistake of mine, then the first frozen quiz results
 Mistake: I had started the long runs with a plain "&". When my turn ended at 04:19 they were all killed part-way.
 Lost: about five minutes of work and roughly $6 of half-played seasons (mostly Gemini) and ten island games. Fixed:
 runs are now started as tracked background tasks, which survive between wake-ups. Quiz and precision runs resumed
