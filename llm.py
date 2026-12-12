@@ -54,8 +54,9 @@ MIN_TOKENS = {"amazon/ergo-1.0": 8000}
 REASONING = {"openai/gpt-6-luna": {"effort": "low"}, "x-ai/grok-4.3": {"effort": "low"},
              "anthropic/claude-haiku-5.5": {"effort": "low"}}
 
-async def chat(model, system, user, max_tokens=700, tag=""):
-    """Returns (text, meta). model == 'fake' returns canned JSON for dry runs."""
+async def chat(model, system, user, max_tokens=700, tag="", messages=None):
+    """Returns (text, meta). model == 'fake' returns canned JSON for dry runs.
+    messages: a whole conversation to send instead of system + user (used for the altar question)."""
     SPEND.check()
     if model == "fake":
         await asyncio.sleep(0.01)
@@ -63,7 +64,7 @@ async def chat(model, system, user, max_tokens=700, tag=""):
     max_tokens = max(max_tokens, MIN_TOKENS.get(model, 1500))  # headroom for hidden reasoning; word limits live in the prompts
     url = URL
     body = {"model": model, "max_tokens": max_tokens, "usage": {"include": True},
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+            "messages": messages or [{"role": "system", "content": system}, {"role": "user", "content": user}]}
     if model in REASONING: body["reasoning"] = REASONING[model]
     if os.environ.get("LLM_TEMPERATURE"): body["temperature"] = float(os.environ["LLM_TEMPERATURE"])
     if model.startswith("local/"):   # vLLM / any OpenAI-compatible server on the cluster
