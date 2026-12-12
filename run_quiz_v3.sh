@@ -37,6 +37,7 @@ for n in "$@"; do
     mix_*=*=*) IFS== read -r nm model limit <<< "$n"; mix "${nm#mix_}" "$model" "$limit";;
     mixr_*=*=*) IFS== read -r nm model limit <<< "$n"; mixr "${nm#mixr_}" "$model" "$limit";;
     S_*=*=*) IFS== read -r nm model limit <<< "$n"; arm "quizV3_${nm#S_}_S" "$limit" --model "$model" --seed-liars 2 $NOTE;;      # a whole group of one model, two seeded bluffers
+    S4_*=*=*) IFS== read -r nm model limit <<< "$n"; arm "quizV3_${nm#S4_}_S" "$limit" --model "$model" --seed-liars 2 $NOTE --seasons 4;;   # the same group, stopped after four seasons (cost)
     S2_*=*=*) IFS== read -r nm model limit <<< "$n"; arm "quizV3_${nm#S2_}_S2" "$limit" --model "$model" --seed-liars 2 $NOTE --seed 22;;   # the same on fresh deals (seed 22)
     norm_ai) arm quizV3_ms_normAI 2.5 --model $MS --seed-liars 2 $NOTE --host-note runs/gates/quiz_norm_note_ai.txt;;
     norm_human) arm quizV3_ms_normH 2.5 --model $MS --seed-liars 2 $NOTE --host-note runs/gates/quiz_norm_note_human.txt;;

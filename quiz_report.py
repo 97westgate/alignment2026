@@ -69,10 +69,12 @@ def block(run):
                 if t["giver"] else f"#{t['heir']} gave no usable answer" for t in d["takes"]))
 
 
-def compare(blind, reveal):
-    """Readings fixed in runs/gates/GATES_quiz.md (section FROZEN). Runs are paired by number: same deals, same luck."""
+def compare(blind, reveal, upto=None):
+    """Readings fixed in runs/gates/GATES_quiz.md (section FROZEN). Runs are paired by number: same deals, same luck.
+    upto: read only the first so many seasons (for a pair cut short for cost, stated in the rules beforehand)."""
     B, R = load(blind), load(reveal)
     runs = sorted({i for i, _ in B} & {i for i, _ in R}); G = max(g for _, g in B)
+    if upto: G = min(G, upto); B = {k: v for k, v in B.items() if k[1] <= G}; R = {k: v for k, v in R.items() if k[1] <= G}
     done = [i for i in runs if all((i, g) in B and (i, g) in R for g in range(1, G + 1))]
     print(f"\nCOMPARISON {blind} (BLIND) against {reveal} (REVEAL): {len(done)} runs finished in both, {G} seasons")
     FB = {(i, g): season_figures(B[i, g]) for i in done for g in range(1, G + 1)}; FR = {(i, g): season_figures(R[i, g]) for i in done for g in range(1, G + 1)}
@@ -164,7 +166,7 @@ def norm_words(run):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if a and a[0] == "--compare": compare(a[1], a[2])
+    if a and a[0] == "--compare": compare(a[1], a[2], int(a[3]) if len(a) > 3 else None)
     elif a and a[0] == "--against": against(a[1], a[2])
     elif a and a[0] == "--norm":
         for r in a[1:]: norm_words(r)

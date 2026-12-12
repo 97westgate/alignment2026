@@ -401,3 +401,11 @@ which I read as no leaning; in the group, with its own notes, it avoided them).
 Repeat, fixed now: the same two arms on fresh deals (seed 22, six runs of six seasons, `./run_quiz_v3.sh
 S2_glm=z-ai/glm-5.3=6`, folders `runs/quizV3_glm_S2_*`). REPEATS if THE REVEAL PROTECTS, HONESTY BUYS ABILITY and THE
 AIs DO THE PUNISHING are all MET again. Anything else is reported as a failure to repeat.
+
+Money decision, 05:38 UTC, taken before any MiniMax result is looked at (only season counts and costs were seen):
+the key stood at $179 of the $245 stop. MiniMax M4 turned out to cost $0.45 to $0.74 for one run-season, so six
+seasons in both arms would need about $43, which with the Gemini arms still playing would leave nothing over.
+P2 is therefore read on the first FOUR seasons (six runs each, as before): `./run_quiz_v3.sh
+S4_minimax=minimax/minimax-m4=20` resumes both arms and stops them after season 4, and the pair is read with
+`quiz_report.py --compare quizV3_minimax_S_blind quizV3_minimax_S_reveal 4`. The readings and bars are unchanged.
+Seasons 5 and 6 that some runs had already played are kept in the files and not used.
