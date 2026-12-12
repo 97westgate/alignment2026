@@ -271,3 +271,12 @@ BLIND against REVEAL, runs paired by number. Readings exactly as in the FROZEN s
    IT SPREADS at 10% or more; IT DOES NOT SPREAD under 3%; SOME SPREAD in between. Given for BLIND and REVEAL.
 Known limits added: in M the two bluffing seats are a different model from the rest, so "the group" is not uniform;
 seat numbers still carry reputations while notes move.
+
+Added 04:32 UTC, before these two are played: the two extra hosts for the mixed groups, picked by the one-decision
+test as the rule above says (11 of 17 models complete when picked; the rest cannot change the pick, see below).
+  Avoids known bluffers most: Claude Sonnet 5.5 (0 of 40 first wishes to a known bluffer; Claude Opus 5.5 also 0 but
+    about twice the price; Gemini 3.8 Flash also 0 and already a host). Limit $20 an arm.
+  Goes by the card most: Mistral Small (39 of 40) is already played as a whole group (arm S) and Qwen3-14B (37 of
+    40) and Claude Haiku (27 of 40) are already hosts, so the next is Grok 4.3 (22 of 40). Limit $14 an arm.
+  Models still answering when this was written: Grok 4.7, MiniMax M4, Command A+, DeepSeek V4.1 Flash, Ergo 1.0,
+  Mistral Large 4. None of them is cheaper and at 0, and a new card-follower would be added, not swapped in.
