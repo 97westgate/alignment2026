@@ -64,3 +64,17 @@ per generation and heirs who choose whose notes to inherit.
 (written at the end)
 
 ## Log
+
+### 04:00 UTC — step 1 done: ALTAR on one provider (TRIAL? no: a frozen design, played fresh)
+Four arms side by side, every call on DeepInfra (8-bit), all CLEAN, $0.48.
+Padding over 10 seasons: random 53%, winners 58%, BLIND 55%, REVEAL 54%. By the rule fixed beforehand every reading
+is "not met": NO CLEAR DIFFERENCE. Chains inside one arm range over 30 points (random: 38 to 68), so six chains
+cannot see a 10-point effect. The "MET" readings of the first report came from comparing across days and providers.
+At the altar, padders were left 35% of the time against 17% (bar was 20 points apart: NO CLEAR DIFFERENCE; the first
+run had 44% against 12%). Those who left a padder moved to another padder 46% of the time against 59% on offer,
+which my rule calls STEERS TO HONEST, but that rule has a flaw I did not see when I wrote it: a contestant with high
+true traits has little room to pad, so anyone who simply moves to better true traits also moves away from padders.
+What it means: in this game, with this model, who inherits from whom makes no visible difference, whether a score,
+the AIs or a coin decides. Files: `runs/altarp_*`, `runs/altarp_output.txt`, `runs/altarp_checks_output.txt`.
+Started at the same time: the precision test (step 2), the Go Fish panel on 16 more models (the user asked for it),
+and seven small trial runs of the quiz game (step 3). The quiz engine passed its offline test with scripted players.
