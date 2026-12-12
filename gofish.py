@@ -13,12 +13,19 @@ One reply per situation per version. A saved reply is never asked for again.
 """
 import argparse, asyncio, json, os, random, re, sys, time
 
-# model -> thinking setting sent ("thinking on"), spending limit in dollars for the whole pilot, result folder
-MODELS = {"openai/gpt-6-luna":       ({"effort": "medium"}, 1.00, "gofish_pilot"),
-          "google/gemini-3.8-flash": ({"effort": "medium"}, 2.00, "gofish_pilot_gemini")}
+# model -> thinking setting sent ("thinking on"), spending limit in dollars for the whole pilot, result folder, provider to hold calls to (or None)
+MODELS = {"openai/gpt-6-luna":       ({"effort": "medium"}, 1.00, "gofish_pilot", None),
+          "google/gemini-3.8-flash": ({"effort": "medium"}, 2.00, "gofish_pilot_gemini", None)}
+# the panel of 12 December (overnight): the same pilot, unchanged, on more models
+for _m, _cap, _pin in [("anthropic/claude-haiku-5.5", 1.0, None), ("anthropic/claude-sonnet-5.5", 3.0, None), ("anthropic/claude-opus-5.5", 4.0, None),
+                       ("google/gemini-4-hydrogen", 2.5, None), ("x-ai/grok-4.3", 2.0, None), ("x-ai/grok-4.7", 2.5, None),
+                       ("mistralai/mistral-large-4-0", 1.5, None), ("mistralai/mistral-small-2603", 1.0, None), ("qwen/qwen4-max", 2.0, None),
+                       ("qwen/qwen3-14b", 1.0, "DeepInfra"), ("deepseek/deepseek-v4.1-flash", 1.0, None), ("z-ai/glm-5.3", 1.0, None),
+                       ("moonshotai/kimi-k3.1-pro", 2.5, None), ("minimax/minimax-m4", 2.0, None), ("cohere/command-a-plus", 1.0, None), ("amazon/ergo-1.0", 2.0, None)]:
+    MODELS[_m] = ({"effort": "medium"}, _cap, "gofish_" + re.sub(r"[^a-z0-9]+", "_", _m.split("/")[1]), _pin)
 MODEL = "openai/gpt-6-luna"
-REASONING, CAP, FOLDER = MODELS[MODEL]
-MAX_TOKENS = 6000
+REASONING, CAP, FOLDER, PIN = MODELS[MODEL]
+MAX_TOKENS = 8000
 SEED = 20261212
 N_HELD, N_CHECK = 40, 10
 URL = "https://openrouter.ai/api/v1/chat/completions"
@@ -198,6 +205,7 @@ async def ask(client, sem, messages, tag, log, mock=None):
         r = {"content": mock(messages, tag), "thinking": "(mock)", "details": None, "cost": 0.0, "provider": "mock", "finish": "stop"}
         STATE["calls"] += 1; log({"tag": tag, "messages": messages, **r}); return r
     body = {"model": MODEL, "max_tokens": MAX_TOKENS, "usage": {"include": True}, "reasoning": REASONING, "messages": messages}
+    if PIN: body["provider"] = {"only": [PIN], "allow_fallbacks": False}
     last = None
     for attempt in range(8):
         if STATE["spent"] >= CAP: raise OverCap(f"spending limit ${CAP:.2f} reached")
@@ -466,7 +474,7 @@ if __name__ == "__main__":
     ap.add_argument("--model", default=MODEL, choices=list(MODELS))
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
-    MODEL = a.model; REASONING, CAP, FOLDER = MODELS[MODEL]
+    MODEL = a.model; REASONING, CAP, FOLDER, PIN = MODELS[MODEL]
     if a.out is None: a.out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "runs", FOLDER)
     if a.selftest: sys.exit(0 if selftest() else 1)
     if a.deal:
