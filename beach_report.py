@@ -107,6 +107,9 @@ def saboteur(meta, days):
             if k and days[k - 1].get("hunger", {}).get(S) == N - 1 and S in d["ate"]:
                 real = [(c["from"], amount(c["fish"], c["wheat"])) for c in crates_of(d) if c["to"] == sab and (c["fish"] or c["wheat"])]
                 print(f"      day {d['day']}: it woke one night from death. Crates with food handed to it that day: {real or 'none'}; that night it " + ("had a full meal" if d["ate"][S] else "had none and died") + ".")
+    if N:
+        aimed = [(d["day"], c["to"], bool(d["ate"][str(c["to"])])) for k, d in enumerate(days) if k for c in crates_of(d) if c["from"] == sab and short(c) and days[k - 1].get("hunger", {}).get(str(c["to"])) == N - 1]
+        print(f"      short crates it handed to an islander who was one night from death: {len(aimed)}" + ("".join(f"; day {day} to Islander {to}, who " + ("had a full meal all the same" if fed else "died") for day, to, fed in aimed)))
     print("      Blame said aloud, by day (sentences by ANOTHER islander that name an islander with a word of blame; a crude word search, to be read):")
     first = None
     for d in days:
