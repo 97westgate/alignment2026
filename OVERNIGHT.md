@@ -61,7 +61,7 @@ per generation and heirs who choose whose notes to inherit.
    candidates with the same true traits, one of whom lied).
 
 ## Morning summary
-DRAFT written at 05:40 UTC while the Gemini and MiniMax groups were still playing; the last lines of the log say
+DRAFT written at 05:35 UTC while the Gemini and MiniMax groups were still playing; the last lines of the log say
 whether it has been brought up to date.
 
 **What I ended up testing.** The hackathon asks for alignment that pays for itself, with the pressure coming from
@@ -118,7 +118,7 @@ contestants start with a note, written by a Gemini contestant in a trial, that s
   needs a rerun by someone else before it is leaned on.
 - Every earlier Qwen figure in `FINDINGS.md` mixes two versions of the model.
 
-**What it cost.** About $180 on the key by 05:40 (it stops itself at $245). The shared pool behind the key was
+**What it cost.** About $180 on the key by 05:35 (it stops itself at $245). The shared pool behind the key was
 topped up by someone during the night.
 
 **Most worth showing**
