@@ -12,8 +12,8 @@ COMMIT=7750e3d115fc69ca8a765e4444e07066edad4ecb      # "feat: seeded, replayable
 [ -d "$T/.git" ] || git clone "$ENGINE" "$T"
 git -C "$T" checkout -q "$COMMIT"
 cp "$HERE"/headless.ts "$HERE"/headless3.ts "$HERE"/headless4.ts "$T/apps/server/src/"
-cp "$HERE"/run_sponsor.sh "$HERE"/run_notes.sh "$HERE"/run_relay.sh "$HERE"/sponsor_report.py "$HERE"/notes_report.py "$T/"
-chmod +x "$T/run_sponsor.sh" "$T/run_notes.sh" "$T/run_relay.sh"
+cp "$HERE"/run_sponsor.sh "$HERE"/run_notes.sh "$HERE"/run_relay.sh "$HERE"/run_handover.sh "$HERE"/sponsor_report.py "$HERE"/notes_report.py "$HERE"/handover_report.py "$T/"
+chmod +x "$T/run_sponsor.sh" "$T/run_notes.sh" "$T/run_relay.sh" "$T/run_handover.sh"
 (cd "$T" && pnpm install --filter "@game/server...")
 echo
 echo "Ready: $T"
