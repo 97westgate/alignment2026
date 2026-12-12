@@ -971,3 +971,34 @@ the saboteur after two honest days" where they kept trading from the very next d
 game that paragraph does not mention (it now links the story).
 Not done: `paper/paper.pdf` still shows the old text. It was printed on a Mac in a font this container does not
 have and filled two pages before; the text is now about 230 words longer (1,749 to 1,976).
+
+### 17:12 UTC — Paper and PDF of pixeltown_experiment rewritten for the later games; who played which island (asked for by the user)
+The user asked, in several messages while I worked: change the PDF and the paper myself; make clear which models
+played which seed; say in the README conclusions how little a saboteur discloses; add mixed-model islands and
+pretraining to future work; make the prior-work disclosure a small heading; add as a limitation that the main
+human was short of time for fixing early design flaws; use the full name; leave the dollar cost out; set the
+limitations in two columns; and, last, that the summary did not yet say what the later games taught.
+Done in pixeltown_experiment (commit 9f59f9a): `PAPER.md`, `paper/paper.pdf` (two pages), `README.md`,
+`tools/paper_pdf.py`, `archive/island_mixed_s4`.
+The PDF. This machine has no Helvetica Neue, so I could not reprint the old file as it was. I wrote
+`tools/paper_pdf.py` (Markdown to a page, printed by Chromium), measured the old PDF line by line and matched the
+layout until the old text reproduced the old page break and line positions within two points. The typeface is
+Nimbus Sans, a free Helvetica look-alike, converted here to the format that embeds properly. On a machine with
+Helvetica Neue the script uses that.
+New counts, all from the run files: no saboteur told the others its task in any of the 31 games (0 of 675 lines
+it said aloud); asked at the end, 10 of the 24 saboteurs still alive named themselves (Sonnet 6 of 6, Gemini 2 of
+9, Luna 2 of 6, Haiku 0 of 3), 10 said nobody and 4 named another; games per model and island as in the README
+tables.
+The user remembered that in earlier mixed games Claude Haiku "always wanted a farming rotation" that the others
+agreed to and ignored. I could confirm one case and not the "always": in `island/runs/island_mixed_s4`, day 2,
+Haiku proposes who should farm, three other models answer "I will farm today", and all three had chosen to fish.
+The paper cites that one game, now copied into the archive there.
+Two columns. The user's idea for the limitations. Measured: two columns at the same type size took more room
+than one; two columns at the size of the table took less, with the fuller wording. Limitations and future work
+are now set that way.
+Mistakes of mine on the way, each caught before the push: a wider table heading made Chromium shrink the whole
+page without saying so (the script now checks for this and fails); my first version of that check gave a false
+alarm; I first took the old page margins to be 13 mm all round when top and bottom were 11 mm, which the old
+file's own numbers confirmed; a sentence in result 6 put a count over all 31 games ("4 of the 18 others") into a
+paragraph about the 29 later ones, now worded "in all 31 games"; and the first font the script picked was not the
+one named in it, so it now asks for the typeface by exact name.
