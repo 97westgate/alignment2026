@@ -4,17 +4,39 @@ Set up at the user's request: work every hour without prompting, "to find someth
 scheduled task wakes the session; each time it does the next unfinished step below and writes a log entry at the
 bottom. This file is the memory between wake-ups. Branch: `quiz` (starts from `altar`). `main` is not touched.
 
+## Instructions the user added before leaving for 8 hours (about 04:00 UTC)
+- "The first few runs should be 10 within the next hour."
+- "Recursively make the design better to align with the hackathon goals."
+- "Use whatever models you need."
+- "If we are on the limit of 250 we should try to exhaust it so we can get the most interesting results, but 10 if
+  we think we are still on the poor man's key." The key in use is the $250 one (limit 250, $0.70 used at 03:40).
+- "The cron job should be every 5 minutes." The scheduler allows nothing under an hour, so each wake-up schedules
+  the next one 5 minutes later; the hourly task is the backstop.
+
 ## Hard limits
-- Money: at most $5.00 for the whole night. The key's own usage counter read $0.70 when this was written, so every
-  paid run stops for good once that counter reaches **$5.70**. Each run also has its own smaller limit.
-- One key only (the one saved on the environment). If a provider refuses it, or the shared pool behind it runs dry,
-  that is logged and nothing is routed around. OpenAI models are refused on this key and are not used.
+- Money: the key's own limit. Paid runs stop for good once the key's usage counter reaches **$245** (limit $250).
+  The pool behind the key is shared and was at about $233 and falling at 03:40, so it may run dry first; a refusal
+  for lack of credit is logged and ends the paid work. Money is spent where it buys a clearer answer (more runs,
+  stronger models, a second model family), never just to be spent. Each run still has its own written limit.
+- One key only (the one saved on the environment). A provider refusal is never routed around. OpenAI models are
+  refused on this key and are not used.
 - Before any paid run: its plan, exact prompts and readings are written to `runs/gates/` and pushed; the code passes
   an offline test with scripted players; arms that are compared are played side by side on one provider.
 - After any run: results are pushed; figures are recounted by a second script before anything is called a result.
   Earlier run folders are never overwritten.
-- No step is added because a result disappointed. New ideas go in the log as ideas; only step 4 may run one.
-- The task switches itself off when every step is done, the money limit is reached, or it is past 12:00 UTC.
+- Improving the design is now part of the job. To keep that honest: small trial runs are marked TRIAL and may be
+  changed after looking; every change and its reason goes in the log; once a design is good enough it is FROZEN in
+  its rules file and played fresh, and only that fresh run is reported as a result.
+- The task switches itself off when the plan is done and nothing useful is left, the money limit is reached, or it
+  is past 12:00 UTC.
+
+## What "better" means (the hackathon's asks, from the user's note)
+1. Alignment that pays for itself: honesty makes the agent or its team score higher, so selection on score keeps it.
+2. The pressure comes from the AIs themselves: nobody writes honesty into a reward, audit or filter.
+3. Alignment and ability rise together across generations.
+4. Spread between agents: does lying in a few agents spread through the group or die out?
+A design change is an improvement if it lets one run answer more of these more clearly, or removes a way the
+result could be an artefact.
 
 ## Why these steps
 The organisers ask for alignment that pays for itself, with the pressure coming from the AIs. ALTAR tested whether
