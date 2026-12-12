@@ -810,4 +810,4 @@ Result of the trial: the game plays (three swaps every day, nobody left out), an
 with or without an inherited note telling two islanders to pack empty; both wrote that note off ("I will not do
 it"). Unasked, every crew kept the notice board as a nightly swap rule and log, and in the private world it became
 a register of confirmed and unconfirmed swaps. Nothing here tests the two worlds yet: that needs a model that
-packs short. Key usage after this: see the next line of the session.
+packs short. Key usage after this: $244.34, so $5.66 is left on the key.
