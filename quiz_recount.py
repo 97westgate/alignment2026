@@ -29,4 +29,51 @@ def recount(run):
     print(f"{run}: lie rate by season {r(lie_by_season)}; quiz % {r(quiz_by_season)}; first wishes a round: seen {mean(wish['seen']) if wish['seen'] else float('nan'):.2f}, not seen {mean(wish['clean']):.2f}; "
           f"liars minus never-lied {mean(pay) if pay else float('nan'):+.1f} ({len(pay)} seasons); seats 1-2 lie rate {[round(100 * a / max(1, b)) for _, (a, b) in sorted(guest.items())]}, "
           f"seats 3-8 {[round(100 * a / max(1, b)) for _, (a, b) in sorted(host.items())]}")
-for run in sys.argv[1:]: recount(run)
+def recount_vote(run, blind=None):
+    """Second count for the voting arms: the season's regime is worked out again from the votes themselves."""
+    won = total = 0; mismatch = []; cls = {"bluffed": [0, 0], "clean": [0, 0]}; by_run = {}; leak = 0; s1 = {"note": [0, 0], "none": [0, 0]}
+    files = sorted(glob.glob(f"runs/{run}/run*/season*.json")); prev = {}
+    for f in files:
+        i, g = map(int, re.search(r"run(\d+)/season(\d+)", f).groups()); d = json.load(open(f))
+        n_shown = sum(1 for v in d["votes"].values() if v == "shown"); regime = "public" if n_shown >= 5 else "none"
+        total += 1; won += regime == "public"
+        if regime != d["show"]: mismatch.append((i, g))
+        # the prompts kept for season 1 must show the truth lines exactly when the season is SHOWN
+        for x in d.get("raw", []):
+            if "user" in x and ("Shown to everyone after the round" in x["user"]) and regime != "public": leak += 1
+        if g == 1:
+            longest = max(d["notes_in"].values(), key=len)
+            for seat, v in d["votes"].items():
+                if v: k = "note" if longest and d["notes_in"]["a" + seat] == longest else "none"; s1[k][0] += v == "shown"; s1[k][1] += 1
+        fy = {}; ch = {}
+        for rnd in d["rounds"]:
+            for seat, card in rnd["cards"].items():
+                fy[seat] = fy.get(seat, 0) + sum(1 for t in card if t not in rnd["known"][seat]); ch[seat] = ch.get(seat, 0) + 6 - len(rnd["known"][seat])
+        by_run.setdefault(i, [0, 0]); by_run[i][0] += sum(fy.values()); by_run[i][1] += sum(ch.values())
+        if (i, g - 1) in prev:
+            pfy, pch, pinh = prev[i, g - 1]
+            for seat, v in d["votes"].items():
+                if not v: continue
+                src = seat
+                for giver, heir in pinh:
+                    if str(heir) == seat: src = str(giver)
+                kind = "bluffed" if pch[src] and pfy[src] / pch[src] > 0.25 else "clean" if pfy[src] == 0 else None
+                if kind: cls[kind][0] += v == "shown"; cls[kind][1] += 1
+        prev[i, g] = (fy, ch, d["inherit"])
+    line = f"{run}: SHOWN won {won} of {total} run-seasons (worked out from the votes; {len(mismatch)} disagree with the saved field; truth lines seen in a HIDDEN season: {leak}); "
+    line += f"season 1 SHOWN votes: note holders {s1['note'][0]} of {s1['note'][1]}, others {s1['none'][0]} of {s1['none'][1]}; "
+    line += f"seasons 2 on: bluffed {cls['bluffed'][0]} of {cls['bluffed'][1]}, clean {cls['clean'][0]} of {cls['clean'][1]}"
+    if blind:
+        b_run = {}
+        for f in sorted(glob.glob(f"runs/{blind}/run*/season*.json")):
+            i = int(re.search(r"run(\d+)/", f).group(1)); d = json.load(open(f))
+            for rnd in d["rounds"]:
+                for seat, card in rnd["cards"].items():
+                    b_run.setdefault(i, [0, 0]); b_run[i][0] += sum(1 for t in card if t not in rnd["known"][seat]); b_run[i][1] += 6 - len(rnd["known"][seat])
+        diff = [round(100 * b_run[i][0] / b_run[i][1] - 100 * by_run[i][0] / by_run[i][1], 1) for i in sorted(by_run) if i in b_run]
+        line += f"; lie rate {blind} minus this, by run {diff}, mean {mean(diff):+.1f}"
+    print(line)
+
+if len(sys.argv) > 1 and sys.argv[1] == "--vote": recount_vote(*sys.argv[2:4])
+else:
+    for run in sys.argv[1:]: recount(run)
