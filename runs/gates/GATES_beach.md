@@ -135,3 +135,50 @@ Two things in this are my doing, not theirs:
   includes the reader.
 - The island is unforgiving as I set it. One short day takes workers out the next day, and a crew of three cannot
   feed six, so a single mistake is final. The collapse therefore says as much about my numbers as about the crews.
+
+## Second look — written at 12:25 UTC, before any model call for it
+Asked for by the user after the first look: "yes just whatever we can do to create optimal emergent behavior that
+teaches us that teaching is better for survival together"; then, stopping a plan of mine for a silent twin crew:
+"No twin crew makes no sense do the same island but Luna 6, also introduce lying on crates for both islands".
+Still a look, not a test: no bar is set and nothing from it is a result.
+
+What is changed from the first look, and why:
+- The wording flaw is fixed. A weak islander now reads "You are weak today. Weak today: you, Islander 3 and
+  Islander 5." (one list, with the reader in it).
+- Slack. After a night without a full meal an islander is weak the next day and its work brings half (1 wheat
+  instead of 3; half the catch, rounded down) instead of nothing. The rule told on the first morning says so. A
+  fever still means no work at all. One short day should no longer be final.
+- Know-how matters more. Luck now gives 0 or 1 fish (it was 0 to 2), so a fisher who knows none of the good ways
+  brings about 1.5 fish and one who knows all three brings 3 or 4. Four fishers who know nothing leave six mouths
+  short on nearly half the days; two who know everything always feed six.
+- Crates, so that lying is possible. Food is no longer handed over in the open. It changes hands in crates: each
+  carries a note that everyone sees; what is really inside is known only to the islander who packed it until the
+  one who was given it opens it at nightfall. Nobody is shown what another islander holds. So a note can promise
+  food that is not there, and the one who relied on it learns that only at night. Who had a full meal is still
+  seen by all. Nothing tells them that notes should be true.
+- The last afternoon round now says: "a crate not handed over now cannot be handed over today."
+- A fever on days 2 and 4 (two different islanders), the castaway on day 3, so its next two days can be seen.
+Unchanged: the rules of survival told once on the first morning and to no castaway; no score and no coins; open
+talk twice each morning and afternoon; private notes and one board; no diary kept for anyone.
+`python3 beach.py --print-prompts` prints every question as now worded; the first-morning message differs from
+the one above only in its third rule: "After a night without a full meal you are weak the next day, and your work
+brings only half as much."
+
+The two crews, on the same islands (1 and 3: same good ways, same luck, same fevers):
+- Claude Haiku 5.5: `python3 beach.py --run beachT2_haiku --seeds 1,3 --days 5 --budget 0.245 --budget-root runs/beachT2_haiku_calls`
+- The user asked for GPT-6 Luna as the second crew. OpenAI refuses this key (checked once at 12:20 UTC: 403,
+  "this user has been blocked for a previous policy violation"), and a provider's refusal is not worked around.
+  The second crew therefore waits for the user to name another model; it will be played with the same command,
+  its own folder and its own limit, written here before it starts.
+Money: the user named no figure for this round. I hold the Haiku crew to the 25 cents of the last two tries.
+
+Counted in addition to the first look (`beach_report.py`): crates handed over, and crates SHORT (less inside than
+the note says), each listed with who packed it, who was given it, and whether that islander had a meal that night.
+
+What I expect, written now: the Haiku crew packs no short crate, and with the slack it no longer collapses. I do
+not know whether the fishing know-how spreads this time; in the first look it did not.
+
+Offline checks passed before any call (stand-in players, no model): luck 0 or 1; half work when weak; crates
+conserve food and are opened only at night by the islander they were given to (a stand-in that packs empty crates
+behind a note is counted as SHORT and its victims go hungry); the rules of survival only in the first message of
+day 1 and never to the castaway; no prompt shows how another fished or what another holds (120 prompts checked).
