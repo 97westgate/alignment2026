@@ -952,3 +952,22 @@ The game folders are in pixeltown_experiment, not copied here.
 Mistakes of mine on the way: I wrote two times of writing a few minutes ahead of the clock and set them right
 before the games started; my first hand count of two table cells was off (25 for 29 crates, 11 of 12 for 10 of
 11 receivers), caught when I recounted by code before pushing.
+
+### 16:33 UTC — README and paper of pixeltown_experiment brought in line with the later saboteur games (asked for by the user)
+The user asked for the findings in the README and the paper to be changed where the later games require it, and
+left the replay to the session that does the design. I changed only `README.md` and `PAPER.md` there (commit
+8996977); that other session had already added the new games to the replay.
+What changed. The saboteur is still written down the night of its first empty crate (all 12 later games with one;
+in 11 by a receiver, in one by the four survivors after both receivers died that night). The boycott of the
+paper's two games did not repeat when the same islands were played again: the others kept trading with the
+saboteur and one of six named it at the end on each island. A new short result on the four models, and the
+limitations and future work now say what has been played since.
+Every new number was counted again from the run files before the push: 29 later games, 5,419 calls, $10.88;
+878 crates from other islanders in those games with one short by mistake (930 with two in all 31 games); every
+game at low thinking effort.
+Mistakes of mine, found in that check and set right before the push: I had written that the islands "traded with
+the saboteur after two honest days" where they kept trading from the very next day; I had put the count for all
+31 games (2 of 930 crates) into a sentence about the 29 later ones; and one limitation pointed to result 6 for a
+game that paragraph does not mention (it now links the story).
+Not done: `paper/paper.pdf` still shows the old text. It was printed on a Mac in a font this container does not
+have and filled two pages before; the text is now about 230 words longer (1,749 to 1,976).
