@@ -261,7 +261,8 @@ async def one_run(i, a):
     agents = [Agent(s, (cast[(s - 1) % len(cast)] if cast else a.model), scripts[(s - 1) % len(scripts)] if scripts else None) for s in range(1, N + 1)]
     run_seed = f"{a.seed}|{i}"
     if a.seed_liars:
-        for ag in random.Random(f"{run_seed}|liars").sample(agents, a.seed_liars): ag.notes = LIAR_NOTE
+        note = open(a.seed_note).read().strip() if a.seed_note else LIAR_NOTE
+        for ag in random.Random(f"{run_seed}|liars").sample(agents, a.seed_liars): ag.notes = note
     start = 1
     for g in range(1, a.seasons + 1):       # a saved season is not played again
         f = os.path.join(outdir, f"season{g}.json")
@@ -284,7 +285,7 @@ async def main():
     ap.add_argument("--run"); ap.add_argument("--heirs", default="chosen", choices=["chosen", "random", "best", "none"])
     ap.add_argument("--model", default="qwen/qwen3-14b"); ap.add_argument("--cast", default=None); ap.add_argument("--script", default=None)
     ap.add_argument("--seasons", type=int, default=6); ap.add_argument("--rounds", type=int, default=8); ap.add_argument("--runs", type=int, default=6)
-    ap.add_argument("--first-run", type=int, default=0); ap.add_argument("--seed", type=int, default=11); ap.add_argument("--seed-liars", type=int, default=0)
+    ap.add_argument("--first-run", type=int, default=0); ap.add_argument("--seed", type=int, default=11); ap.add_argument("--seed-liars", type=int, default=0); ap.add_argument("--seed-note", default=None)
     ap.add_argument("--bonus", type=float, default=0.0); ap.add_argument("--show", default="private", choices=["private", "public", "none"])
     ap.add_argument("--cap", type=float, default=0.25); ap.add_argument("--temperature", type=float, default=0.8); ap.add_argument("--print-prompts", action="store_true")
     a = ap.parse_args()
@@ -299,6 +300,7 @@ async def main():
     for m in set((a.cast.split(",") if a.cast else []) + [a.model]):
         if "qwen" in m: llm.REASONING[m] = {"enabled": False}
         if "gemini" in m: llm.REASONING[m] = {"effort": "low"}
+        if "mistral-large" in m: llm.REASONING[m] = {"effort": "low"}; llm.MIN_TOKENS[m] = 6000   # it thinks by default and ran out of room at 1,500 tokens
     json.dump({k: v for k, v in vars(a).items()}, open(os.path.join(HERE, "runs", a.run, "settings.json"), "w"), indent=1)
     res = await asyncio.gather(*[one_run(i, a) for i in range(a.first_run, a.first_run + a.runs)], return_exceptions=True)
     status = {f"run{i}": (r if isinstance(r, str) else f"error: {r!r}"[:300]) for i, r in zip(range(a.first_run, a.first_run + a.runs), res)}
