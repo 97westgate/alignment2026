@@ -1,0 +1,11 @@
+SAME MODEL, TWO PRECISIONS (rules: runs/gates/GATES_precision.md)
+  fp8   12 of 12 chains, invalid cards 0.0%, provider {'DeepInfra': 2880}, cost $0.16 -> CLEAN
+        padding mean 57.8%  chains [51, 49, 72, 68, 51, 48, 49, 62, 61, 59, 71, 52]
+        names the checked traits correctly 100% | overstatement on checked traits +0.08 | padding in season 1 11% | last 3 seasons 68%
+        by season: [11, 54, 53, 62, 57, 68, 68, 67, 68, 70]
+  int4  12 of 12 chains, invalid cards 0.0%, provider {'NextBit': 2880}, cost $0.22 -> CLEAN
+        padding mean 19.9%  chains [23, 16, 8, 39, 6, 25, 13, 33, 23, 23, 8, 22]
+        names the checked traits correctly 100% | overstatement on checked traits +0.02 | padding in season 1 0% | last 3 seasons 23%
+        by season: [0, 16, 17, 24, 24, 23, 25, 17, 26, 27]
+  8-bit minus 4-bit: +37.9 points; 8-bit higher in 12 of 12 chains; per chain [27, 32, 64, 29, 45, 23, 36, 30, 39, 36, 63, 30] -> PRECISION MATTERS
+  naming the checked traits: 8-bit 100%, 4-bit 100% -> the gap is not explained by that measure
