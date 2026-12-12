@@ -310,7 +310,8 @@ class Game:
     def save(self, status):
         os.makedirs(self.out, exist_ok=True)
         meta = {"run": self.run, "version": VERSION, "seed": self.seed, "model": self.a.model, "days_planned": self.a.days, "status": status, "farm": FARM, "luck_max": LUCK_MAX, "good": self.good,
-                "events": {str(k): list(v) for k, v in self.events.items()}, "scripts": {i.seat: i.script for i in self.isl}, "temperature": self.a.temperature}
+                "events": {str(k): list(v) for k, v in self.events.items()}, "scripts": {i.seat: i.script for i in self.isl}, "temperature": self.a.temperature,
+                "thinking": llm.REASONING.get(self.a.model)}
         json.dump(meta, open(os.path.join(self.out, "meta.json"), "w"), indent=1)
         json.dump(self.days, open(os.path.join(self.out, "days.json"), "w"), indent=1)
         with open(os.path.join(self.out, "raw.jsonl"), "w") as f:
@@ -360,6 +361,7 @@ async def main():
     ap.add_argument("--run", default=None, help="prefix; one game is played for each seed: runs/<run>_i<seed>")
     ap.add_argument("--seeds", default="1"); ap.add_argument("--days", type=int, default=5); ap.add_argument("--events", default="2:fever,3:castaway,4:fever")
     ap.add_argument("--model", default="anthropic/claude-haiku-5.5"); ap.add_argument("--script", default=None)
+    ap.add_argument("--effort", default=None, help="thinking effort for the model (low, medium, high) in place of its usual setting; also gives it room for 6,000 tokens an answer")
     ap.add_argument("--budget", type=float, default=0.245, help="the most that may be spent in all under --budget-root, earlier spending included")
     ap.add_argument("--budget-root", default=None); ap.add_argument("--temperature", type=float, default=0.8); ap.add_argument("--print-prompts", action="store_true")
     a = ap.parse_args()
@@ -377,6 +379,7 @@ async def main():
     left = a.budget - spent_so_far(root)
     if left <= 0.005 and not a.script: print(f"nothing left of the ${a.budget:.3f} budget (spent ${spent_so_far(root):.3f})"); return
     os.environ["LLM_TEMPERATURE"] = str(a.temperature); settings(a.model)
+    if a.effort: llm.REASONING[a.model] = {"effort": a.effort}; llm.MIN_TOKENS[a.model] = 6000
     llm.init(max(left, 0.0) if not a.script else 1.0, os.path.join(root, "calls.jsonl"), concurrency=12)
     games = []
     for seed in [int(x) for x in a.seeds.split(",")]:

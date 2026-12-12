@@ -229,3 +229,16 @@ Cautions. Two islands a crew. The two crews are different models, so what was se
 what worked ate and the crew that did not went hungry, not that teaching alone made the difference. The island's
 numbers are mine and were set so that know-how decides (luck gives 0 or 1 fish). Haiku played at low thinking
 effort. A Claude model built this, and the crew that did badly is the Claude one.
+
+## Is Haiku just thinking too little? — one game, written at 12:48 UTC before any call for it
+Asked by the user: "Maybe Haiku is just weaker than 3.8 Gemini?" In the second look both models played at low
+thinking effort. The Haiku crews shared recipes and catches freely but did not work out, even each for itself,
+which single choice had helped. One game to see whether that is a matter of thinking:
+  the second look unchanged (island 1, same good ways, luck, fevers and castaway), Claude Haiku 5.5 in every seat,
+  with its thinking effort set to high and room for 6,000 tokens an answer. Nothing else differs.
+  `python3 beach.py --run beachT2_haikuhigh --seeds 1 --days 5 --effort high --budget 0.245 --budget-root runs/beachT2_haikuhigh_calls`
+What is looked at, against the two crews already played on island 1 (Haiku at low effort: 11 of 33 meals, never
+all three good ways; Gemini: 31 of 33, from day 2): does any fisher say on the first afternoon which of its choices
+worked; the first day every fisher uses all three good ways; full meals of 33. One game: a look, no bar.
+Money: the user was told about 25 cents; the code starts no call once the calls logged reach $0.245.
+I do not know which way it will go.
