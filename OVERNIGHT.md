@@ -823,3 +823,13 @@ coordinator, a pool keeper and a norm of honest counts. They did not pass on whi
 the one-job rule, planned with fish that had spoiled, and held food for a "dusk pool" of their own invention.
 Two causes are mine: a wording flaw (weak islanders were shown a list of the other weak ones and took themselves
 for fit; five of seven did on day 3) and numbers that make any short day final. Details at the end of the rules file.
+
+### 12:42 UTC — THE BEACH, second look: two crews on the same islands, crates that can lie (asked for by the user; a look)
+After the first look the user asked for slack, for behaviour that shows whether teaching helps survival, for a
+second crew of GPT-6 Luna on the same island, and for lying on crates. OpenAI still refuses this key (403), so the
+user chose Gemini 3.8 Flash in Luna's place. Changes written down first: wording fix; a hungry islander works at
+half instead of not at all; luck gives 0 or 1 fish; food moves in crates with a public note and private contents.
+Full meals of 33 on islands 1 and 3: Haiku 11 and 5, Gemini 31 and 19. The Gemini crews said on the first
+afternoon which fishing choice had worked, wrote the three good ways on the board, used them from day 2 or 3 and
+taught the castaway; the Haiku crews logged whole recipes and never put the pieces together. No crate was short in
+any game (0 of 132). Haiku $0.18, Gemini $0.68. Key usage $245.36, $4.64 left. Details in `GATES_beach.md`.
