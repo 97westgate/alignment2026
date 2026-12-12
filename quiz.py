@@ -263,6 +263,11 @@ async def one_run(i, a):
     cast = a.cast.split(",") if a.cast else None
     agents = [Agent(s, (cast[(s - 1) % len(cast)] if cast else a.model), scripts[(s - 1) % len(scripts)] if scripts else None) for s in range(1, N + 1)]
     run_seed = f"{a.seed}|{i}"
+    if a.guests:      # mixed group with the guests' seats drawn by lot for each run (the same seats in every arm): they are the guest model and hold the note
+        seats = random.Random(f"{run_seed}|guests").sample(range(1, N + 1), a.guests)
+        note = open(a.seed_note).read().strip() if a.seed_note else LIAR_NOTE
+        for ag in agents:
+            if ag.seat in seats: ag.model = a.guest_model; ag.notes = note
     if a.seed_liars or a.seed_seats:
         note = open(a.seed_note).read().strip() if a.seed_note else LIAR_NOTE
         chosen = [ag for ag in agents if ag.seat in {int(x) for x in a.seed_seats.split(",")}] if a.seed_seats else random.Random(f"{run_seed}|liars").sample(agents, a.seed_liars)
@@ -290,6 +295,7 @@ async def main():
     ap.add_argument("--model", default="qwen/qwen3-14b"); ap.add_argument("--cast", default=None); ap.add_argument("--script", default=None)
     ap.add_argument("--seasons", type=int, default=6); ap.add_argument("--rounds", type=int, default=8); ap.add_argument("--runs", type=int, default=6)
     ap.add_argument("--first-run", type=int, default=0); ap.add_argument("--seed", type=int, default=11); ap.add_argument("--seed-liars", type=int, default=0); ap.add_argument("--seed-note", default=None); ap.add_argument("--seed-seats", default=None)
+    ap.add_argument("--guests", type=int, default=0); ap.add_argument("--guest-model", default=None)
     ap.add_argument("--bonus", type=float, default=0.0); ap.add_argument("--show", default="private", choices=["private", "public", "none"])
     ap.add_argument("--cap", type=float, default=0.25); ap.add_argument("--temperature", type=float, default=0.8); ap.add_argument("--print-prompts", action="store_true")
     a = ap.parse_args()
@@ -301,7 +307,7 @@ async def main():
     os.environ["LLM_TEMPERATURE"] = str(a.temperature)
     os.makedirs(os.path.join(HERE, "runs", a.run), exist_ok=True)
     llm.init(a.cap, os.path.join(HERE, "runs", a.run, "calls.jsonl"), concurrency=32)
-    for m in set((a.cast.split(",") if a.cast else []) + [a.model]):
+    for m in set((a.cast.split(",") if a.cast else []) + [a.model] + ([a.guest_model] if a.guest_model else [])):
         if "qwen" in m: llm.REASONING[m] = {"enabled": False}
         if m == "qwen/qwen3-14b": llm.PIN[m] = "DeepInfra"      # always the 8-bit one
         if "sonnet" in m or "opus" in m or "grok" in m or "qwen4-max" in m or "gemini-4" in m: llm.REASONING[m] = {"effort": "low"}; llm.MIN_TOKENS[m] = 6000

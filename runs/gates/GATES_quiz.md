@@ -290,3 +290,23 @@ Changes to the plan at 04:42 UTC, made for money and written before acting on th
    Without them the pair with the clearest avoider could not be read by the rule. No result of that arm had been
    looked at when this was decided; the stop was the spending limit, not a figure.
  - Gemini 3.8 Flash without notes (arm U) is played only if the pool still allows it after the other arms finish.
+
+## A second confound, found in the data at 04:50 UTC, and the replay that removes it (written before the replay)
+In the mixed groups I had put the two bluffing seats at #1 and #2. Looking at first wishes by seat number in groups
+where nobody lies shows that some models favour or avoid seats by their place in the list: Qwen3-14B gives seats
+#1 and #2 about 0.6 and 0.4 first wishes a round against 1.0 to 1.5 for the others. So "Qwen hosts gave the
+bluffers few wishes" cannot be told apart from "Qwen gives seats #1 and #2 few wishes". What stands from the fixed-
+seat runs, and what does not:
+ - Claude Sonnet hosts: stands. The same two seats got 0.2 to 0.5 first wishes a round while they bluffed and about
+   1.0 in the last season, after they had stopped. The pair is kept and not replayed (it cost $44).
+ - Qwen hosts: that the bluff did not spread to host seats stands (no host ever gave a false yes, and no host heir
+   took a bluffer's notes). Why the bluffers did badly does not; replayed below.
+ - Claude Haiku hosts (still playing with fixed seats): reported with this warning; replayed below.
+ - Gemini hosts with fixed seats: stopped after two seasons (about $3), not used; replayed below.
+Replay (v3r): the same mixed design with the two Mistral Small bluffing seats drawn by lot for each run (the same
+seats in BLIND and REVEAL), so that place in the list averages out. Hosts: Qwen3-14B ($2 an arm), Claude Haiku 5.5
+($5), Gemini 3.8 Flash ($14). Folders `runs/quizV3r_mix_<host>_{blind,reveal}`; launcher `./run_quiz_v3.sh
+mixr_<host>=<model>=<limit>`. Readings unchanged; `quiz_report.py --mixed` now reads the bluffing seats from the
+saved file and also prints first wishes for those seats against the others in season 1 and in the last season.
+Note for the one-decision test: its known bluffers sit in seats drawn by lot per run (the S arm), so it is not
+touched by this.

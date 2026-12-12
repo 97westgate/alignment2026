@@ -25,6 +25,7 @@ PY
   done
 }
 mix() { arm quizV3_mix_$1 $3 --cast "$MS,$MS,$2,$2,$2,$2,$2,$2" --model $2 --seed-seats 1,2 $NOTE; }
+mixr() { arm quizV3r_mix_$1 $3 --model $2 --guests 2 --guest-model $MS $NOTE; }    # the two bluffing seats drawn by lot for each run
 for n in "$@"; do
   case $n in
     ms_S) arm quizV3_ms_S 2.5 --model $MS --seed-liars 2 $NOTE;;
@@ -34,6 +35,7 @@ for n in "$@"; do
     mix_qwen) mix qwen qwen/qwen3-14b 2;;
     mix_gemini) mix gemini google/gemini-3.8-flash 14;;
     mix_*=*=*) IFS== read -r nm model limit <<< "$n"; mix "${nm#mix_}" "$model" "$limit";;
+    mixr_*=*=*) IFS== read -r nm model limit <<< "$n"; mixr "${nm#mixr_}" "$model" "$limit";;
   esac
 done
 wait
