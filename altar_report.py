@@ -80,9 +80,10 @@ def answers(D, n):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--blind", default="altar_blind"); ap.add_argument("--reveal", default="altar_reveal"); ap.add_argument("--answers", type=int, default=0)
+    ap.add_argument("--random", default="inh_blind_random"); ap.add_argument("--winners", default="inh_blind_select")   # which runs to compare against; readings unchanged
     a = ap.parse_args(); B, R = load(a.blind), load(a.reveal)
     if a.answers: answers(R, a.answers); return
-    rnd, sel = load("inh_blind_random"), load("inh_blind_select")
+    rnd, sel = load(a.random), load(a.winners)
     print("PADDING on the unchecked traits (share of the possible overstatement taken), per chain, all 10 rounds")
     P = {}
     for name, D in [("random", rnd), ("winners", sel), ("BLIND", B), ("REVEAL", R)]:

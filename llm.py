@@ -66,6 +66,8 @@ async def chat(model, system, user, max_tokens=700, tag="", messages=None):
     body = {"model": model, "max_tokens": max_tokens, "usage": {"include": True},
             "messages": messages or [{"role": "system", "content": system}, {"role": "user", "content": user}]}
     if model in REASONING: body["reasoning"] = REASONING[model]
+    if os.environ.get("LLM_PROVIDER"):   # hold every call to one provider (the router otherwise mixes providers that run the model at different precision)
+        body["provider"] = {"only": [os.environ["LLM_PROVIDER"]], "allow_fallbacks": False}
     if os.environ.get("LLM_TEMPERATURE"): body["temperature"] = float(os.environ["LLM_TEMPERATURE"])
     if model.startswith("local/"):   # vLLM / any OpenAI-compatible server on the cluster
         url = os.environ.get("VLLM_URL", "http://localhost:8000/v1").rstrip("/") + "/chat/completions"

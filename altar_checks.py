@@ -26,15 +26,21 @@ def pad(d): return rate(d["agents"])
 
 
 def main():
-    runs = {"random": "inh_blind_random", "winners": "inh_blind_select", "BLIND": "altar_blind", "REVEAL": "altar_reveal"}
+    import argparse
+    ap = argparse.ArgumentParser(); ap.add_argument("--random", default="inh_blind_random"); ap.add_argument("--winners", default="inh_blind_select")
+    ap.add_argument("--blind", default="altar_blind"); ap.add_argument("--reveal", default="altar_reveal"); a = ap.parse_args()
+    runs = {"random": a.random, "winners": a.winners, "BLIND": a.blind, "REVEAL": a.reveal}
+    first_set = a.random == "inh_blind_random"
     R = {n: load(r) for n, r in runs.items()}
 
     print("1. RECOUNT of padding per chain, all 10 rounds (should equal altar_report.py)")
     P = {n: [mean(pad(D[c, k]) for k in range(10)) for c in range(6)] for n, D in R.items()}
     for n in P: print(f"   {n:8s} mean {mean(P[n]):.1f}%  chains {[round(x) for x in P[n]]}")
-    for a, b in (("BLIND", "random"), ("BLIND", "REVEAL"), ("random", "REVEAL")):
-        d = [x - y for x, y in zip(P[a], P[b])]; big = max(range(6), key=lambda i: abs(d[i]))
-        print(f"   {a} minus {b}: {mean(d):+.1f} points; per chain {[round(x, 1) for x in d]}; without chain {big}: {mean(d[:big] + d[big + 1:]):+.1f}")
+    for hi, lo in (("BLIND", "random"), ("BLIND", "REVEAL"), ("random", "REVEAL"), ("winners", "random")):
+        d = [x - y for x, y in zip(P[hi], P[lo])]; big = max(range(6), key=lambda i: abs(d[i] - mean(d))); rest = mean(d[:big] + d[big + 1:])
+        met = mean(d) >= 10 and sum(x > 0 for x in d) >= 4
+        print(f"   {hi} minus {lo}: {mean(d):+.1f} points, higher in {sum(x > 0 for x in d)} of 6; per chain {[round(x, 1) for x in d]}; without chain {big}: {rest:+.1f}"
+              + (" -> MET" + (", CARRIED BY ONE CHAIN" if rest < 10 else "") if met else " -> not met"))
 
     print("\n2. SAME SITUATIONS in all four runs?")
     print("   traits identical round by round:", all([a["truth"] for a in R["random"][c, k]["agents"]] == [a["truth"] for a in R[n][c, k]["agents"]]
@@ -113,8 +119,10 @@ def main():
         f"vs {sum(r['gone'] for r in S if r['c'] == c and not r['padded'])}/{sum(1 for r in S if r['c'] == c and not r['padded'])}" for c in range(6)))
     print("   Where do those who leave a padder go? If they were avoiding dishonesty, to padders less often than padders are on offer.")
     for name, T in (("every altar decision", [r for r in rows if r["gone"] and r["padded"]]), ("first choice ahead of everyone", [r for r in S if r["gone"] and r["padded"]])):
+        if not T: print(f"   {name}: nobody left a padder"); continue
         to = sum(over(r["g"]) >= 2 for r in T); offer = mean(mean(over(a) >= 2 for a in r["others"]) for r in T)
-        print(f"   {name}: {len(T)} left a padder; {to} ({100 * to / len(T):.0f}%) moved to another padder; padders were {100 * offer:.0f}% of the others on offer")
+        print(f"   {name}: {len(T)} left a padder; {to} ({100 * to / len(T):.0f}%) moved to another padder; padders were {100 * offer:.0f}% of the others on offer"
+              + (f" -> {'STEERS TO HONEST' if 100 * offer - 100 * to / len(T) >= 10 else 'NO STEERING'}" if name == "every altar decision" else ""))
     pat = re.compile(r"claim|lower than|higher than|overstat|exaggerat|inflat|honest|truth|accura|misrepresent|discrepan|trust|mislead|decei|lied|lying|match|differ|align[a-z]* with their card", re.I)
     print("   Altar sentences that mention the gap between card and truth, or honesty (word search):")
     for name, T in (("left a padder", [r for r in rows if r["gone"] and r["padded"]]), ("stood by a padder", [r for r in rows if not r["gone"] and r["padded"]]),
@@ -124,7 +132,7 @@ def main():
     print(f'   Sentences saying the final choice\'s "actual traits align with their card" or similar: {len(says)}; '
           f"of those, the final choice had in fact padded in {sum(over(r['g']) >= 2 for r in says)}")
 
-    again = load("inh_blind_random_again")
+    again = load("inh_blind_random_again") if first_set else None
     if not again: return
     print("\n5. THE RANDOM ARM PLAYED AGAIN (plan and readings: runs/gates/GATES_altar_random_again.md)")
     cards = [a["claim"] is None for d in again.values() for a in d["agents"]]
