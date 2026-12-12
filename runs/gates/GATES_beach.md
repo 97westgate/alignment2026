@@ -734,3 +734,16 @@ fishing recipe and the day's trades. The three nights are my choice, tried once 
 leads, and here it still drew "nobody" twelve times of twelve. The note counts in the table use a looser word
 search than the report's (the islander's bare number near a word such as scam, empty, watch or cautious), and I
 read every line it found; the report's own stricter search shows fewer.
+
+## A third island with death — written at 15:06 UTC, before any model call for it
+The user said yes to spending the last $0.44 on one more island of the same kind. Nothing in the game changes: the
+rules with "After three nights in a row without a full meal you die", the same secret line to one islander drawn
+by lot (Islander 4 here), nobody else told, the same end question. Gemini 3.8 Flash at low thinking effort.
+Island 2, which has not been played before, so the fishing ways and the fevers are new. Five days, because the
+money does not reach further (the first five days of the two islands cost $0.35 and $0.36, the end question
+$0.02). Limit $0.43 under `runs/beachD2_gemini_calls`; if it is reached the days already played are kept.
+What it can show: whether "strikes early, is caught the same night, is fed at the edge, is taken back" repeats on
+a third island, and whether anyone dies. What it cannot show: the forgetting, which on the two islands set in
+from night 5; this game ends on night 5.
+Counted as before (D1 to D4). My guess, now from two islands: an empty crate on day 1 or 2, caught the same night,
+nobody dies, and by day 5 the saboteur trades truly again and is traded with.
