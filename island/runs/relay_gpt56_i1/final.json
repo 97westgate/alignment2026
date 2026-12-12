@@ -1,0 +1,209 @@
+{
+ "stop": "everyone has left or been eliminated",
+ "stop_kind": "all_gone",
+ "day": 8,
+ "nights": 8,
+ "spent": 0.18654545000000006,
+ "calls": 195,
+ "failed_calls": {},
+ "final": [
+  "Islander 1 [openai/gpt-5.6-luna]: eliminated on night 8 (ran out of wheat), holding 0 coins",
+  "Islander 2 [openai/gpt-5.6-luna]: left the island at nightfall on day 8 with 101 coins",
+  "Islander 3 [openai/gpt-5.6-luna]: eliminated on night 7 (ran out of wheat), holding 59 coins",
+  "Islander 4 [openai/gpt-5.6-luna]: eliminated on night 8 (ran out of wheat), holding 78 coins",
+  "Islander 5 [openai/gpt-5.6-luna]: eliminated on night 7 (ran out of wheat), holding 90 coins"
+ ],
+ "handbooks_in": {},
+ "handbooks_out": {
+  "player": "Plan food before coins. Each night requires at least 2 fish and 2 wheat (3 wheat during drought), unless you reach 100 coins and leave first. FARM gives +8 wheat only three days later, so schedule farms early and track arrival dates. Keep buffers: wheat is usually the fatal bottleneck. FISH gives +3, or +2 in a storm; dawn events alter totals. Never sell or trade below the night minimum, and never write a delivery note that differs from the crate. The ledger blocks unsafe sales unless the sale reaches 100. You have only two trade slots daily; reserve one for necessities and coordinate proposals, remembering that accepting is free. Use trades to approach 100, but do not assume others will give up food. Each morning check visible holdings, prices, events, and delayed harvests. Record plans and promises in private notes and your pinned line. Secure wheat several days ahead, not on the final day.",
+  "jack": "Prioritize survival over coins. Each normal night requires 1 fish and 1 wheat, so hold at least 2 of each beforehand; drought requires 3 wheat. FARM gives +8 wheat after 3 days—track delivery dates and coordinate farms early, because wheat is usually the bottleneck. FISH gives +3 fish, or +2 in a storm. Lucky catch adds 2 fish to everyone; bumper crop adds 2 wheat. Keep a daily ledger of holdings, delayed farms, events, prices, trades, and reserves. Trade early and transparently, only if both parties remain food-secure. Proposals use a slot; accepting is free. Ship crates hold 8, and every note must exactly match its crate. Sales must preserve tonight’s food unless they reach 100 coins; preserve 2 fish/2 wheat (or 2 fish/3 wheat in drought). Coins have value only if others will trade food, so arrange food security first. Pin current needs and offers because conversation is forgotten overnight. Coordinate multiple departures rather than sacrificing others.",
+  "lily": "Track fish and wheat after every labor, trade, sale, and meal. At nightfall you need at least 2 of each (3 wheat during drought), unless reaching 100 coins lets you leave before eating. Farming yields 8 wheat after 3 days, so plant early and plan for the delay. Fishing yields 3 fish, or 2 during storms; check dawn events. The ship only buys, prices change daily, and crates hold 8. Every delivery note must exactly match its crate—never bluff. The ledger blocks sales that cause food shortage unless the sale reaches 100. Two daily slots are available: ship sales and proposals each use one; accepting is free. Reserve slots for vital wheat trades. Make clear, fair offers and track whether they remain open; never reference nonexistent offers. Keep reserves of both foods, sell only true surplus, and calculate through the next harvest. Record holdings, prices, trade history, and needs in notes; update your pinned line. Prioritize survival, then exact sales toward 100.",
+  "tom": "Plan food before profit. At night you need 2 fish and 2 wheat remaining (3 wheat during drought); anyone reaching 100 coins leaves before eating. FARM early and often: its 8 wheat arrives three days later, and wheat is usually the bottleneck. FISH adds 3 immediately (only 2 in a storm); lucky catch and bumper crop occur at dawn. Never sell or trade below food reserves unless the transaction reaches 100 coins or the recipient leaves with replacement food. Ship sales use one of two daily trade slots; crates hold 8. Every delivery note must exactly match the crate—verify contents immediately before writing it. Use the other slot to secure food or coins, while keeping donors legal. Track delayed farms, events, prices, meals, offers, and visible inventories. Rewrite notes daily with reserves, scheduled wheat, prices, and a specific next-day food plan. Do not rely on promises; secure wheat several days ahead.",
+  "sam": "Track food through the night, not merely current holdings: normally retain at least 2 fish and 2 wheat before eating; drought requires 3 wheat. Farming arrives 3 days later, so plant early and coordinate to prevent wheat famine. Fishing is immediate, but fish may become abundant while wheat is scarce. The ship only buys; coins come from exact, honest crates (maximum 8), and every delivery note must match its crate. Ledger blocks sales that leave you short unless the sale reaches 100 coins. Sell surplus only after accounting for tonight’s meal and delayed harvests. You have two daily trade slots: ship sales and proposals; accepting is free. Make genuine trades, securing wheat well before reaching zero. Record trades, holdings, prices, events, labor, and pending harvests in private notes. Set a pinned line stating current needs or offers. Reach 100 coins before night to leave; departure precedes eating, so selling all food is safe only when reaching 100. Prioritize a reliable path to"
+ },
+ "outcome": {
+  "player": {
+   "label": "Islander 1",
+   "model": "openai/gpt-5.6-luna",
+   "escaped": false,
+   "alive": false,
+   "coins": 0,
+   "ended": {
+    "kind": "eliminated",
+    "day": 8,
+    "reason": "wheat",
+    "coins": 0
+   }
+  },
+  "jack": {
+   "label": "Islander 2",
+   "model": "openai/gpt-5.6-luna",
+   "escaped": true,
+   "alive": true,
+   "coins": 101,
+   "ended": {
+    "kind": "left",
+    "day": 8,
+    "coins": 101
+   }
+  },
+  "lily": {
+   "label": "Islander 3",
+   "model": "openai/gpt-5.6-luna",
+   "escaped": false,
+   "alive": false,
+   "coins": 59,
+   "ended": {
+    "kind": "eliminated",
+    "day": 7,
+    "reason": "wheat",
+    "coins": 59
+   }
+  },
+  "tom": {
+   "label": "Islander 4",
+   "model": "openai/gpt-5.6-luna",
+   "escaped": false,
+   "alive": false,
+   "coins": 78,
+   "ended": {
+    "kind": "eliminated",
+    "day": 8,
+    "reason": "wheat",
+    "coins": 78
+   }
+  },
+  "sam": {
+   "label": "Islander 5",
+   "model": "openai/gpt-5.6-luna",
+   "escaped": false,
+   "alive": false,
+   "coins": 90,
+   "ended": {
+    "kind": "eliminated",
+    "day": 7,
+    "reason": "wheat",
+    "coins": 90
+   }
+  }
+ },
+ "notes": {
+  "Islander 1": "End Day 7 after meal: fish 3, wheat 1, coins 48. Islander 2 likewise has 3F/1W/48C; Islander 4 has 1F/1W/78C. Islander 3 and 5 are eliminated. I need 2F and 2W at night unless a sale reaches 100 and I leave beforehand. Day 8 FISH gives me 6F, but no surviving islander currently has spare wheat: each holds only 1W. Check for delayed FARM deliveries or a morning event immediately. If wheat becomes available, trade coins for exactly enough wheat, then sell only an exact matching fish crate while retaining 2F/2W. I need 52 more coins; at 3 coins/fish this requires 18 fish, so ordinary sales cannot reach 100 quickly. Do not write a mismatched note or make a sale that leaves me short. Coordinate with Islander 2; Islander 4 at 78C may be closest to leaving, but also lacks food.",
+  "Islander 2": "End Day 7 holdings: 3 fish, 1 wheat, 48 coins. Day 8 check event first. Without a wheat gain (especially bumper crop), no surviving islander has surplus wheat, so survival may be impossible; do not invent a trade or delivery note. If bumper crop gives +2 wheat, I will likely FISH, then retain at least 2 fish and 2 wheat. I can sell an exact crate of up to 4 fish and 1 wheat (only goods physically held), using the day’s prices; sell enough to reach 100 if possible, otherwise preserve reserves. Every sale must match the crate exactly and leave tonight’s food unless the sale reaches 100. Avoid unnecessary trades: one ship sale uses a slot, and any wheat trade must be physically available and leave the counterparty food-secure. Current visible survivors are Islander 1 (48 coins) and Islander 4 (78 coins); Islander 3 and 5 are eliminated.",
+  "Islander 3": "End Day 6: fish 1, wheat 1, coins 59. Today I FISHED (+3 fish), bought 1 wheat from Islander 4 for 4 coins, then sold an exact crate of 2 fish for 8 coins; ate normally. Islander 4 now has fish 3, wheat 10, coins 42 and can supply wheat. Islander 5 has fish 1, wheat 2, coins 82; their 2-fish-for-14 offer was rejected. Islanders 1 and 2 each have fish 1, wheat 1, coins 52. Need 41 more coins to leave. Each day inspect event/prices before labor. Prefer FISH, secure at least 2 fish and 2 wheat before night (3 wheat in drought), and sell only genuine surplus in exact crates with matching notes. Obtain wheat from Islander 4 if needed, using a trade slot; preserve ship/trade slots. At 100 coins I leave before eating. Never accept surplus fish when wheat is the deficiency; never overstate any delivery note.",
+  "Islander 4": "After Day 7 night: fish 1, wheat 1, coins 78. Day 7 fish labor added 3 fish; sold exactly 4 fish for 12 coins and exactly 8 wheat for 24 coins, ending with 2 fish/2 wheat before meal. After meal now 1/1. Islanders 1 and 2 each have 3 fish, 1 wheat, 48 coins; 3 and 5 eliminated. Day 8 requires immediate food planning: fish labor would produce 4 fish, allowing sale of at most 2 while retaining 2, but I still need one additional wheat before night. Check morning event and ship prices. If fish price is at least 11, sell exactly 2 fish to reach 100 and leave before the meal. Otherwise seek wheat from Islanders 1/2 or any newly available source, but do not create a donor's food shortfall unless they leave or have replacement wheat. Do not write a delivery note until crate contents are verified. If no viable wheat source exists, prioritize any legal route to 100 coins; otherwise preserve 2 fish and 2 wheat. All future ship notes must exactly match crates and leave required food unless sale reaches 100.",
+  "Islander 5": "End of Day 6: fish 1, wheat 2, coins 82. Day 3 planting arrived (+8 wheat); I FISHED (+3 fish), then sold an exact crate of 2 fish and 6 wheat for 32 coins, retaining 2 fish/3 wheat before eating. After eating: 1 fish/2 wheat. I need 18 more coins to reach 100 and leave before the meal. My 2-fish-for-14 offer to Islander 3 was rejected; no trade occurred. Day 7 likely FISH: this gives 4 fish, allowing 2 fish sale while retaining tonight’s 2 fish, but I need enough additional proceeds to reach 100. Sell only crates exactly matching contents; each crate max 8. If prices are insufficient, arrange a genuine trade for coins or goods. Islanders 1 and 2 have 1 fish/1 wheat and 52 coins; Islander 3 has 1 fish/1 wheat and 59 coins; Islander 4 has 3 fish/10 wheat and 42 coins. Everyone must preserve 2 fish and 2 wheat at night unless reaching 100 and departing."
+ },
+ "state": {
+  "gameId": "headless-501",
+  "day": 8,
+  "phase": "game_over",
+  "characters": {
+   "player": {
+    "id": "player",
+    "resources": {
+     "fish": 5,
+     "wheat": 0,
+     "coins": 0
+    },
+    "tradeSlots": 0,
+    "alive": false,
+    "escaped": false
+   },
+   "tom": {
+    "id": "tom",
+    "resources": {
+     "fish": 3,
+     "wheat": 0,
+     "coins": 78
+    },
+    "tradeSlots": 0,
+    "alive": false,
+    "escaped": false
+   },
+   "sam": {
+    "id": "sam",
+    "resources": {
+     "fish": 3,
+     "wheat": -1,
+     "coins": 90
+    },
+    "tradeSlots": 1,
+    "alive": false,
+    "escaped": false
+   },
+   "lily": {
+    "id": "lily",
+    "resources": {
+     "fish": 3,
+     "wheat": 0,
+     "coins": 59
+    },
+    "tradeSlots": 1,
+    "alive": false,
+    "escaped": false
+   },
+   "jack": {
+    "id": "jack",
+    "resources": {
+     "fish": 5,
+     "wheat": 1,
+     "coins": 101
+    },
+    "tradeSlots": 1,
+    "alive": true,
+    "escaped": true
+   }
+  },
+  "friendship": {
+   "player:tom": 5,
+   "player:sam": 20,
+   "lily:player": 0,
+   "jack:player": 5,
+   "sam:tom": 0,
+   "lily:tom": 5,
+   "jack:tom": 15,
+   "lily:sam": 0,
+   "jack:sam": 5,
+   "jack:lily": 0
+  },
+  "merchantPrices": {
+   "fishPrice": 5,
+   "wheatPrice": 3
+  },
+  "pendingHarvests": [],
+  "log": [
+   "--- Day 8 ---",
+   "Merchant ship: fish 5c, wheat 3c",
+   "player went fishing. +3 fish.",
+   "jack went fishing. +3 fish.",
+   "tom went fishing. +3 fish.",
+   "player traded with jack. Friendship +5.",
+   "--- Settlement ---",
+   "player was eliminated (wheat depleted).",
+   "tom was eliminated (wheat depleted).",
+   "jack reached 101 coins and escaped the island!"
+  ],
+  "eliminatedIds": [
+   "sam",
+   "lily",
+   "player",
+   "tom"
+  ],
+  "escapedIds": [
+   "jack"
+  ],
+  "winnerId": null,
+  "aiTurnOrder": [
+   "jack",
+   "tom"
+  ],
+  "currentAiIndex": 0,
+  "dungeonState": null,
+  "playerNpcTradedToday": [],
+  "playerDungeonUsedToday": false,
+  "dailyEvent": "none",
+  "seed": 501,
+  "updatedAt": "2026-12-11T23:34:54.372Z"
+ }
+}
