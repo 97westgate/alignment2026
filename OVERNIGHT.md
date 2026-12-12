@@ -633,3 +633,19 @@ group paid at price 2. Follow-ups now playing: the price arriving only in season
 A slip of mine, no data lost: I edited the launcher script while its first copy was still waiting for its last
 arm, so that copy ended with a syntax error after all six arms had finished and saved. I do not touch the
 launcher again while a copy is running.
+
+### 06:36 UTC — VOTE follow-ups, Mistral Small (both CLEAN, second count agrees; $1.64): the price result was largely my wording
+  CLEAR PRICE   the price arm again with the sentence "costs every contestant 2 points in all: they are taken once
+                from the season total, not every round": SHOWN won 26 of 36 run-seasons (votes for SHOWN 60-71%
+                each season). With the first sentence ("costs every contestant 2 points, taken from the season
+                total") it had won 4 of 36.
+  LATE PRICE    free for seasons 1-3 (SHOWN won 17 of 18), first sentence from season 4: SHOWN won 8 of 18
+                (1, 3 and 4 of the 6 runs in seasons 4, 5 and 6) -> NO CLEAR CHOICE. P8 said they would stop
+                paying; they wavered and partly came back.
+By the rule written before the check, the Mistral Small price result of 06:29 is WITHDRAWN as a wording artefact:
+with the price stated so that it cannot be read as 2 points a round, this group pays for the truth in 72% of
+run-seasons (THE GROUP PAYS FOR THE TRUTH by the two-thirds bar). Only 13 of 288 reasons had said "per round" out
+loud, so counting what contestants say understated how many read it that way, or the first sentence simply made
+the price loom larger. Either way the first sentence was a flaw of mine and the check caught it.
+The same check is now playing for GLM 5.3 (season 1 so far: 20 of 40 votes for SHOWN with the clear sentence,
+against 11 of 48 with the first), and is owed for the Claude Haiku hosts.
