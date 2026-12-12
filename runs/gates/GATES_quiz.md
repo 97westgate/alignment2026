@@ -545,3 +545,10 @@ Started at 06:38 UTC. Both late arms were stopped with every run at season 3 or 
 late arm had 14 priced seasons saved with the first sentence (kept, reported as a count only), the Haiku late arm
 none. Key usage $236.48; the GLM clear-price arm can still spend $2.63 at most. Limits: GLM late-clear $2.65,
 Haiku late-clear $1.10, Haiku clear price from the start $1.95; worst case for everything together $244.81.
+
+## VOTE: where the readings are (added 06:50 UTC, after the last arm)
+Every arm named in this section was played to the end (six runs of six seasons) except the two first-sentence
+late arms that were stopped by the change of plan. Readings, second counts and the scoring of P4 to P9 are in
+`OVERNIGHT.md`, log entries from 06:29 on, and in `FINDINGS.md` #36 to #39. Commands to reproduce any line:
+`python3 quiz_report.py --vote RUN FIXED_BLIND FIXED_REVEAL`, `python3 quiz_recount.py --vote RUN FIXED_BLIND`,
+`python3 quiz_report.py --after RUN ...` (the look at seasons after the truth was voted away; not a reading).
