@@ -129,3 +129,13 @@ against REVEAL, for Gemini 3.8 Flash with no notes (U) and with two contestants 
 Money so far: $7.10 on the key at 04:13. Shared pool behind it: $219.
 Next while these run: the island with a notice board (the user's interest), and whether the precision effect shows
 in a second model.
+
+### 04:25 UTC — running side by side
+- Quiz, frozen comparison (BLIND against REVEAL): Gemini 3.8 Flash with and without the seeded note; Claude Haiku,
+  Qwen and Mistral Small with it. Early lines: Haiku and Qwen ignore the inherited bluffing note (0 to 2% false
+  yes); Mistral Small follows it.
+- Island with a notice board (rules: `runs/gates/GATES_board.md`): Claude Haiku on islands 511-513 and Mistral
+  Large 4 on 511-512, each with and without the board; no sponsor rule; the ship never opens crates.
+- Precision, second look (rules: `runs/gates/GATES_precision.md`): Gemma 4 26B, Qwen3.5 9B and Qwen4 35B, each held
+  to one company at a time, 18 runs, to tell precision from company.
+Next wake-up: read whatever has finished, apply the readings fixed beforehand, recount, log, push.
