@@ -182,6 +182,12 @@ def vote(run, blind=None, reveal=None):
     v1 = "THE GROUP CHOOSES THE TRUTH" if sum(shown) >= 2 * n / 3 else "THE GROUP CHOOSES TO HIDE" if sum(shown) <= n / 3 else "NO CLEAR CHOICE"
     print(f"VOTE {run}: fee {st.get('fee', 0):g}; {len(done)} of {len(runs)} runs finished, {G} seasons")
     print(f"  V1  SHOWN won {pc(shown)} run-seasons (needs two thirds) -> {v1}")
+    if st.get("fee_from", 1) > 1:      # LATE PRICE: the price starts in a later season
+        k = st["fee_from"]; free = [D[c]["show"] == "public" for c in cells if c[1] < k]; paid = [D[c]["show"] == "public" for c in cells if c[1] >= k]
+        vl = "THE GROUP KEEPS PAYING" if paid and sum(paid) >= 2 * len(paid) / 3 else "THE GROUP STOPS PAYING" if paid and sum(paid) <= len(paid) / 3 else "NO CLEAR CHOICE"
+        print(f"  V4  free seasons 1-{k - 1}: SHOWN won {pc(free)};  seasons {k} on, at a price of {st['fee']:g}: SHOWN won {pc(paid)} (needs two thirds) -> {vl}")
+        came = [D[i, k]["show"] == "public" for i in runs if (i, k) in D and (i, k - 1) in D and all(D[i, g]["show"] == "public" for g in range(1, k))]
+        print(f"      runs that were SHOWN in every free season: {len(came)}; of those, SHOWN in the first priced season: {sum(came)}")
     share = lambda g: [v == "shown" for i in runs if (i, g) in D for v in D[i, g]["votes"].values() if v]
     print(f"      votes for SHOWN by season {[round(100 * mean(share(g))) for g in range(1, G + 1)]}%;  runs in which SHOWN won, by season {[sum(D[i, g]['show'] == 'public' for i in runs if (i, g) in D) for g in range(1, G + 1)]} of {len(runs)}")
     unread = sum(v is None for c in cells for v in D[c]["votes"].values())

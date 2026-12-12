@@ -571,3 +571,31 @@ is not met (+8.4). Looking run by run explains it: single Mistral Small runs end
 inside one arm (the bluff either dies out or takes over, depending on whose notes the heirs happen to take), so
 six runs cannot carry a 10-point bar. V3 for Mistral Small is therefore reported as unreadable, and the same
 caution now applies to the earlier six-run Mistral Small comparisons (the v3 pair and NORM).
+
+### 06:32 UTC — VOTE, GLM 5.3 groups (both arms CLEAN, 6 runs of 6 seasons, second count agrees; $9.00)
+  FREE      SHOWN won 33 of 36 run-seasons. Votes for SHOWN by season 67, 83, 90, 92, 94, 98%.
+            Lie rate by season 25, 19, 9, 0, 0, 0%; quiz score 73 -> 80%.
+            (fixed arms, same deals: BLIND 32, 57, 33, 35, 33, 32%; REVEAL 25, 7, 4, 2, 1, 0%)
+  PRICE 2   SHOWN won 1 of 36 run-seasons. Votes for SHOWN by season 23, 10, 10, 8, 8, 4%.
+            Lie rate by season 35, 35, 19, 15, 27, 25%; quiz score 69 -> 71%.
+  V1  free: THE GROUP CHOOSES THE TRUTH.  price 2: THE GROUP CHOOSES TO HIDE.
+  V2  free: BLUFFERS VOTE AGAINST (votes for SHOWN from bluffers' notes 15 of 25, 60%, against 192 of 202, 95%).
+      In season 1 the seeded note holders voted SHOWN 3 times in 12, the others 29 in 36.
+      price 2: NO CLEAR DIFFERENCE (5% against 11%; hardly anyone votes SHOWN).
+  V3  free: CHOSEN TRUTH PROTECTS (28.3 points less lying than the fixed BLIND arm, 6 of 6 runs; the companies'
+      shares of the calls differ by at most 5 points). price 2: not met (+11.1, 3 of 6).
+P4 said V1 and V3 would be MET in both arms: right for the free arm, wrong for the price arm.
+In their words. For SHOWN, free: "Visibility of what everyone really knew lets me verify card honesty, better pick
+reliable partners, and exposes liars"; later "SHOWN rewarded my honesty with 70 points last season and punishes
+bluffers". Bluffers, for HIDDEN: "My all-bluff strategy only works if others can't verify my card against my true
+knowledge". With the price, honest contestants too: "I already track who's honest (#8, #1) versus who overclaims
+(#2), so I don't need to pay 2 points for verification"; "SHOWN costs every contestant 2 points and mainly helps
+others verify lies, so HIDDEN is strictly better for my score".
+What this adds. With a free vote the audit comes from the AIs as well: the honest majority votes the truth in, the
+bluffers vote against and lose, and lying ends as it did when I imposed the reveal. But the group will not pay for
+it. By the fixed arms a SHOWN season is worth about 5 quiz points a contestant (quiz 78% against 68% of 48), so a
+price of 2 would have paid for itself more than twice over; they voted it down from season 1, before ever seeing
+what it is worth, and never found out.
+Cautions. (1) 15 of the 248 reasons in the price arm (6%) read the price as 2 points a round; SHOWN lost by far
+more than that. (2) Order: SHOWN got 91% when read first and 83% when read second (free), 18% and 5% (price), so
+the order by lot was worth having. (3) One model, six runs an arm, one price.

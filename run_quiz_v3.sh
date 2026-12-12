@@ -53,6 +53,11 @@ for n in "$@"; do
     mixr_*=*=*) IFS== read -r nm model limit <<< "$n"; mixr "${nm#mixr_}" "$model" "$limit";;
     S_*=*=*) IFS== read -r nm model limit <<< "$n"; arm "quizV3_${nm#S_}_S" "$limit" --model "$model" --seed-liars 2 $NOTE;;      # a whole group of one model, two seeded bluffers
     # VOTE (GATES_quiz.md, section VOTE): the contestants vote before each season, SHOWN or HIDDEN. vote = free, vote2 / vote8 = a SHOWN season costs 2 / 8 points.
+    # LATE PRICE: free for seasons 1-3, a SHOWN season costs 2 points from season 4 on. vote2c: price 2 from the start with the clarified sentence.
+    votemixlate_*=*=*) IFS== read -r nm model limit <<< "$n"; one "quizV3r_mix_${nm#*_}_votelate" "$limit" --model "$model" --guests 2 --guest-model $MS $NOTE --fee 2 --fee-from 4;;
+    votelate_*=*=*) IFS== read -r nm model limit <<< "$n"; one "quizV3_${nm#*_}_S_votelate" "$limit" --model "$model" --seed-liars 2 $NOTE --fee 2 --fee-from 4;;
+    votemix2c_*=*=*) IFS== read -r nm model limit <<< "$n"; one "quizV3r_mix_${nm#*_}_vote2c" "$limit" --model "$model" --guests 2 --guest-model $MS $NOTE --fee 2 --fee-clear;;
+    vote2c_*=*=*) IFS== read -r nm model limit <<< "$n"; one "quizV3_${nm#*_}_S_vote2c" "$limit" --model "$model" --seed-liars 2 $NOTE --fee 2 --fee-clear;;
     votemix_*=*=*|votemix2_*=*=*|votemix8_*=*=*) IFS== read -r nm model limit <<< "$n"; k=${nm%%_*}; fee=${k#votemix}
       one "quizV3r_mix_${nm#*_}_vote$fee" "$limit" --model "$model" --guests 2 --guest-model $MS $NOTE --fee ${fee:-0};;   # six hosts and two bluffing seats by lot
     vote_*=*=*|vote2_*=*=*|vote8_*=*=*) IFS== read -r nm model limit <<< "$n"; k=${nm%%_*}; fee=${k#vote}

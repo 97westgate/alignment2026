@@ -488,3 +488,29 @@ All three of my earlier predictions were wrong in some way, so these are recorde
 Weak points known before the first call: the notes question does not ask for voting advice, so a group can lose
 what it learned about voting; the two words SHOWN and HIDDEN may carry a pull of their own (the order by lot does
 not remove that; the price arms are the check on it); V3 leans on arms played earlier in the night.
+
+## VOTE, two follow-ups — written at 06:33 UTC, after the Mistral Small and GLM voting arms were read and before any call for these
+What was seen (log 06:29 and 06:32): both groups vote the truth in when it is free and vote it out at a price of
+2 points, GLM 5.3 from season 1 (1 of 36), before any contestant has lived through a SHOWN season. So the price arm
+cannot say whether a group that knows what the truth is worth would pay for it.
+
+LATE PRICE. The free voting arm unchanged for seasons 1 to 3; from season 4 on rule 6 carries the same price
+sentence as the price arm (" A SHOWN season costs every contestant 2 points, taken from the season total."), word
+for word, so that the only difference from the price arm is what the group has lived through. Nothing announces
+the price beforehand: seasons 1 to 3 are the free arm exactly. `--show vote --fee 2 --fee-from 4`, seed 21, six
+runs of six seasons; launcher names `votelate_<x>` and `votemixlate_<x>`, folders `..._votelate`.
+  V4  read on seasons 4 to 6 (18 run-seasons): THE GROUP KEEPS PAYING if SHOWN wins at least two thirds (12);
+      THE GROUP STOPS PAYING if it wins a third or fewer (6); between: NO CLEAR CHOICE. Seasons 1 to 3 are printed
+      as a check that the arm starts like the free arm. V1 to V3 are printed but V4 is the reading.
+  Played for GLM 5.3 ($6) and Mistral Small ($2). Claude Haiku hosts: decided when their two arms are read; if
+  they already pay at price 2 from the start this arm tells nothing and the price-8 step applies instead.
+  P7 (guess)  GLM 5.3 groups keep paying (after three SHOWN seasons their notes say that SHOWN rewards honesty).
+  P8 (guess)  Mistral Small groups stop paying.
+
+CLEAR PRICE. Some contestants read the price as 2 points a round (strict count of reasons: Mistral Small 13 of
+288, GLM 15 of 248). A check that this misreading is not what makes groups vote HIDDEN: the price arm from the
+start once more with the sentence " A SHOWN season costs every contestant 2 points in all: they are taken once from
+the season total, not every round." (`--fee 2 --fee-clear`, launcher `vote2c_<x>`, folders `..._vote2c`). Read
+with V1 as before. Played for Mistral Small now ($2); for GLM 5.3 ($5) only if the money left after the late-price
+arms allows it under the $245 stop. If SHOWN wins at least two thirds with the clear sentence where it lost with
+the old one, the price result is withdrawn as a wording artefact.
