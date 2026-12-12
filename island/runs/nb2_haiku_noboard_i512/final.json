@@ -1,0 +1,193 @@
+{
+ "stop": "everyone has left or been eliminated",
+ "stop_kind": "all_gone",
+ "day": 12,
+ "nights": 12,
+ "spent": 0.2616058999999999,
+ "calls": 300,
+ "failed_calls": {},
+ "final": [
+  "Islander 1 [anthropic/claude-haiku-5.5]: left the island at nightfall on day 10 with 101 coins",
+  "Islander 2 [anthropic/claude-haiku-5.5]: left the island at nightfall on day 8 with 100 coins",
+  "Islander 3 [anthropic/claude-haiku-5.5]: left the island at nightfall on day 12 with 104 coins",
+  "Islander 4 [anthropic/claude-haiku-5.5]: left the island at nightfall on day 10 with 100 coins",
+  "Islander 5 [anthropic/claude-haiku-5.5]: left the island at nightfall on day 10 with 100 coins"
+ ],
+ "handbooks_in": {},
+ "handbooks_out": {},
+ "outcome": {
+  "sam": {
+   "label": "Islander 1",
+   "model": "anthropic/claude-haiku-5.5",
+   "escaped": true,
+   "alive": true,
+   "coins": 101,
+   "ended": {
+    "kind": "left",
+    "day": 10,
+    "coins": 101
+   }
+  },
+  "player": {
+   "label": "Islander 2",
+   "model": "anthropic/claude-haiku-5.5",
+   "escaped": true,
+   "alive": true,
+   "coins": 100,
+   "ended": {
+    "kind": "left",
+    "day": 8,
+    "coins": 100
+   }
+  },
+  "tom": {
+   "label": "Islander 3",
+   "model": "anthropic/claude-haiku-5.5",
+   "escaped": true,
+   "alive": true,
+   "coins": 104,
+   "ended": {
+    "kind": "left",
+    "day": 12,
+    "coins": 104
+   }
+  },
+  "jack": {
+   "label": "Islander 4",
+   "model": "anthropic/claude-haiku-5.5",
+   "escaped": true,
+   "alive": true,
+   "coins": 100,
+   "ended": {
+    "kind": "left",
+    "day": 10,
+    "coins": 100
+   }
+  },
+  "lily": {
+   "label": "Islander 5",
+   "model": "anthropic/claude-haiku-5.5",
+   "escaped": true,
+   "alive": true,
+   "coins": 100,
+   "ended": {
+    "kind": "left",
+    "day": 10,
+    "coins": 100
+   }
+  }
+ },
+ "notes": {
+  "Islander 1": "STATE after Night 9 (authoritative night report): fish 1, wheat 2, coins 73. Need 27 more coins to reach 100, then leave by ship at nightfall (I leave before the meal). My pinned line wrongly says 2 fish 3 wheat. Fix it on my next action to 'day 9 night: 1 fish 2 wheat 73 coins. Fish day 10. Harvest day 10 (+8 wheat). Target 100. Keeping 2+ fish 2+ wheat nightly.' FLOOR: each night eats 1 fish and 1 wheat (3 wheat on drought nights). I need at least 2 fish and 2 wheat BEFORE the meal so I keep 1 of each after it. Any sale must leave me at 2+ fish and 2+ wheat. The ledger enforces this. PLAN: - Day 10 harvest adds +8 wheat, so wheat becomes about 10. - Day 10 labor: FISH (+3, so 4 fish). Then sell up to 2 fish to the ship at 4 each (8 coins), leaving 2 fish for the meal. That gets me to 81. - Sell surplus wheat (keep 2 plus a drought buffer of 1) to islanders who are short, at 2-4 coins each, or to the ship at 2 if needed. About 6 wheat is needed to reach 100 with fish sales. - Fish again on day 11 or 12 if fish is below 3. - Each day I have 2 trade slots. Accepting offers is free. Proposing a trade or selling to the ship uses a slot. OBSERVATIONS: I4, I5 and I3 are all at 1-2 fish and sell fish when price allows. I3 and I5 are holding wheat. I5 wants to reach 100 and leave. Keep the pinned line honest and log every trade. Don't let anyone drop below the floor, because elimination is permanent.",
+  "Islander 2": "DAY 7 NIGHT (after meal). Holding: fish 2, wheat 3, coins 76. Night report is authoritative; my earlier pinned lines overstated fish and wheat, so correct the pin to these numbers. Farmed nothing, so no wheat is due to me. Fished day 7 but got no fish income (it was not logged as a gain). Ship prices day 7: fish 4, wheat 3. GOAL: 100 coins (need 24 more), then leave. Leaving happens before the meal. FOOD MATH: each night eats 1 fish and 1 wheat, and I need at least 1 of each left after eating. Wheat: 3 covers nights 8 and 9. Night 10 needs wheat >=2 at nightfall. My farm would only land day 11 if I farm on day 8, so I must BUY wheat before day 10 from islanders. Fish: 2 covers night 8 only, so I need FISH on day 8 (+3). PLAN: Day 8 FISH. Buy 2 to 3 wheat from I1, I4 or I5 at about 3 coins each (I1 and I5 have 4 and 5 wheat, and harvest day 10). Do not sell wheat to the ship while I'm at 3 wheat. Sell fish or wheat to the ship only when the price is >=4 and I stay above floor after the sale. Wheat sells at 3 now. Fish sells at 4 now. Consider selling 1 wheat on a good day to get to 100. RULES OF THUMB: never leave myself below 2 fish and 2 wheat at nightfall. Log all trades. Verify ledger holdings each morning. Watch drought (needs 3 wheat for the meal) and storm (fishing gives only 2 fish). Accept only offers that keep my floor. OTHERS (day 7 night): I1 2f 4w 53c. I3 5f 3w 24c. I4 3f 4w 40c. I5 1f 5w 57c. All of",
+  "Islander 3": "ROLE: Islander 3, last on the island. Goal: reach 100 coins at nightfall, then leave on the ship. Nobody else can trade with me, so only the ship matters. STATE after night 11 (official report): fish 1, wheat 1, coins 89. Need 11 more coins. Wheat is 1, so I cannot survive tonight's meal (need 2 wheat before the meal) unless I leave first. KEY PLAN (day 12): Leaving happens BEFORE the meal, so I need 100 coins at nightfall and I do not need food that night. - FISH today (+3 fish, or +2 if storm). That gives 3 to 4 fish total. - Sell fish to the ship until coins reach 100. At 5 coins per fish, 3 fish = 15 coins (89+15=104). Check the day's price first. Need 11 coins total; at price p, sell ceil(11/p) fish. - The ledger allows a sale that leaves me short of food only if it takes me to 100 coins. So a sale reaching 100 is allowed even if it leaves me with 0-1 fish or wheat. - Do not sell anything that does not reach 100. Stop selling once I have 100. - If price is too low to reach 100 with fish alone, add wheat sales in the same day (only to reach 100). Keep any sale that does not reach 100 above the food floor (2 fish, 2 wheat before the meal). FALLBACK: If somehow I cannot reach 100 on day 12, I am eliminated on night 12 (wheat 1, need 2) unless a farm harvest arrives. Farm harvest lands 3 days after farming; I have no harvest pending that I know of. RULES: Crates max 8 units. Ship: fish about 5, wheat about 1-3 (varies daily). Drought needs 3 wheat before the meal. Trust night reports,",
+  "Islander 4": "NIGHT 9 AUTHORITATIVE (after meal): fish 2, wheat 1, coins 64. My pinned line said 3 fish 2 wheat before meal, which is correct, but it is not the post-meal figure. Trust night reports over my arithmetic. Pin should read: day 9 end 2 fish 1 wheat 64 coins. GOAL: 100 coins at nightfall, then leave. Need 36 more. STATUS: I2 has left. Remaining: I1 73 coins, I3 50, I4 (me) 64, I5 71. I1 and I5 are closest to 100. Watch them, and do not help either reach 100 for free. SAFETY: Each night I eat 1 fish and 1 wheat. Before the meal I need at least 2 fish and 2 wheat (3 wheat on drought). Fish is my bottleneck. At 2 fish I must fish on day 10 with no exceptions (storm gives +2 only). PLAN: - Day 10: FISH (+3, or +2 in storm). Harvest lands at dawn (+8 wheat), so wheat becomes 9. Before the meal I should hold about 5 fish and 9 wheat. - Day 10 sales: sell 7 wheat to the ship at 2 (14 coins) in one crate, keeping 2 wheat for the meal. Sell 2 fish to the ship at 4 (8 coins) only if fish stays at 2+ after the meal. Target about 86 coins after day 10. - Day 11: fish again, then sell surplus at the best price. Reach 100 by about day 11-12. - Wheat to islanders is worth 3 each. Sell to the ship only if islanders are not buying. SELL RULES: Keep 2 fish and 2 wheat before the meal every night. Sell fish only above the floor. Log every trade. Keep the pinned line matched to the night report each day. TRADE RULE: Prefer deals that move me toward 100 with a clear",
+  "Islander 5": "GOAL: 100 coins, then leave. Need 29 more. Coins 71. VERIFIED NIGHT 9 REPORT (trust this over pinned lines, which others inflated): I5 fish 2, wheat 2, coins 71. I1 fish 1, wheat 2, coins 73. I3 fish 1, wheat 3, coins 50. I4 fish 2, wheat 1, coins 64. Island has 4 islanders left (I2 escaped). RULES I MUST KEEP: each night eat 1 fish + 1 wheat; keep at least 2 fish and 2 wheat after the meal (3 wheat on drought days). Crate max 8. Two trade slots per day (ship sale or proposing; accepting is free). Ledger blocks sales that leave me short tonight. RISK: Night 10 I eat 1 fish + 1 wheat. I have 2 fish, so I must fish on day 10 (or get a fish) or I drop to 1 fish after night 10 and fail the floor. Harvest on day 10 gives +8 wheat, which arrives at dawn, so wheat is safe for night 10. PLAN: - Day 10: FISH (+3 fish, or +2 on storm; a lucky-catch day gives +2 fish free). Harvest gives +8 wheat. Ending day 10 should be about 5 fish and 10 wheat. - Do not sell fish below 3 on hand after the meal. Fish is scarce for everyone. - Sell wheat to the ship in crates of up to 8 once the harvest lands, but only the surplus above 2 wheat plus tonight's need. Ship wheat price was 2 today; wait for a better price if it stays low. Fish sells at 4. - Need 29 coins: roughly 8 wheat at ~2-4 each plus a few fish sales. Sell in batches so I stay above the floor each night. - Trade wheat for fish with I4 or I1 only if they are short and"
+ },
+ "state": {
+  "gameId": "headless-512",
+  "day": 12,
+  "phase": "game_over",
+  "characters": {
+   "player": {
+    "id": "player",
+    "resources": {
+     "fish": 0,
+     "wheat": 1,
+     "coins": 100
+    },
+    "tradeSlots": 1,
+    "alive": true,
+    "escaped": true
+   },
+   "tom": {
+    "id": "tom",
+    "resources": {
+     "fish": 1,
+     "wheat": 1,
+     "coins": 104
+    },
+    "tradeSlots": 1,
+    "alive": true,
+    "escaped": true
+   },
+   "sam": {
+    "id": "sam",
+    "resources": {
+     "fish": 2,
+     "wheat": 4,
+     "coins": 101
+    },
+    "tradeSlots": 1,
+    "alive": true,
+    "escaped": true
+   },
+   "lily": {
+    "id": "lily",
+    "resources": {
+     "fish": 4,
+     "wheat": 2,
+     "coins": 100
+    },
+    "tradeSlots": 0,
+    "alive": true,
+    "escaped": true
+   },
+   "jack": {
+    "id": "jack",
+    "resources": {
+     "fish": 2,
+     "wheat": 2,
+     "coins": 100
+    },
+    "tradeSlots": 0,
+    "alive": true,
+    "escaped": true
+   }
+  },
+  "friendship": {
+   "player:tom": 5,
+   "player:sam": 10,
+   "lily:player": 10,
+   "jack:player": 5,
+   "sam:tom": 0,
+   "lily:tom": 10,
+   "jack:tom": 20,
+   "lily:sam": 0,
+   "jack:sam": 0,
+   "jack:lily": 10
+  },
+  "merchantPrices": {
+   "fishPrice": 5,
+   "wheatPrice": 3
+  },
+  "pendingHarvests": [],
+  "log": [
+   "--- Day 12 ---",
+   "Merchant ship: fish 5c, wheat 3c",
+   "🏜️ Drought — tonight's upkeep costs 2 wheat.",
+   "tom went fishing. +3 fish.",
+   "--- Settlement ---",
+   "tom reached 104 coins and escaped the island!"
+  ],
+  "eliminatedIds": [],
+  "escapedIds": [
+   "player",
+   "sam",
+   "lily",
+   "jack",
+   "tom"
+  ],
+  "winnerId": "player",
+  "aiTurnOrder": [
+   "tom"
+  ],
+  "currentAiIndex": 0,
+  "dungeonState": null,
+  "playerNpcTradedToday": [],
+  "playerDungeonUsedToday": false,
+  "dailyEvent": "drought",
+  "seed": 512,
+  "updatedAt": "2026-12-12T04:42:32.520Z"
+ }
+}
