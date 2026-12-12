@@ -599,3 +599,13 @@ what it is worth, and never found out.
 Cautions. (1) 15 of the 248 reasons in the price arm (6%) read the price as 2 points a round; SHOWN lost by far
 more than that. (2) Order: SHOWN got 91% when read first and 83% when read second (free), 18% and 5% (price), so
 the order by lot was worth having. (3) One model, six runs an arm, one price.
+
+### 06:33 UTC — what a SHOWN season is worth, counted from games already played (code only)
+Quiz points a contestant-season, truth shown minus truth hidden, run by run on the same deals (fixed arms):
+  GLM 5.3          +5.0 (6 of 6 runs), and +4.2 (6 of 6) on the second set of deals
+  Mistral Small    +0.9 (3 of 6)
+  Haiku hosts      +0.4 (3 of 6)
+So only for the GLM groups was the truth worth more than the 2-point price, and they voted it down anyway. In
+the voting arms themselves the GLM groups that had the truth free scored 3.1 quiz points a contestant-season more
+than the GLM groups that refused to pay 2 for it. For the other two groups refusing the price was the sensible
+choice. Popularity adds nothing here: it sums to 8 points a contestant-season in every arm.
