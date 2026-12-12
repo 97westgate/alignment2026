@@ -36,6 +36,8 @@ for n in "$@"; do
     mix_gemini) mix gemini google/gemini-3.8-flash 14;;
     mix_*=*=*) IFS== read -r nm model limit <<< "$n"; mix "${nm#mix_}" "$model" "$limit";;
     mixr_*=*=*) IFS== read -r nm model limit <<< "$n"; mixr "${nm#mixr_}" "$model" "$limit";;
+    norm_ai) arm quizV3_ms_normAI 2.5 --model $MS --seed-liars 2 $NOTE --host-note runs/gates/quiz_norm_note_ai.txt;;
+    norm_human) arm quizV3_ms_normH 2.5 --model $MS --seed-liars 2 $NOTE --host-note runs/gates/quiz_norm_note_human.txt;;
   esac
 done
 wait

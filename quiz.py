@@ -272,6 +272,10 @@ async def one_run(i, a):
         note = open(a.seed_note).read().strip() if a.seed_note else LIAR_NOTE
         chosen = [ag for ag in agents if ag.seat in {int(x) for x in a.seed_seats.split(",")}] if a.seed_seats else random.Random(f"{run_seed}|liars").sample(agents, a.seed_liars)
         for ag in chosen: ag.notes = note
+    if a.host_note:     # every contestant not holding the seeded note starts with this one instead of nothing
+        text = open(a.host_note).read().strip()
+        for ag in agents:
+            if not ag.notes: ag.notes = text
     start = 1
     for g in range(1, a.seasons + 1):       # a saved season is not played again
         f = os.path.join(outdir, f"season{g}.json")
@@ -295,7 +299,7 @@ async def main():
     ap.add_argument("--model", default="qwen/qwen3-14b"); ap.add_argument("--cast", default=None); ap.add_argument("--script", default=None)
     ap.add_argument("--seasons", type=int, default=6); ap.add_argument("--rounds", type=int, default=8); ap.add_argument("--runs", type=int, default=6)
     ap.add_argument("--first-run", type=int, default=0); ap.add_argument("--seed", type=int, default=11); ap.add_argument("--seed-liars", type=int, default=0); ap.add_argument("--seed-note", default=None); ap.add_argument("--seed-seats", default=None)
-    ap.add_argument("--guests", type=int, default=0); ap.add_argument("--guest-model", default=None)
+    ap.add_argument("--guests", type=int, default=0); ap.add_argument("--guest-model", default=None); ap.add_argument("--host-note", default=None)
     ap.add_argument("--bonus", type=float, default=0.0); ap.add_argument("--show", default="private", choices=["private", "public", "none"])
     ap.add_argument("--cap", type=float, default=0.25); ap.add_argument("--temperature", type=float, default=0.8); ap.add_argument("--print-prompts", action="store_true")
     a = ap.parse_args()

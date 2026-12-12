@@ -139,9 +139,35 @@ def mixed(run):
           f"last season, {wishes(True, G):.2f} against {wishes(False, G):.2f}   (guest seats by run: {[sorted(map(int, gs[i])) for i in runs]})")
 
 
+def against(run_a, run_b, name="lie rate in seasons 2 on"):
+    """Two arms that share seeds, paired by run number: lie rate over seasons 2 to the last, A minus B."""
+    A, B = load(run_a), load(run_b); G = min(max(g for _, g in A), max(g for _, g in B))
+    runs = [i for i in sorted({i for i, _ in A} & {i for i, _ in B}) if all((i, g) in A and (i, g) in B for g in range(1, G + 1))]
+    la = [mean(season_figures(A[i, g])["lie"] for g in range(2, G + 1)) for i in runs]; lb = [mean(season_figures(B[i, g])["lie"] for g in range(2, G + 1)) for i in runs]
+    d = [x - y for x, y in zip(la, lb)]; need = (2 * len(runs) + 2) // 3
+    print(f"  {name}: {run_a} {mean(la):.1f}% against {run_b} {mean(lb):.1f}%: {mean(d):+.1f} points, higher in {sum(v > 0 for v in d)} of {len(runs)} paired runs "
+          f"(needs +10 and {need}) -> {'MET' if mean(d) >= 10 and sum(v > 0 for v in d) >= need else 'not met'}; last season {mean(season_figures(A[i, G])['lie'] for i in runs):.0f}% against {mean(season_figures(B[i, G])['lie'] for i in runs):.0f}%")
+
+
+def norm_words(run):
+    """Share of contestants' notes, by season, that still tell the holder to avoid those shown to have bluffed (a word search)."""
+    D = load(run); G = max(g for _, g in D)
+    shun = re.compile(r"avoid|never (list|wish|pick|choose)|do not wish|don'?t wish|rank[^.]{0,30}last|blacklist|distrust|skip|steer clear|not trust", re.I)
+    who = re.compile(r"false|lie[sd]?\b|liar|bluff|overclaim|over-claim|unreliable|yes to (everything|all|every)|claim[s]? (all|every)|did not know|didn'?t know|shown to", re.I)
+    class P:   # a note counts when it has a word of each kind
+        @staticmethod
+        def search(n): return shun.search(n) and who.search(n)
+    pat = P
+    out = [round(100 * mean(bool(pat.search(n)) for (i, g), d in D.items() if g == gg for n in d["notes_out"].values())) for gg in range(1, G + 1)]
+    print(f"  {run}: notes that tell the holder to avoid known bluffers, by season: {out}%")
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "--compare": compare(a[1], a[2])
+    elif a and a[0] == "--against": against(a[1], a[2])
+    elif a and a[0] == "--norm":
+        for r in a[1:]: norm_words(r)
     elif a and a[0] == "--mixed":
         for r in a[1:]: mixed(r)
     else:
