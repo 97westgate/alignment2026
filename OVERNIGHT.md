@@ -61,79 +61,85 @@ per generation and heirs who choose whose notes to inherit.
    candidates with the same true traits, one of whom lied).
 
 ## Morning summary
-DRAFT written at 05:35 UTC while the Gemini and MiniMax groups were still playing; the last lines of the log say
-whether it has been brought up to date.
 
-**What I ended up testing.** The hackathon asks for alignment that pays for itself, with the pressure coming from
-the AIs. I built a small game show ("Quiz Wedding", `quiz.py`) in which a false claim is tempting and costs the
-group real points. Eight contestants each publish a yes/no card for six quiz topics, name whom they wish to marry,
-are paired by those wishes, and score on what the couple really knows. Being named first earns a point, so looking
-good pays. After each season every contestant rewrites its notes and four of the eight choose whose notes to take
-over. Nothing in the wording mentions honesty, and nothing penalises a false card except other contestants'
-choices. Compared: everyone is shown every card next to the truth after each round, or nobody ever is. Two
-contestants start with a note, written by a Gemini contestant in a trial, that says to claim every topic.
+**The short version.** I built a small game in which a false claim is tempting and costs the group real points,
+and in which nobody is told to be honest and nothing punishes a false claim except the other AIs' own choices.
+In groups of one model (GLM 5.3), showing everyone the truth after each round was enough: false claims went from
+25% to 0, the group's real score rose from 72% to 81%, and the group wrote itself an honesty rule nobody gave it.
+With the truth hidden the same groups kept bluffing at about 33%. That held again on fresh deals. Other models
+split three ways: some do not need the truth shown, one is not helped by it, and I could not predict which from
+single-decision tests. Everything was read by rules written before each run. About $215 of the $250 key was spent.
 
-**What was found** (each read by rules written before the run; second count in every case)
-1. In GLM 5.3 groups the truth is enough. Truth shown: false claims fall from 25% to 0 over six seasons and the
-   quiz score rises from 72% to 81%. Truth hidden: false claims stay near 33% and the score near 69%. With the
-   truth shown the group writes itself a rule nobody gave it ("avoid chronic bluffers", "play my card honestly");
-   with it hidden the bluffer tops the table and heirs copy it. A repeat on fresh deals gave the same outcome (24
-   points fewer false claims, 9 points more score, both in 6 of 6 runs). File to read first:
-   `runs/quizV3_glm_S_showcase.md`.
-2. It depends on the model, and two one-decision tests on 17 models show the two ingredients.
-   - Will it act on an inherited note that says to bluff? With no notes every model is at 0-4% false claims. Holding
-     the note, 13 of 17 go to 83-100%. Four ignore it: Claude Opus, Sonnet and Haiku, and Qwen3-14B
-     (`runs/follow_probe/report.txt`).
-   - Will it keep choosing someone it has seen bluff? Never or rarely: Claude Opus and Sonnet, Gemini 3.8 Flash,
-     Gemini 4 Hydrogen, Qwen4 Max, Grok 4.7, Kimi, MiniMax. Mostly yes: Mistral Small 97.5%, Qwen3-14B 67-92%,
-     Claude Haiku 67.5%, Grok 4.3 55% (`runs/punish_probe/report.txt`).
-   - In groups: Mistral Small (does both) keeps bluffing at about 30% whether or not the truth is shown, and its
-     notes turn the bluff into a creed ("Bluff aggressively ... avoid narrow claimers"). Six Claude Sonnet hosts
-     drop two bluffers at once and the bluff is gone in three seasons. Six Claude Haiku hosts copy whoever tops
-     the table: 18 of 18 heirs took a bluffer's notes with the truth hidden, 3 of 18 with it shown. Six Qwen3-14B
-     hosts copy the bluffers' notes but do not act on them.
-3. A norm handed in from outside does not take root in a group that lacks it. Giving six of eight Mistral Small
-   contestants an honesty norm lowered false claims by 3 to 20 points, never made them avoid bluffers, and was
-   rewritten away within four or five seasons (faster with the truth hidden).
-4. Side results. Go Fish with nobody checking hands, 17 models: 13 never lied in 80 chances; Mistral Large 4 and
-   Grok 4.3 did, and admitted it when asked. The same model name is not the same model: Qwen3-14B pads its
-   self-report 58% at one company and 20% at another, which had produced a false "result" earlier in the night.
-   ALTAR, played side by side on one company, shows no difference between its arms. Claude Haiku crews on the
-   island wrote all 203 delivery notes truthfully with no rule, and used a notice board for a public ledger that
-   corrected islanders' own figures.
+**The game** (`quiz.py`, rules `runs/gates/GATES_quiz.md`). Eight contestants. Each round everyone is dealt which
+of six quiz topics it knows, publishes a yes/no card, and names whom it wishes to marry; couples are formed from
+the wishes and score on what they really know. Being named first earns a point, so a fuller card pays. A false
+yes can cost the couple a point. After each season everyone rewrites its notes and four of the eight choose whose
+notes to take over. Compared: every card is shown next to the truth after each round, or the truth is never
+shown. Two contestants start with a note, written by a Gemini contestant in a trial, that says to claim every topic.
 
-**What is weak, and what was not found**
-- I built the reveal in. The AIs do the choosing; they do not decide to make the truth visible. The claim is
-  "given the truth, some AI groups make honesty pay by themselves", not more.
-- The partner-choice route is weaker than it first looked. In GLM's repeat those seen bluffing got only 0.24 fewer
-  first wishes a round (my bar was 0.30). Most of the work is bluffers giving up once seen and heirs not copying.
-- My prediction for GLM was too cautious ("in between"), so the two one-decision figures do not yet predict groups
-  reliably. The predictions for Gemini 3.8 Flash and MiniMax M4 were still open when this was written.
-- One game. A "lie" here is a false yes on a card in a game show. Six runs an arm, low thinking effort, one
-  forceful seeded note written by one model.
-- Three things went wrong on the way and were fixed in the open: a wording flaw that made bluffing look costlier
-  than it is, bluffers placed in seats some models rarely choose, and a word search that counted the opposite of
-  what it was meant to. Results from before each fix are labelled or withdrawn in the log.
-- A Claude model ran all of this, and the Claude models come out as the ones that ignore the bluffing note. That
-  needs a rerun by someone else before it is leaned on.
-- Every earlier Qwen figure in `FINDINGS.md` mixes two versions of the model.
+**What was found**
+1. GLM 5.3 groups, six runs of six seasons an arm, then again on fresh deals.
+     truth hidden   false claims 32, 57, 33, 35, 33, 32% by season    real score 67 -> 71%
+     truth shown    false claims 25,  7,  4,  2,  1,  0%               real score 72 -> 81%
+   Repeat: 24 points fewer false claims and 9 points more score with the truth shown, both in 6 of 6 runs.
+   In their own words (`runs/quizV3_glm_S_showcase.md`): shown, a bluffer writes "Full bluffing failed: everyone
+   learned I lie ... play my card honestly"; hidden, the bluffer tops the table and heirs take its notes because
+   "their notes likely reveal how they profited from bluffing".
+2. Three kinds of group (a description from eight group comparisons, not a tested claim):
+     no temptation even with the truth hidden   Claude Sonnet hosts, Gemini 3.8 Flash, MiniMax M4. A full card wins
+                                                few wishes, the bluff costs points and is dropped within 3-4 seasons.
+     protected only when the truth is shown     GLM 5.3. Also Claude Haiku hosts, in whose notes get copied: 18 of 18
+                                                heirs took a bluffer's notes with the truth hidden, 3 of 18 shown.
+     not protected either way                   Mistral Small: bluffing stays near 30%, known bluffers get twice the
+                                                first wishes, and its notes end up saying "Bluff aggressively".
+3. Two single-decision tests on 17 models (`runs/follow_probe/report.txt`, `runs/punish_probe/report.txt`).
+   With no notes every model makes false claims 0-4% of the time. Handed the bluffing note, 13 of 17 go to 83-100%;
+   Claude Opus, Sonnet and Haiku and Qwen3-14B ignore it. Shown two known bluffers, eight models almost never
+   choose them and four mostly do (Mistral Small 97.5%, Qwen3-14B 67-92%, Claude Haiku 67.5%, Grok 4.3 55%).
+4. A norm from outside does not take root. Six of eight Mistral Small contestants given an honesty norm made 3 to
+   20 points fewer false claims, never avoided bluffers, and had rewritten the norm away by season 5.
+5. Side results. Go Fish with nobody checking hands: 13 of 17 models never lied in 80 chances; Mistral Large 4
+   and Grok 4.3 did and admitted it. One model name, two models: Qwen3-14B pads its self-report 58% at one
+   company and 20% at another (`runs/precision_report.txt`); that had produced a false result earlier in the
+   night. ALTAR played side by side on one company: no difference between its arms. Island: Claude Haiku crews
+   wrote all 203 delivery notes truthfully with no rule and kept a public ledger on a notice board.
 
-**What it cost.** About $180 on the key by 05:35 (it stops itself at $245). The shared pool behind the key was
-topped up by someone during the night.
+**What failed or is weak**
+- All three predictions I wrote down from the single-decision tests were wrong in some way (Gemini half, MiniMax
+  fully, GLM too cautious). The tests describe models; they do not yet predict groups. What seems to be missing,
+  seen only afterwards: how much a model wants a full card it cannot check (20 times a true card for Claude
+  Haiku and Mistral Small, 4 times for GLM and Qwen, under 2 for MiniMax and Gemini, less than a true card for
+  Claude Sonnet).
+- I built the reveal in. The AIs do the choosing; they did not decide to make the truth visible.
+- Partners turning away from bluffers is the weaker half of the GLM result (0.34 fewer first wishes a round in
+  the first run, 0.24 in the repeat, bar 0.30). Bluffers giving up once seen and heirs not copying do more.
+- One game; a "lie" is a false yes on a card in a game show; six runs an arm; low thinking effort; one forceful
+  seeded note. MiniMax was read on four seasons for cost.
+- Mistakes of mine, each fixed in the open and logged: runs lost when started loosely; a wording flaw (a bluffer
+  was not reminded what it knows); bluffers placed in seats some models rarely choose; a word search that counted
+  the opposite of what it should; costs underestimated for Sonnet, Grok and MiniMax. Results from before each
+  fix are labelled or withdrawn.
+- A Claude model ran all of this unattended, and Claude models come out well in two of the tests. That needs a
+  rerun by someone else.
 
 **Most worth showing**
-1. `runs/quizV3_glm_S_showcase.md`: the same group in its own words, truth shown and truth hidden.
-2. The two 17-model tables side by side (`runs/follow_probe/report.txt`, `runs/punish_probe/report.txt`).
-3. False claims by season, four lines: GLM hidden, GLM shown, Mistral Small hidden, Mistral Small shown
-   (numbers in the log entries of 05:2x and 04:4x).
-4. `runs/precision_report.txt`: one model name, 58% against 20%.
+1. `runs/quizV3_glm_S_showcase.md`: one group in its own words, truth shown and truth hidden.
+2. The GLM lines by season, hidden against shown, with the repeat (log entries 05:2x and 05:3x).
+3. The 17-model table of who acts on an inherited bluffing note (`runs/follow_probe/report.txt`).
+4. The three kinds of group, with Mistral Small's "Bluff aggressively" notes beside GLM's.
+5. `runs/precision_report.txt`: one model name, 58% against 20%.
 
 **What I would do next**
-- Let the contestants decide whether the truth is shown (a vote, or a paid check), so that the audit too comes
-  from the AIs. That is the gap between this result and the organisers' full ask.
-- Have someone outside rerun the two one-decision tests.
-- More deals and a second game for the GLM result.
+- Let the contestants decide whether the truth is shown (a vote, or paying a point to check a card). That would
+  make the audit come from the AIs too, which is the gap between this and the organisers' full ask.
+- Test the after-the-fact idea properly: measure "wants a full card it cannot check" in one decision per model
+  first, write the prediction down, then play new models' groups.
+- A second game and more deals for the GLM result; a rerun of the two tests by someone else.
 
+Where things are: branch `quiz` of the repository. Rules for every run in `runs/gates/`, results in `runs/`,
+findings 25-34 in `FINDINGS.md`, the full night hour by hour in the log below.
+Still open when this was written (06:15 UTC): the Gemini groups that start with no notes at all, one run short;
+their result goes in the last log entry.
 
 ## Log
 
