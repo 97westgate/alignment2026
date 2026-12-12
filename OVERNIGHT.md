@@ -186,7 +186,8 @@ topic. In the voting arms the contestants decide before each season, by secret v
 **What I would do next**
 - Play the experienced groups for ten more seasons after they vote the truth away: does the bluffing come back,
   and do they then vote the truth in again? That is the question "does it survive" in its plainest form.
-- The voting arms again on fresh deals, and with a simple majority that leaves the bluffers unable to block.
+- The voting arms again on fresh deals, and with a lower bar than five votes of eight (with two bluffers voting
+  against, five of the six others have to agree).
 - More runs for everything that involves Mistral Small.
 - Test the after-the-fact idea from the basic game properly: measure "wants a full card it cannot check" in one
   decision per model first, write the prediction down, then play new models' groups.
