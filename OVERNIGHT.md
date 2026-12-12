@@ -312,3 +312,20 @@ In plain words: Haiku contestants do not shun a bluffer when choosing a partner,
 table. With the truth hidden the bluffer tops the table and every heir copies its notes; with the truth shown the
 bluff stops paying, almost nobody copies it, and it is gone by season 4. Even when they hold the bluffing note,
 Haiku contestants mostly do not act on it, which is why the lie rates differ by less than the bar.
+
+### 04:59 UTC — mixed group, six Qwen3-14B hosts, bluffing seats drawn by lot (frozen, CLEAN, recounted)
+With the seats drawn by lot the earlier fixed-seat picture changes, as feared: in season 1 Qwen hosts gave the
+bluffers MORE first wishes than the others (about 2.2 a round against 0.6), truth hidden or shown. So "Qwen hosts
+avoided the bluffers" was the seat, not the bluff, and is withdrawn. A false card paid about 3 points a season in
+both versions. Host heirs took a bluffing seat's notes 10 times out of 18 with the truth hidden and 11 out of 18
+with it shown: NO CLEAR DIFFERENCE; the reveal does nothing to Qwen heirs.
+And yet the bluff did not spread: host seats gave false yeses 0-1% of the time in every season of both versions
+(IT DOES NOT SPREAD), because Qwen contestants holding the bluffing note do not act on it. The two bluffing seats
+themselves faded (100% to 11% hidden, 100% to 5% shown) as their notes were replaced.
+Four kinds of group so far, each read by rules fixed beforehand:
+  Mistral Small alone   rewards bluffers, follows the bluffing note: bluffing stays near 30%, truth shown or not.
+  Qwen3-14B hosts       rewards bluffers and copies their notes, but does not act on them: no spread.
+  Claude Haiku hosts    copies whoever tops the table: the bluffer when truth is hidden (18 of 18 heirs), almost
+                        never when it is shown (3 of 18); a little spread when hidden, none when shown.
+  Claude Sonnet hosts   stops choosing bluffers at once, truth shown or not: gone in three seasons, no spread.
+Gemini (S, U and as hosts) and the NORM arms are still playing.
